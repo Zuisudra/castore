@@ -21,7 +21,7 @@ Prebuilt installers and APKs are published on the [Releases](https://github.com/
 | --- | --- |
 | **Windows** | `CastOre-Setup-x64.exe`, `CastOre-portable-x64.exe` |
 | **macOS** | `CastOre-mac-arm64.dmg`, `CastOre-mac-x64.dmg` |
-| **Linux** | `CastOre-linux-x64.AppImage`, `CastOre-linux-x64.deb`, `CastOre-linux-arm64.AppImage`, `CastOre-linux-arm64.deb` |
+| **Linux** | `CastOre-linux-x86_64.AppImage`, `CastOre-linux-amd64.deb`, `CastOre-linux-arm64.AppImage`, `CastOre-linux-arm64.deb` |
 | **Android TV / Fire TV** | `castore-tv.apk` |
 | **Android Mobile** | `castore-mobile.apk` |
 
