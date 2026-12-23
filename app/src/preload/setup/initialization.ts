@@ -20,18 +20,28 @@ export function initializeUserSettings(): void {
         }
     }
 
-    // dx.bi is built in: switched on the first time the app runs (it can still be switched off
-    // under Settings → dx.bi → Plugins, and stays off then)
+    // CastOre core plugin is built in: switched on the first time the app runs (it can still be
+    // switched off under Settings → CastOre → Plugins, and stays off then)
     if (!localStorage.getItem(BUILT_IN_ENABLED_KEY)) {
         const enabled: string[] = JSON.parse(localStorage.getItem(STORAGE_KEYS.ENABLED_PLUGINS) || "[]");
         if (!enabled.includes(BUILT_IN_PLUGIN)) enabled.push(BUILT_IN_PLUGIN);
         localStorage.setItem(STORAGE_KEYS.ENABLED_PLUGINS, JSON.stringify(enabled));
         localStorage.setItem(BUILT_IN_ENABLED_KEY, "1");
     }
+
+    // Dual Subtitles is bundled on Desktop: enabled on first launch, toggleable in Plugins
+    if (!localStorage.getItem(DUAL_SUBTITLES_ENABLED_KEY)) {
+        const enabled: string[] = JSON.parse(localStorage.getItem(STORAGE_KEYS.ENABLED_PLUGINS) || "[]");
+        if (!enabled.includes(DUAL_SUBTITLES_PLUGIN)) enabled.push(DUAL_SUBTITLES_PLUGIN);
+        localStorage.setItem(STORAGE_KEYS.ENABLED_PLUGINS, JSON.stringify(enabled));
+        localStorage.setItem(DUAL_SUBTITLES_ENABLED_KEY, "1");
+    }
 }
 
 const BUILT_IN_PLUGIN = "dxbi.plugin.js";
 const BUILT_IN_ENABLED_KEY = "dxbiBuiltInEnabled";
+const DUAL_SUBTITLES_PLUGIN = "dual-subtitles.plugin.js";
+const DUAL_SUBTITLES_ENABLED_KEY = "castoreDualSubtitlesEnabled";
 
 export function reloadServer(): void {
     setTimeout(() => {

@@ -151,7 +151,7 @@ body.drag { cursor: grabbing; }
 body:hover .bar { opacity: 1; }
 button { border: 0; border-radius: 6px; padding: 6px 10px; background: rgba(20,20,20,.85); color: #fff; font: inherit; cursor: pointer; }
 button:hover { background: #fff; color: #000; }
-</style><div class="bar"><button data-say="pause" title="Play / pause">⏯</button><button data-say="back" title="Back to dx.bi">⤢ Back to dx.bi</button></div>
+</style><div class="bar"><button data-say="pause" title="Play / pause">⏯</button><button data-say="back" title="Back to CastOre">⤢ Back to CastOre</button></div>
 <script>
 let n = 0;
 const say = (what) => { document.title = what + "-" + (++n); };
@@ -553,7 +553,7 @@ export default class MpvShell {
             "--config=no",
             "--demuxer-max-bytes=300MiB",
             "--demuxer-readahead-secs=60",
-            `--user-agent=dx.bi/${app.getVersion()}`,
+            `--user-agent=CastOre/${app.getVersion()}`,
             // Kept for problem reports (replaced on every start)
             `--log-file=${join(app.getPath("userData"), "mpv.log")}`,
         ];
@@ -674,7 +674,7 @@ export default class MpvShell {
     private static onPageMessage(msg: { type: number; args?: unknown[] }): void {
         if (msg.type === INIT) {
             const properties = [
-                [0, "shellVersion", 0, `${this.appVersion()} (dx.bi)`],
+                [0, "shellVersion", 0, `${this.appVersion()} (CastOre)`],
                 [0, "gpuVideoProcessing", 0, "false"],
                 [0, "nativeAssSubtitles", 0, "false"],
                 [0, "cacheDirectoryPicker", 0, "false"],

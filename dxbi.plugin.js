@@ -1,9 +1,8 @@
 /**
- * @name dx.bi
- * @description Netflix-style Stremio: billboard, carousels and hover previews, reviews and ratings, skip intro and up next, a better player, watch parties and more. The dx.bi look is built in.
+ * @name CastOre
+ * @description Netflix-style Stremio: billboard, carousels and hover previews, reviews and ratings, skip intro and up next, a better player, watch parties and more. The CastOre look is built in.
  * @version 2.38.11
- * @author dx.bi
- * @updateUrl https://raw.githubusercontent.com/notdxbi/dxbi-stremio/main/dxbi.plugin.js
+ * @author CastOre
  */
 // dx.bi — Copyright (C) 2026 dx.bi. Free software under the GNU General Public License, version 3
 // or later (see LICENSE and NOTICE.md at github.com/notdxbi/dxbi-stremio). Versions up to 2.15.9: MIT.
@@ -27,7 +26,7 @@
     if (list.length > 60) list.shift();
   };
   const log = (...args) => {
-    console.log("[dx.bi]", ...args);
+    console.log("[CastOre]", ...args);
     remember(recent.logs, args.map((a) => (a instanceof Error ? a.message : typeof a === "object" ? (() => { try { return JSON.stringify(a); } catch (_) { return String(a); } })() : String(a))).join(" "));
   };
   window.addEventListener("error", (e) => remember(recent.errors, `${e.message || "error"} @ ${(e.filename || "").split("/").pop()}:${e.lineno || 0}`));
@@ -61,8 +60,8 @@
   // A TV stick can't keep up with smooth scrolling down the page (each new row is drawn as it
   // slides in): jumps there. Rows still glide sideways (page()): that runs on the graphics chip alone.
   const SCROLL = IN_TV ? "instant" : "smooth";
-  const SETTINGS_SECTION = IN_APP || IN_TV ? "dx.bi" : "Enhanced";
-  const APP_NAME = IN_APP ? "dx.bi" : "Stremio Enhanced";
+  const SETTINGS_SECTION = IN_APP || IN_TV ? "CastOre" : "Enhanced";
+  const APP_NAME = IN_APP ? "CastOre" : "Stremio Enhanced";
 
 
   // Stremio Web can drop window.core on some routes (Stremio Enhanced works around the same thing),
@@ -129,7 +128,7 @@
     subtitlesStart: "off",
     hdrSubtitles: "same",
     pictureSound: true,
-    streamStats: true,
+    streamStats: false,
     preloadNext: true,
     liteMode: "auto",
     forYou: true,
@@ -188,7 +187,7 @@
         { label: "Mono", value: "white" },
       ],
     },
-    { key: "tvTorrents", type: "toggle", label: "Play torrents on this TV", description: "Off: torrents go through debrid (Real-Debrid, TorBox…) or a streaming server on a computer, and you're asked each time otherwise. On: dx.bi TV downloads torrents itself, connecting to other people sharing them.", defaultValue: DEFAULTS.tvTorrents, tvOnly: true },
+    { key: "tvTorrents", type: "toggle", label: "Play torrents on this TV", description: "Off: torrents go through debrid (Real-Debrid, TorBox…) or a streaming server on a computer, and you're asked each time otherwise. On: CastOre TV downloads torrents itself, connecting to other people sharing them.", defaultValue: DEFAULTS.tvTorrents, tvOnly: true },
     {
       key: "focusColour",
       type: "select",
@@ -204,12 +203,12 @@
     },
     { key: "liteMode", type: "select", label: "Lite mode", description: "For slower TV boxes: loads fewer Home rows at once, skips hover cards and sharper posters, and ignores presses that arrive too late. Auto turns on with 2 GB of memory or less.", defaultValue: DEFAULTS.liteMode, tvOnly: true, options: [{ label: "Auto", value: "auto" }, { label: "On", value: "on" }, { label: "Off", value: "off" }] },
     { key: "forYou", type: "toggle", label: "Because you watched", description: "A Home row based on what you watched last, skipped for kids viewers. Popular titles in the same genres, or real recommendations if you add a TMDB key below.", defaultValue: DEFAULTS.forYou },
-    { key: "quickPlay", type: "toggle", label: "Just press Play", description: "Play and episode clicks start the best stream straight away, and dx.bi remembers what you choose. Skips streams that would start a new debrid download.", defaultValue: DEFAULTS.quickPlay },
+    { key: "quickPlay", type: "toggle", label: "Just press Play", description: "Play and episode clicks start the best stream straight away, and CastOre remembers what you choose. Skips streams that would start a new debrid download.", defaultValue: DEFAULTS.quickPlay },
     { key: "quickPlayMemory", type: "select", label: "Remember my stream choice", defaultValue: DEFAULTS.quickPlayMemory, options: [{ label: "For each series", value: "series" }, { label: "Everywhere", value: "global" }] },
     { key: "quickPlayQuality", type: "select", label: "Highest quality to pick", defaultValue: DEFAULTS.quickPlayQuality, options: [{ label: "Best available", value: "best" }, { label: "4K", value: "2160" }, { label: "1080p", value: "1080" }, { label: "720p", value: "720" }] },
     { key: "quickPlayFallback", type: "select", label: "If my usual stream is missing", defaultValue: DEFAULTS.quickPlayFallback, options: [{ label: "Play the next best", value: "best" }, { label: "Show me the list", value: "ask" }] },
     { key: "streamRows", type: "toggle", label: "Clean stream list", description: "Shows each stream as a simple row: quality, source, size and whether it's ready to play.", defaultValue: DEFAULTS.streamRows },
-    { key: "builtInTheme", type: "toggle", label: "dx.bi look built in", description: `Use the dx.bi theme without installing it separately. Steps aside by itself when you apply another theme in Settings → ${SETTINGS_SECTION} → Themes.`, defaultValue: DEFAULTS.builtInTheme },
+    { key: "builtInTheme", type: "toggle", label: "CastOre look built in", description: `Use the CastOre theme without installing it separately. Steps aside by itself when you apply another theme in Settings → ${SETTINGS_SECTION} → Themes.`, defaultValue: DEFAULTS.builtInTheme },
     { key: "videoRowsOnly", type: "toggle", label: "Only movie, series & anime rows on Home", description: "Hides rows from addons that list other things, like a debrid account's downloads or YouTube channels. They stay in Discover.", defaultValue: DEFAULTS.videoRowsOnly },
     { key: "billboard", type: "toggle", label: "Billboard on Home", description: "Large rotating feature banner at the top of Home.", defaultValue: DEFAULTS.billboard },
     {
@@ -238,7 +237,7 @@
     },
     { key: "previews", type: "toggle", label: "Hover previews", description: IN_TV ? "Show a details card when a title stays selected for a moment." : "Show a details card when you rest the mouse on a title.", defaultValue: DEFAULTS.previews },
     { key: "ratings", type: "toggle", label: "Ratings on posters", description: "Small IMDb badge on posters, from your addons' data (Cinemeta fills any gaps). Anime from Kitsu or MyAnimeList catalogs gets its Kitsu or AniList score.", defaultValue: DEFAULTS.ratings },
-    { key: "animeTitles", type: "toggle", label: "Titles on anime artwork", description: "Anime catalogs' cover art usually has no title on it: dx.bi writes the name at the bottom of each card in Home and Search rows.", defaultValue: DEFAULTS.animeTitles },
+    { key: "animeTitles", type: "toggle", label: "Titles on anime artwork", description: "Anime catalogs' cover art usually has no title on it: CastOre writes the name at the bottom of each card in Home and Search rows.", defaultValue: DEFAULTS.animeTitles },
     { key: "wideContinue", type: "toggle", label: "Wide Continue Watching", description: "Show Continue Watching as landscape cards with title art.", defaultValue: DEFAULTS.wideContinue },
     { key: "playerExtras", type: "toggle", label: "Netflix-style player extras", description: "Back/forward 10 seconds buttons, title in the control bar and play/pause feedback.", defaultValue: DEFAULTS.playerExtras },
     {
@@ -396,7 +395,7 @@
     { key: "playerKeys", type: "toggle", label: "Extra keyboard shortcuts", description: "0–9 jump to 0–90% of the video, and ? shows every shortcut.", defaultValue: DEFAULTS.playerKeys },
     { key: "watchStats", type: "toggle", label: "Watch stats", description: "Counts how long you watch (on this PC only). See them under your profile menu → Your stats.", defaultValue: DEFAULTS.watchStats },
     { key: "whoIsWatching", type: "toggle", label: "Who's watching?", description: "With more than one viewer, choose who's watching at start. Each viewer has their own library, stats, volume and party name.", defaultValue: DEFAULTS.whoIsWatching },
-    { key: "pip", type: "toggle", label: "Picture-in-picture button", description: "Keep watching in a small floating window while you use other apps. In the dx.bi app it also keeps playing while you browse dx.bi.", defaultValue: DEFAULTS.pip },
+    { key: "pip", type: "toggle", label: "Picture-in-picture button", description: "Keep watching in a small floating window while you use other apps. In the CastOre app it also keeps playing while you browse CastOre.", defaultValue: DEFAULTS.pip },
     { key: "addonTools", type: "toggle", label: "Addon order & backup", description: "Adds a button to the Addons page to reorder your addons (the order streams and catalogs appear in) and to back them up or restore them.", defaultValue: DEFAULTS.addonTools },
     { key: "externalPlayer", type: "toggle", label: "Open in mpv / VLC button", description: "Adds a button to the player that hands the stream to mpv or VLC (only shown when one is installed). Handy when a file stutters or won't play here: they handle more formats and are lighter on slower PCs.", defaultValue: DEFAULTS.externalPlayer },
     { key: "playerClock", type: "toggle", label: "Show the time in the player", description: "The time now and when this ends, at the top right, while the controls are showing.", defaultValue: DEFAULTS.playerClock },
@@ -422,7 +421,7 @@
     { key: "partySounds", type: "toggle", label: "Watch party: sounds", description: "Soft chimes when people join, leave or send a message.", defaultValue: DEFAULTS.partySounds },
     { key: "splash", type: "toggle", label: "Intro animation", description: "Plays once each time the app starts.", defaultValue: DEFAULTS.splash },
     { key: "introSound", type: "toggle", label: "Intro sound", description: "Play the intro's score (a 'ta-dum', a chord and a whoosh).", defaultValue: DEFAULTS.introSound },
-    { key: "profileSync", type: "toggle", label: "Keep viewers the same on every device", description: "Off unless you turn it on. With two or more viewers, your viewers and each one's library, hidden titles and Home follow your Stremio account through dx.bi's sync server. To know which account is yours, this device sends the server your Stremio login key, and the server asks Stremio's own API whose it is. The key is never saved (the server keeps only your account id and a hash). The parental PIN stays on each device. The server's code: github.com/notdxbi/dxbi-stremio/tree/main/tools/profile-sync", defaultValue: DEFAULTS.profileSync },
+    { key: "profileSync", type: "toggle", label: "Keep viewers the same on every device", description: "Off unless you turn it on. With two or more viewers, your viewers and each one's library, hidden titles and Home follow your Stremio account through CastOre's sync server. To know which account is yours, this device sends the server your Stremio login key, and the server asks Stremio's own API whose it is. The key is never saved (the server keeps only your account id and a hash). The parental PIN stays on each device.", defaultValue: DEFAULTS.profileSync },
     { key: "uiSounds", type: "toggle", label: "Interface sounds", description: "Soft sounds for tabs, opening titles, previews, My List, player controls and keyboard navigation.", defaultValue: DEFAULTS.uiSounds },
     {
       key: "soundVolume",
@@ -554,7 +553,7 @@
     let choice = 1;
     try {
       choice = await alert("question", "Keep viewers the same on every device?",
-        "dx.bi's sync server keeps your viewers, their libraries, hidden titles and Home layout under your Stremio account.\n\n" +
+        "CastOre's sync server keeps your viewers, their libraries, hidden titles and Home layout under your Stremio account.\n\n" +
         "To know which account is yours, this device sends the server your Stremio login key, and the server asks Stremio's own API whose it is. " +
         "The key is never saved: the server keeps only your account id, a hash of the key and the viewer data. Your addons, links and debrid keys are never sent.\n\n" +
         "Turn it on on each device you want to share viewers. You can turn it off any time.",
@@ -1279,7 +1278,7 @@
         <div class="dx-hero-slide" data-i="${i}">
           <div class="dx-hero-backdrop" style="${esc(`background-image:url(${JSON.stringify(this.background(m))})`)}"></div>
           <div class="dx-hero-content">
-            <div class="dx-hero-kicker"><b>DX.BI</b>${type === "series" ? labels.series : labels.movie}</div>
+            <div class="dx-hero-kicker"><b>CastOre</b>${type === "series" ? labels.series : labels.movie}</div>
             ${logo ? `<img class="dx-hero-logo" src="${esc(logo)}" alt="${esc(m.name)}" draggable="false">` : `<h1 class="dx-hero-title">${esc(m.name)}</h1>`}
             <div class="dx-hero-meta">${metaBits.join("")}</div>
             <p class="dx-hero-desc">${esc(m.description)}</p>
@@ -3647,7 +3646,7 @@
           </div>`).join("")}
           ${tmdb.total > tmdb.reviews.length ? `<a class="dxr-link" href="${esc(tmdb.url)}" target="_blank" rel="noopener">All ${esc(tmdb.total)} reviews on TMDB</a>` : ""}</div>`);
       } else if (tmdb && tmdb.error) {
-        parts.push(`<div class="dxe-section"><div class="dxe-label">Audience reviews</div><p class="dxr-note">${esc(tmdb.error)}. Check the key in Settings → ${SETTINGS_SECTION} → Plugins → dx.bi.</p></div>`);
+        parts.push(`<div class="dxe-section"><div class="dxe-label">Audience reviews</div><p class="dxr-note">${esc(tmdb.error)}. Check the key in Settings → ${SETTINGS_SECTION} → Plugins → CastOre.</p></div>`);
       } else if (tmdb) {
         parts.push(`<div class="dxe-section"><div class="dxe-label">Audience reviews</div><p class="dxr-note">No one has reviewed this on TMDB yet.</p></div>`);
       }
@@ -3656,7 +3655,7 @@
       const hints = [];
       if (!settings.tmdbKey.trim()) hints.push("a free TMDB key for audience reviews");
       if (!settings.mdblistKey.trim()) hints.push("a free MDBList key for audience and Letterboxd scores");
-      if (hints.length) parts.push(`<p class="dxr-note">Want more? Add ${hints.join(" and ")} in Settings → ${SETTINGS_SECTION} → Plugins → dx.bi.</p>`);
+      if (hints.length) parts.push(`<p class="dxr-note">Want more? Add ${hints.join(" and ")} in Settings → ${SETTINGS_SECTION} → Plugins → CastOre.</p>`);
       const credits = [data.fromMdblist ? "Scores from MDBList" : scores.length ? "Scores from Wikidata" : "", wiki && wiki.text && wiki.text.length ? "Summary from Wikipedia (CC BY-SA)" : "", tmdb && tmdb.reviews ? "This product uses the TMDB API but is not endorsed or certified by TMDB" : ""].filter(Boolean);
       if (credits.length) parts.push(`<p class="dxr-credit">${credits.map(esc).join(" · ")}</p>`);
       return parts.join("");
@@ -4011,7 +4010,7 @@
 
     const fallback = () => {
       // Simple, compositor-only animation if video playback isn't available
-      el.innerHTML = '<div class="dx-splash-mark">DX.BI</div>';
+      el.innerHTML = '<div class="dx-splash-mark">CastOre</div>';
       setTimeout(finish, 1700);
     };
     // Older dx.bi TV apps get the light version: decoding the film in the page is the heaviest moment
@@ -4095,9 +4094,9 @@
     // The player keeps Stremio's own title: other plugins read it to label the stream
     if (currentRoute() === "player") return;
     const current = document.title || "";
-    if (current === "dx.bi" || current.endsWith(" · dx.bi")) return;
+    if (current === "CastOre" || current.endsWith(" · CastOre")) return;
     const page = current.replace(/\s*[-–|]?\s*Stremio.*$/i, "").replace(/^web\.stremio\.com$/i, "").trim();
-    document.title = page ? `${page} · dx.bi` : "dx.bi";
+    document.title = page ? `${page} · CastOre` : "CastOre";
   }
 
   // ---------------------------------------------------------------------------
@@ -4298,7 +4297,7 @@
     // Ready-to-play first. HDR beats Dolby Vision, which stalls on some decoders, and an encode
     // beats a huge remux: the pick has to start and keep playing.
     rank(d) {
-      return (d.instant ? 1e5 : 0) + d.res * 10 + (d.dv ? 1 : d.hdr ? 2 : 0) + (this.SOURCE[d.source] || 0) - (d.lesser ? 15000 : 0);
+      return (d.instant ? 1e5 : 0) + (d.seeds >= 5 ? 8000 : d.seeds >= 1 ? 2000 : -20000) + d.res * 10 + (d.dv ? 1 : d.hdr ? 2 : 0) + (this.SOURCE[d.source] || 0) - (d.lesser ? 15000 : 0);
     },
 
     best(list) {
@@ -7787,7 +7786,7 @@
       const el = document.createElement("div");
       el.className = "dxw-settings";
       let group = "";
-      let html = '<div class="dxw-head"><h2>DX.BI</h2><span>Saved in this browser</span></div>';
+      let html = '<div class="dxw-head"><h2>CastOre</h2><span>Saved in this browser</span></div>';
       for (const o of SCHEMA) {
         // (Stremio Enhanced can do what a browser can't: there every option is shown)
         if (o.tvOnly || (!API && this.HIDDEN.has(o.key))) continue;
@@ -7878,7 +7877,7 @@
       const group = first.cloneNode(false);
       group.classList.add("dxs-group");
       const l = label.cloneNode(false);
-      l.textContent = "dx.bi";
+      l.textContent = "CastOre";
       const a = item.cloneNode(true);
       [...a.classList].filter((c) => c.startsWith("selected")).forEach((c) => a.classList.remove(c));
       a.classList.add("dxs-item");
@@ -7898,8 +7897,14 @@
         }
       }
       const text = a.querySelector('[class*="item-label"]') || a.lastElementChild;
-      if (text) text.textContent = "dx.bi";
-      group.append(l, a);
+      if (text) text.textContent = "CastOre";
+      const addonsLink = a.cloneNode(true);
+      addonsLink.classList.remove("dxs-item");
+      addonsLink.classList.add("dxs-addons-item");
+      addonsLink.setAttribute("href", "#/addons");
+      const aText = addonsLink.querySelector('[class*="item-label"]') || addonsLink.lastElementChild;
+      if (aText) aText.textContent = "הרחבות (Addons)";
+      group.append(l, a, addonsLink);
       first.before(group);
     },
 
@@ -7932,7 +7937,7 @@
       page.className = `${theirs ? theirs.className : ""} dxs-page`;
       const h1 = head && head.querySelector("h1");
       const p = head && head.querySelector("p");
-      page.innerHTML = `<div class="${head ? head.className : ""} dxs-head"><h1 class="${h1 ? h1.className : ""}">dx.bi</h1><p class="${p ? p.className : ""}">${IN_TV ? "Settings, viewers, Home and help" : API ? "Saved by Stremio Enhanced" : "Saved in this browser"}</p></div>`;
+      page.innerHTML = `<div class="${head ? head.className : ""} dxs-head"><h1 class="${h1 ? h1.className : ""}">CastOre</h1><p class="${p ? p.className : ""}">${IN_TV ? "Settings, viewers, Home and help" : API ? "Saved by Stremio Enhanced" : "Saved in this browser"}</p></div>`;
       if (IN_TV) {
         // the TV app fills this (dxbi-tv.js ensureSettingsEntry)
         const list = document.createElement("div");
@@ -8050,6 +8055,2324 @@
     const t = e.target;
     if (t instanceof Element && t.closest('#app [class*="discover-content"] [class*="meta-item-container"]')) document.body.classList.add("dx-discover-picked");
   }
+    // CastOre v2: the top search bar leads to Discover. Stremio opens #/search when the (inactive)
+  // bar is clicked; from any page except Discover that click goes to #/discover instead. On Discover
+  // the click keeps Stremio's own behaviour, so the search page and typing a query still work.
+  function onCastoreSearchToDiscover(e) {
+    const t = e.target;
+    if (!(t instanceof Element)) return;
+    const bar = t.closest('#app nav[class*="horizontal-nav-bar"] [class*="search-bar-container"]');
+    if (!bar || bar.classList.contains("active") || bar.querySelector("input")) return;
+    const route = currentRoute();
+    if (route === "discover" || route === "search") return;
+    e.preventDefault();
+    e.stopPropagation();
+    location.hash = "#/discover";
+  }
+
+
+  // CastOre UI v3: 5-button Sidebar (Home, Movies, Series, Library, Settings; Addons lives in Settings)
+  (function castoreSidebarV3() {
+    const MOVIE_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2.5"/><path d="M7 4v16M17 4v16M2 9h5M2 15h5M17 9h5M17 15h5"/></svg>';
+    const SERIES_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2.5"/><path d="M8 21h8M12 19v2"/></svg>';
+
+    function syncSidebar() {
+      const nav = document.querySelector('#app nav[class*="vertical-nav-bar"]');
+      if (!nav) return;
+      const disc = nav.querySelector('a[href="#/discover"], a[href^="#/discover/movie"]');
+      if (disc && !disc.dataset.castoreMovies) {
+        disc.dataset.castoreMovies = "1";
+        disc.setAttribute("href", "#/discover/movie");
+        disc.setAttribute("title", "סרטים");
+        const oldSvg = disc.querySelector("svg");
+        if (oldSvg) {
+          const tmp = document.createElement("div");
+          tmp.innerHTML = MOVIE_SVG;
+          const ns = tmp.firstElementChild;
+          if (ns) {
+            ns.setAttribute("class", oldSvg.getAttribute("class") || "");
+            oldSvg.replaceWith(ns);
+          }
+        }
+        const lbl = disc.querySelector('[class*="label"]');
+        if (lbl) lbl.textContent = "סרטים";
+      }
+      if (disc && !nav.querySelector('a[data-castore-series="1"]')) {
+        const ser = disc.cloneNode(true);
+        ser.removeAttribute("data-castore-movies");
+        ser.dataset.castoreSeries = "1";
+        ser.setAttribute("href", "#/discover/series");
+        ser.setAttribute("title", "סדרות");
+        [...ser.classList].filter((c) => c.includes("selected")).forEach((c) => ser.classList.remove(c));
+        const sSvg = ser.querySelector("svg");
+        if (sSvg) {
+          const tmp = document.createElement("div");
+          tmp.innerHTML = SERIES_SVG;
+          const ns = tmp.firstElementChild;
+          if (ns) {
+            ns.setAttribute("class", sSvg.getAttribute("class") || "");
+            sSvg.replaceWith(ns);
+          }
+        }
+        const lbl = ser.querySelector('[class*="label"]');
+        if (lbl) lbl.textContent = "סדרות";
+        disc.after(ser);
+      }
+      // Update active selected state for Movies vs Series
+      const h = location.hash || "#/";
+      const mBtn = nav.querySelector('a[data-castore-movies="1"]');
+      const sBtn = nav.querySelector('a[data-castore-series="1"]');
+      if (mBtn && sBtn) {
+        const isSeries = /^#\/discover\/series/i.test(h);
+        const isMovies = /^#\/discover\/movie/i.test(h) || h === "#/discover";
+        mBtn.classList.toggle("castore-selected", isMovies);
+        sBtn.classList.toggle("castore-selected", isSeries);
+        if (isSeries) mBtn.classList.remove("selected");
+      }
+    }
+
+    const mo = new MutationObserver(() => syncSidebar());
+    mo.observe(document.documentElement, { childList: true, subtree: true });
+    window.addEventListener("hashchange", () => setTimeout(syncSidebar, 50));
+    setTimeout(syncSidebar, 250);
+  })();
+
+  // CastOre: Automatic Startup Addon Pack Installer + Working Toast + Clickable Addons Bar
+  (function castoreAddonPack() {
+    const PRESET_URLS = [
+      "https://v3-channels.strem.io/manifest.json",
+      "https://watchhub.strem.io/manifest.json",
+      "https://caching.stremio.net/publicdomainmovies.now.sh/manifest.json",
+      "https://torrentio.strem.fun/manifest.json",
+      "https://meteorfortheweebs.midnightignite.me/eyJjYWNoZWRPbmx5IjpmYWxzZSwic2tpcFJlbGVhc2VGaWx0ZXIiOnRydWUsInJlbW92ZVRyYXNoIjp0cnVlLCJyZW1vdmVTYW1wbGVzIjp0cnVlLCJhbGxvd0FkdWx0IjpmYWxzZSwiZXhjbHVkZTNEIjp0cnVlLCJlbmFibGVTZWFEZXgiOmZhbHNlLCJzaG93WW91ck1lZGlhIjpmYWxzZSwiaGlkZVlvdXJNZWRpYVN0cmVhbXMiOnRydWUsInlvdXJNZWRpYUxlZ2FjeU1vZGUiOmZhbHNlLCJtaW5TZWVkZXJzIjozLCJtYXhSZXN1bHRzIjowLCJtYXhQZXJSZXNvbHV0aW9uIjo1LCJtYXhTaXplQnl0ZXMiOjEyODg0OTAxODg4LCJyZXNvbHV0aW9ucyI6W10sImV4Y2x1ZGVkUmVzb2x1dGlvbnMiOlsiNGsiXSwicHJlZmVycmVkTGFuZ3MiOlsiZW4iLCJoZSIsIm11bHRpIl0sImxhbmd1YWdlcyI6W10sImV4Y2x1ZGVkTGFuZ3MiOltdLCJyZXN1bHRGb3JtYXQiOlsidGl0bGUiLCJxdWFsaXR5Iiwic2l6ZSIsImF1ZGlvIiwic2VlZGVycyJdLCJsYW5ndWFnZUZvcm1hdCI6ImZsYWdzIiwic29ydE9yZGVyIjpbInBhY2siLCJyZXNvbHV0aW9uIiwicXVhbGl0eSIsInNlZWRlcnMiLCJzaXplIiwic2NvcmUiLCJsYW5ndWFnZSIsImhkciIsImNvZGVjIiwieW91cm1lZGlhIiwiY2FjaGVkIiwic2VhZGV4Il0sImFsbG93UDJQIjp0cnVlLCJleGNsdWRlZFNvdXJjZXMiOltdfQ/manifest.json",
+      "https://4b139a4b7f94-ktuvit-stremio.baby-beamup.club/manifest.json",
+      "https://torrentsdb.com/eyJxdWFsaXR5ZmlsdGVyIjpbImNhbSIsInNjciIsIjRrIl0sImxpbWl0IjoiNSIsInNpemVmaWx0ZXIiOiIxMkdCLDZHQiJ9/manifest.json",
+      "https://comet.elfhosted.com/eyJtYXhSZXN1bHRzUGVyUmVzb2x1dGlvbiI6NSwibWF4U2l6ZSI6MTI4ODQ5MDE4ODguMCwiY2FjaGVkT25seSI6ZmFsc2UsInNvcnRDYWNoZWRVbmNhY2hlZFRvZ2V0aGVyIjpmYWxzZSwicmVtb3ZlVHJhc2giOnRydWUsInJlc3VsdEZvcm1hdCI6WyJhbGwiXSwiZGVicmlkU2VydmljZXMiOltdLCJlbmFibGVUb3JyZW50Ijp0cnVlLCJkZWR1cGxpY2F0ZVN0cmVhbXMiOmZhbHNlLCJzY3JhcGVEZWJyaWRBY2NvdW50VG9ycmVudHMiOmZhbHNlLCJkZWJyaWRTdHJlYW1Qcm94eVBhc3N3b3JkIjoiIiwibGFuZ3VhZ2VzIjp7InJlcXVpcmVkIjpbXSwiYWxsb3dlZCI6W10sImV4Y2x1ZGUiOltdLCJwcmVmZXJyZWQiOltdfSwicmVzb2x1dGlvbnMiOnsicjIxNjBwIjpmYWxzZSwicjE0NDBwIjpmYWxzZX0sIm9wdGlvbnMiOnsicmVtb3ZlX3JhbmtzX3VuZGVyIjotMTAwMDAwMDAwMDAsImFsbG93X2VuZ2xpc2hfaW5fbGFuZ3VhZ2VzIjpmYWxzZSwicmVtb3ZlX3Vua25vd25fbGFuZ3VhZ2VzIjpmYWxzZX19/manifest.json",
+      "https://israel-tv.israeltv2.workers.dev/manifest.json",
+      "https://bbab4a35b833-more-like-this.baby-beamup.club/manifest.json",
+      "https://hebsync.vago.co.il/manifest.json",
+      "https://streailer.elfhosted.com/manifest.json",
+      "https://94c8cb9f702d-tmdb-addon.baby-beamup.club/manifest.json"
+];
+
+    let running = false;
+
+    async function waitForCore(maxMs = 15000) {
+      const t0 = Date.now();
+      while (Date.now() - t0 < maxMs) {
+        try {
+          const ctx = await core().getState("ctx");
+          if (ctx && ctx.profile) return ctx;
+        } catch {}
+        await new Promise((r) => setTimeout(r, 400));
+      }
+      return null;
+    }
+
+    async function getInstalledSet() {
+      const ctx = await core().getState("ctx").catch(() => null);
+      const list = (ctx && ctx.profile && Array.isArray(ctx.profile.addons)) ? ctx.profile.addons : [];
+      return new Set(list.map((a) => a && a.transportUrl).filter(Boolean));
+    }
+
+    function showToast(title, sub, showRetry = false) {
+      let toast = document.getElementById("castore-addon-toast");
+      if (!toast) {
+        toast = document.createElement("div");
+        toast.id = "castore-addon-toast";
+        toast.dir = "rtl";
+        toast.style.cssText = [
+          "position:fixed",
+          "right:22px",
+          "bottom:22px",
+          "z-index:99999",
+          "max-width:360px",
+          "padding:14px 16px",
+          "border-radius:16px",
+          "background:rgba(10,17,34,0.86)",
+          "border:1px solid rgba(255,255,255,0.16)",
+          "backdrop-filter:blur(22px) saturate(170%)",
+          "-webkit-backdrop-filter:blur(22px) saturate(170%)",
+          "box-shadow:inset 0 1px 0 rgba(255,255,255,0.22), 0 14px 36px rgba(0,0,0,0.5)",
+          "color:#D4DAE6",
+          "font-family:inherit",
+          "display:flex",
+          "flex-direction:column",
+          "gap:6px",
+        ].join(";");
+        document.body.appendChild(toast);
+      }
+      toast.innerHTML = `
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;">
+          <strong style="font-size:0.9rem;color:#DCE2EE;">${title}</strong>
+          <button type="button" class="co-toast-close" style="background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.14);color:#D4DAE6;border-radius:999px;width:26px;height:26px;cursor:pointer;font-size:0.8rem;line-height:1;">✕</button>
+        </div>
+        <div style="font-size:0.8rem;color:rgba(203,213,225,0.82);">${sub}</div>
+        ${showRetry ? '<button type="button" class="co-toast-retry" style="align-self:flex-start;margin-top:4px;padding:0.35rem 0.85rem;border-radius:999px;background:var(--co-grad);border:none;color:#E2E8F0;font-weight:700;font-size:0.78rem;cursor:pointer;">נסה שוב</button>' : ""}
+      `;
+      toast.querySelector(".co-toast-close").addEventListener("click", () => toast.remove());
+      const retry = toast.querySelector(".co-toast-retry");
+      if (retry) retry.addEventListener("click", () => installAll(null, null, true));
+      return toast;
+    }
+
+    async function installAll(btn, statusEl, isAuto = false) {
+      if (running) return;
+      running = true;
+      if (btn) btn.disabled = true;
+      const setMsg = (title, sub, retry = false) => {
+        if (statusEl) statusEl.textContent = sub;
+        showToast(title, sub, retry);
+      };
+
+      const installed = await getInstalledSet();
+      const missing = PRESET_URLS.filter((u) => !installed.has(u));
+      if (!missing.length) {
+        running = false;
+        if (btn) btn.disabled = false;
+        if (!isAuto) setMsg("חבילת CastOre מעודכנת", `כל ${PRESET_URLS.length} ההרחבות כבר מותקנות ✓`);
+        return;
+      }
+
+      setMsg("מתקין הרחבות CastOre", `נמצאו ${missing.length} הרחבות חסרות — מתקין אוטומטית…`);
+      let added = 0, failed = 0;
+
+      for (let i = 0; i < missing.length; i++) {
+        const url = missing[i];
+        setMsg("מתקין הרחבות CastOre", `מתקין ${i + 1} מתוך ${missing.length}…`);
+        try {
+          const res = await fetch(url);
+          if (!res.ok) throw new Error("HTTP " + res.status);
+          const manifest = await res.json();
+          await core().dispatch({
+            action: "Ctx",
+            args: {
+              action: "InstallAddon",
+              args: { manifest, transportUrl: url, flags: { official: false, protected: false } },
+            },
+          });
+          added++;
+        } catch {
+          failed++;
+        }
+      }
+
+      running = false;
+      if (btn) btn.disabled = false;
+      const summary = `הותקנו ${added} הרחבות${failed ? ` · ${failed} נכשלו` : " ✓"}`;
+      setMsg("הרחבות CastOre מוכנות", summary, failed > 0);
+      if (!failed) {
+        setTimeout(() => {
+          const t = document.getElementById("castore-addon-toast");
+          if (t) t.remove();
+        }, 6500);
+      }
+    }
+
+    async function exportAll(statusEl) {
+      const installed = [...(await getInstalledSet())];
+      const text = installed.join("\n\n");
+      try {
+        await navigator.clipboard.writeText(text);
+        if (statusEl) statusEl.textContent = `הועתקו ${installed.length} קישורי הרחבות ללוח`;
+        showToast("גיבוי הרחבות", `הועתקו ${installed.length} קישורים ללוח ✓`);
+      } catch {
+        if (statusEl) statusEl.textContent = `נמצאו ${installed.length} הרחבות`;
+      }
+    }
+
+    function ensureBar() {
+      if (!(location.hash || "").startsWith("#/addons")) return;
+      const host = document.querySelector('#app [class*="addons-list-container"], #app [class*="addons-content"], #app [class*="addons-container"]');
+      if (!host || host.querySelector(".castore-pack-bar")) return;
+      const bar = document.createElement("div");
+      bar.className = "castore-person-banner castore-pack-bar";
+      bar.dir = "rtl";
+      bar.style.cssText = "position:relative;z-index:15;margin:calc(var(--dx-nav-h, 64px) + 18px) 2.2rem 1.1rem calc(var(--co-side, 96px) + 1.2rem);";
+      bar.innerHTML = `
+        <div>
+          <strong>חבילת ההרחבות של CastOre (${PRESET_URLS.length} הרחבות)</strong>
+          <div class="castore-pack-status" style="font-size:0.78rem;opacity:0.78;margin-top:2px;">מותקן אוטומטית בכניסה · אפשר גם לשחזר ידנית בלחיצה</div>
+        </div>
+        <div style="display:flex;gap:0.55rem;flex-wrap:wrap;">
+          <button type="button" class="castore-pack-install" style="cursor:pointer;padding:0.5rem 1.1rem;border-radius:999px;background:var(--co-grad);border:1px solid rgba(255,255,255,0.22);color:#D4DAE6;font-weight:700;font-size:0.82rem;">התקן / שחזר הכל</button>
+          <button type="button" class="castore-pack-export" style="cursor:pointer;padding:0.5rem 0.95rem;border-radius:999px;background:var(--co-glass-btn);border:1px solid var(--co-border-strong);color:#D4DAE6;font-weight:600;font-size:0.82rem;">העתק רשימה נוכחית</button>
+        </div>
+      `;
+      const statusEl = bar.querySelector(".castore-pack-status");
+      const installBtn = bar.querySelector(".castore-pack-install");
+      const exportBtn = bar.querySelector(".castore-pack-export");
+      installBtn.addEventListener("click", () => installAll(installBtn, statusEl, false));
+      exportBtn.addEventListener("click", () => exportAll(statusEl));
+      host.prepend(bar);
+    }
+
+    // Auto-run once core is ready on startup
+    waitForCore().then((ctx) => {
+      if (ctx) setTimeout(() => installAll(null, null, true), 1200);
+    });
+
+    function scheduleBar() {
+      if (!(location.hash || "").startsWith("#/addons")) return;
+      setTimeout(ensureBar, 300);
+      setTimeout(ensureBar, 900);
+    }
+    window.addEventListener("hashchange", scheduleBar);
+    scheduleBar();
+  })();
+
+  // CastOre Stage B2: Detail page rows (Collection & Similar + Director & Lead Cast)
+  (function castoreDetailRows() {
+    const cache = new Map();
+    let lastHash = "";
+
+    function tmdbFetch(path) {
+      const token = (settings.tmdbKey || "").trim();
+      if (!token) return Promise.resolve(null);
+      const isBearer = token.startsWith("eyJ");
+      const sep = path.includes("?") ? "&" : "?";
+      const url = `https://api.themoviedb.org/3${path}${isBearer ? "" : `${sep}api_key=${encodeURIComponent(token)}`}`;
+      const opts = isBearer ? { headers: { Authorization: `Bearer ${token}` } } : {};
+      return fetch(url, opts).then((r) => (r.ok ? r.json() : null)).catch(() => null);
+    }
+
+    async function loadDetailExtras(type, rawId) {
+      const key = `${type}:${rawId}`;
+      if (cache.has(key)) return cache.get(key);
+      const kind = type === "series" ? "tv" : "movie";
+      let tmdbId = null;
+      if (/^tmdb:\d+$/i.test(rawId)) {
+        tmdbId = rawId.split(":")[1];
+      } else if (/^tt\d+$/i.test(rawId)) {
+        const found = await tmdbFetch(`/find/${encodeURIComponent(rawId)}?external_source=imdb_id`);
+        const hit = found && ((kind === "movie" ? found.movie_results : found.tv_results) || [])[0];
+        if (hit) tmdbId = String(hit.id);
+      }
+      if (!tmdbId) return null;
+
+      const [details, recs, similar, credits] = await Promise.all([
+        tmdbFetch(`/${kind}/${tmdbId}?language=he-IL`),
+        tmdbFetch(`/${kind}/${tmdbId}/recommendations?language=en-US&page=1`),
+        tmdbFetch(`/${kind}/${tmdbId}/similar?language=en-US&page=1`),
+        tmdbFetch(`/${kind}/${tmdbId}/credits?language=en-US`),
+      ]);
+
+      // Row 1: Collection (franchise) + Recommendations + Similar
+      const row1Map = new Map();
+      if (kind === "movie" && details && details.belongs_to_collection && details.belongs_to_collection.id) {
+        const col = await tmdbFetch(`/collection/${details.belongs_to_collection.id}?language=en-US`);
+        for (const p of (col && col.parts) || []) {
+          if (String(p.id) !== tmdbId && p.poster_path) {
+            row1Map.set(`movie:${p.id}`, { ...p, _kind: "movie", _tag: "בסדרה" });
+          }
+        }
+      }
+      for (const list of [(recs && recs.results) || [], (similar && similar.results) || []]) {
+        for (const item of list) {
+          if (String(item.id) !== tmdbId && item.poster_path && !row1Map.has(`${kind}:${item.id}`)) {
+            row1Map.set(`${kind}:${item.id}`, { ...item, _kind: kind, _tag: "" });
+          }
+        }
+      }
+
+      // Row 2: Director + top 2 lead cast blended by rating & popularity
+      const people = [];
+      if (credits && Array.isArray(credits.crew)) {
+        const dir = credits.crew.find((c) => c.job === "Director");
+        if (dir) people.push({ id: dir.id, name: dir.name, role: "בימוי" });
+      }
+      if (credits && Array.isArray(credits.cast)) {
+        for (const actor of credits.cast.slice(0, 2)) {
+          if (!people.some((p) => p.id === actor.id)) {
+            people.push({ id: actor.id, name: actor.name, role: "משחק" });
+          }
+        }
+      }
+      const row2Map = new Map();
+      const personCredits = await Promise.all(
+        people.map((p) => tmdbFetch(`/person/${p.id}/combined_credits?language=en-US`).then((c) => ({ p, c })))
+      );
+      for (const { p, c } of personCredits) {
+        if (!c) continue;
+        const pool = p.role === "בימוי"
+          ? (c.crew || []).filter((x) => x.job === "Director")
+          : (c.cast || []);
+        for (const item of pool) {
+          const ik = item.media_type === "tv" ? "tv" : "movie";
+          if ((ik === kind && String(item.id) === tmdbId) || !item.poster_path) continue;
+          const k = `${ik}:${item.id}`;
+          if (!row2Map.has(k)) {
+            row2Map.set(k, {
+              ...item,
+              _kind: ik,
+              _tag: p.name,
+              _score: (item.vote_average || 0) * 10 + Math.min(item.popularity || 0, 120),
+            });
+          }
+        }
+      }
+
+      const row1 = [...row1Map.values()].slice(0, 14);
+      const row2 = [...row2Map.values()].sort((a, b) => b._score - a._score).slice(0, 14);
+
+      // Resolve IMDb IDs for clean Stremio navigation (with tmdb: fallback)
+      const all = [...row1, ...row2];
+      await Promise.all(all.map(async (it) => {
+        const ext = await tmdbFetch(`/${it._kind}/${it.id}/external_ids`);
+        it._stremioId = (ext && ext.imdb_id) || `tmdb:${it.id}`;
+        it._stremioType = it._kind === "tv" ? "series" : "movie";
+      }));
+
+      const res = {
+        row1,
+        row2,
+        peopleNames: people.map((p) => p.name).join(" • "),
+      };
+      cache.set(key, res);
+      return res;
+    }
+
+    function renderRow(title, subtitle, items) {
+      if (!items.length) return "";
+      const cards = items.map((it) => {
+        const name = (it.title || it.name || "").replace(/</g, "&lt;");
+        const year = (it.release_date || it.first_air_date || "").slice(0, 4);
+        const rating = it.vote_average ? `★ ${it.vote_average.toFixed(1)}` : "";
+        const meta = [year, rating, it._tag].filter(Boolean).join(" · ");
+        const poster = `https://image.tmdb.org/t/p/w342${it.poster_path}`;
+        const href = `#/detail/${it._stremioType}/${encodeURIComponent(it._stremioId)}`;
+        return `<a class="castore-person-card" href="${href}">
+          <img class="castore-person-poster" src="${poster}" loading="lazy" alt="${name}"/>
+          <div class="castore-person-name">${name}</div>
+          <div class="castore-person-meta">${meta}</div>
+        </a>`;
+      }).join("");
+      return `<div class="castore-person-section">
+        <div class="castore-person-head">
+          <h3 class="castore-person-title">${title}</h3>
+          ${subtitle ? `<span class="castore-person-sub">${subtitle}</span>` : ""}
+        </div>
+        <div class="castore-person-row">${cards}</div>
+      </div>`;
+    }
+
+    async function ensureDetailRows() {
+      const h = location.hash || "";
+      const m = h.match(/^#\/detail\/(movie|series)\/([^/?]+)/i);
+      if (!m) { lastHash = ""; return; }
+      const host = document.querySelector('#app [class*="metadetails-content"], #app [class*="meta-details-container"]');
+      if (!host) return;
+      if (lastHash === h && host.querySelector(".castore-detail-extras")) return;
+      lastHash = h;
+
+      const old = host.querySelector(".castore-detail-extras");
+      if (old) old.remove();
+
+      if (!(settings.tmdbKey || "").trim()) return;
+      const data = await loadDetailExtras(m[1].toLowerCase(), decodeURIComponent(m[2]));
+      if (!data || location.hash !== h) return;
+      const html = renderRow("עוד בסדרה וכותרים דומים", "", data.row1) +
+                   renderRow("עוד מאותו במאי ושחקנים ראשיים", data.peopleNames, data.row2);
+      if (!html) return;
+
+      const wrap = document.createElement("div");
+      wrap.className = "castore-person-wrap castore-detail-extras";
+      wrap.dir = "rtl";
+      wrap.innerHTML = html;
+      host.appendChild(wrap);
+    }
+
+    window.addEventListener("hashchange", () => { if ((location.hash || "").startsWith("#/detail/")) setTimeout(ensureDetailRows, 400); });
+  })();
+
+  // CastOre Stage B3: Library Screen — Continue Watching & Watch History Stats Panel
+  (function castoreLibraryStats() {
+    function relHeDate(ts) {
+      if (!ts) return "לא ידוע";
+      const d = new Date(ts);
+      if (isNaN(d.getTime())) return "לא ידוע";
+      const days = Math.floor((Date.now() - d.getTime()) / 86400000);
+      if (days <= 0) return "היום";
+      if (days === 1) return "אתמול";
+      if (days < 7) return `לפני ${days} ימים`;
+      const weeks = Math.floor(days / 7);
+      if (weeks < 5) return weeks === 1 ? "לפני שבוע" : `לפני ${weeks} שבועות`;
+      const months = Math.floor(days / 30);
+      return months <= 1 ? "לפני חודש" : `לפני ${months} חודשים`;
+    }
+
+    function readLibraryItems() {
+      const map = new Map();
+      for (const key of ["library_recent", "library"]) {
+        try {
+          const raw = JSON.parse(localStorage.getItem(key) || "null");
+          const list = raw && raw.items ? Object.values(raw.items) : Array.isArray(raw) ? raw : [];
+          for (const it of list) {
+            if (it && it._id && !it.removed) map.set(it._id, it);
+          }
+        } catch {}
+      }
+      return [...map.values()];
+    }
+
+    function ensureLibraryPanel() {
+      if (!(location.hash || "").startsWith("#/library")) return;
+      const host = document.querySelector('#app [class*="library-content"], #app [class*="library-container"]');
+      if (!host || host.querySelector(".castore-lib-stats")) return;
+
+      const items = readLibraryItems();
+      if (!items.length) return;
+
+      const active = items
+        .filter((it) => it.state && (it.state.timeOffset > 0 || it.state.timesWatched > 0 || it.state.lastWatched))
+        .sort((a, b) => new Date((b.state && b.state.lastWatched) || b._mtime || 0) - new Date((a.state && a.state.lastWatched) || a._mtime || 0));
+
+      const totalWatched = items.filter((it) => it.state && it.state.timesWatched > 0).length;
+      const inProgress = active.filter((it) => it.state && it.state.duration > 0 && (it.state.timeOffset / it.state.duration) < 0.92).length;
+
+      const cards = active.slice(0, 10).map((it) => {
+        const st = it.state || {};
+        let pct = 0;
+        if (st.duration > 0 && st.timeOffset > 0) {
+          pct = Math.min(100, Math.round((st.timeOffset / st.duration) * 100));
+        } else if (st.timesWatched > 0) {
+          pct = 100;
+        }
+        const last = relHeDate(st.lastWatched || it._mtime);
+        const epMatch = st.video_id && String(st.video_id).match(/:(\d+):(\d+)$/);
+        const epLabel = epMatch ? `עונה ${epMatch[1]} פרק ${epMatch[2]}` : (it.type === "series" ? "סדרה" : "סרט");
+        const name = String(it.name || "").replace(/</g, "&lt;");
+        const href = `#/detail/${encodeURIComponent(it.type || "movie")}/${encodeURIComponent(it._id)}`;
+        const poster = it.poster ? `<img class="castore-lib-thumb" src="${it.poster}" loading="lazy" alt="${name}"/>` : "";
+        return `<a class="castore-lib-card" href="${href}">
+          ${poster}
+          <div class="castore-lib-info">
+            <div class="castore-lib-name">${name}</div>
+            <div class="castore-lib-meta">${epLabel} · נצפה ${last}</div>
+            <div class="castore-lib-bar"><span style="width:${pct}%"></span></div>
+            <div class="castore-lib-pct">${pct}% הושלם</div>
+          </div>
+        </a>`;
+      }).join("");
+
+      const panel = document.createElement("div");
+      panel.className = "castore-lib-stats";
+      panel.dir = "rtl";
+      panel.innerHTML = `
+        <div class="castore-lib-head">
+          <div>
+            <h3 class="castore-person-title">היסטוריית צפייה והתקדמות</h3>
+            <span class="castore-person-sub">${items.length} כותרים בספרייה · ${inProgress} בתהליך צפייה · ${totalWatched} הושלמו</span>
+          </div>
+        </div>
+        <div class="castore-lib-row">${cards}</div>
+      `;
+      host.prepend(panel);
+    }
+
+    function scheduleLib() {
+      if (!(location.hash || "").startsWith("#/library")) return;
+      setTimeout(ensureLibraryPanel, 300);
+      setTimeout(ensureLibraryPanel, 900);
+    }
+    window.addEventListener("hashchange", scheduleLib);
+    scheduleLib();
+  })();
+
+  // CastOre: Actor & Director search inside #/search via TMDB (uses settings.tmdbKey)
+  const castorePersonSearch = {
+    cache: new Map(),
+    timer: null,
+    lastQuery: "",
+    seq: 0,
+
+    getQuery() {
+      const h = location.hash || "";
+      if (!/^#\/search\b/.test(h)) return "";
+      const qIdx = h.indexOf("?");
+      if (qIdx === -1) return "";
+      const sp = new URLSearchParams(h.slice(qIdx + 1));
+      return (sp.get("search") || sp.get("query") || "").trim();
+    },
+
+    remove() {
+      document.querySelectorAll(".castore-person-wrap").forEach((el) => el.remove());
+    },
+
+    async tmdbGet(path, token) {
+      const bearer = token.startsWith("eyJ");
+      const sep = path.includes("?") ? "&" : "?";
+      const url = `https://api.themoviedb.org/3${path}${bearer ? "" : `${sep}api_key=${encodeURIComponent(token)}`}`;
+      const r = await fetch(url, {
+        headers: bearer ? { Authorization: `Bearer ${token}` } : {},
+        signal: AbortSignal.timeout(10000),
+      });
+      if (!r.ok) return null;
+      return r.json();
+    },
+
+    async lookup(query) {
+      const key = query.toLowerCase();
+      if (this.cache.has(key)) return this.cache.get(key);
+      const token = (settings.tmdbKey || "").trim();
+      if (!token) return { needsKey: true };
+      const res = await this.tmdbGet(`/search/person?query=${encodeURIComponent(query)}&include_adult=false&page=1`, token);
+      const people = (res && res.results) || [];
+      if (!people.length) { this.cache.set(key, null); return null; }
+      // Pick the best person match (prefer Directing/Acting + popularity)
+      const qLow = key;
+      const person = people
+        .filter((p) => p && (p.known_for_department === "Directing" || p.known_for_department === "Acting" || p.popularity > 2))
+        .sort((a, b) => {
+          const aExact = (a.name || "").toLowerCase() === qLow ? 1000 : 0;
+          const bExact = (b.name || "").toLowerCase() === qLow ? 1000 : 0;
+          return (bExact + (b.popularity || 0)) - (aExact + (a.popularity || 0));
+        })[0] || people[0];
+      if (!person || !person.id) { this.cache.set(key, null); return null; }
+
+      const credits = await this.tmdbGet(`/person/${person.id}/combined_credits`, token);
+      if (!credits) { this.cache.set(key, null); return null; }
+
+      const dedupeSort = (arr) => {
+        const seen = new Set();
+        return arr
+          .filter((x) => {
+            if (!x || !x.id || !x.poster_path) return false;
+            if (x.media_type !== "movie" && x.media_type !== "tv") return false;
+            const k = `${x.media_type}:${x.id}`;
+            if (seen.has(k)) return false;
+            seen.add(k);
+            return true;
+          })
+          .sort((a, b) => ((b.popularity || 0) * ((b.vote_count || 0) >= 25 ? 1 : 0.25)) - ((a.popularity || 0) * ((a.vote_count || 0) >= 25 ? 1 : 0.25)))
+          .slice(0, 14);
+      };
+
+      const directed = dedupeSort((credits.crew || []).filter((c) => c.job === "Director"));
+      const acted = dedupeSort((credits.cast || []).filter((c) => {
+        const ch = (c.character || "").toLowerCase();
+        if (ch === "self" || ch.startsWith("self ") || ch.startsWith("himself") || ch.startsWith("herself")) return false;
+        if (Array.isArray(c.genre_ids) && c.genre_ids.includes(10767)) return false; // Talk shows
+        return true;
+      }));
+
+      const sections = [];
+      if (person.known_for_department === "Directing") {
+        if (directed.length) sections.push({ label: `בימוי — ${person.name}`, role: "Director", items: directed });
+        if (acted.length >= 2) sections.push({ label: `משחק — ${person.name}`, role: "Actor", items: acted });
+      } else {
+        if (acted.length) sections.push({ label: `משחק — ${person.name}`, role: "Actor", items: acted });
+        if (directed.length) sections.push({ label: `בימוי — ${person.name}`, role: "Director", items: directed });
+      }
+      if (!sections.length) { this.cache.set(key, null); return null; }
+
+      // Resolve IMDb IDs in parallel so each card opens natively in Stremio
+      const allItems = [...new Map(sections.flatMap((s) => s.items).map((x) => [`${x.media_type}:${x.id}`, x])).values()];
+      const extResults = await Promise.all(allItems.map((x) => this.tmdbGet(`/${x.media_type}/${x.id}/external_ids`, token).catch(() => null)));
+      const imdbMap = new Map();
+      allItems.forEach((x, i) => {
+        const id = extResults[i] && extResults[i].imdb_id;
+        if (id && /^tt\d+/.test(id)) imdbMap.set(`${x.media_type}:${x.id}`, id);
+      });
+
+      const resolvedSections = sections.map((s) => ({
+        ...s,
+        items: s.items
+          .map((x) => ({
+            imdb: imdbMap.get(`${x.media_type}:${x.id}`),
+            type: x.media_type === "tv" ? "series" : "movie",
+            title: x.title || x.name || "",
+            year: (x.release_date || x.first_air_date || "").slice(0, 4),
+            rating: x.vote_average ? x.vote_average.toFixed(1) : "",
+            poster: `https://image.tmdb.org/t/p/w342${x.poster_path}`,
+          }))
+          .filter((x) => x.imdb),
+      })).filter((s) => s.items.length > 0);
+
+      const out = resolvedSections.length ? {
+        personName: person.name,
+        avatar: person.profile_path ? `https://image.tmdb.org/t/p/w185${person.profile_path}` : "",
+        sections: resolvedSections,
+      } : null;
+      this.cache.set(key, out);
+      return out;
+    },
+
+    render(data) {
+      this.remove();
+      const host = document.querySelector('#app [class*="search-content"]') || document.querySelector('#app [class*="search-container"]');
+      if (!host) return;
+      const wrap = document.createElement("div");
+      wrap.className = "castore-person-wrap";
+      if (data && data.needsKey) {
+        wrap.innerHTML = `<div class="castore-person-banner">
+          <span>לחיפוש גם לפי <b>שחקן או במאי</b> — הדבק מפתח TMDB חינמי בהגדרות CastOre</span>
+          <a href="#/settings/dxbi">פתח הגדרות</a>
+        </div>`;
+        host.prepend(wrap);
+        return;
+      }
+      if (!data || !data.sections || !data.sections.length) return;
+      for (const sec of data.sections) {
+        const secEl = document.createElement("div");
+        secEl.className = "castore-person-section";
+        const avatarHtml = data.avatar ? `<img class="castore-person-avatar" src="${esc(data.avatar)}" alt="" />` : "";
+        const cardsHtml = sec.items.map((it) => `
+          <a class="castore-person-card" href="#/detail/${it.type}/${encodeURIComponent(it.imdb)}">
+            <img class="castore-person-poster" src="${esc(it.poster)}" loading="lazy" alt="${esc(it.title)}" />
+            <div class="castore-person-name">${esc(it.title)}</div>
+            <div class="castore-person-meta">${esc([it.year, it.rating ? `★ ${it.rating}` : ""].filter(Boolean).join(" · "))}</div>
+          </a>`).join("");
+        secEl.innerHTML = `
+          <div class="castore-person-head">
+            ${avatarHtml}
+            <h3 class="castore-person-title">${esc(sec.label)}</h3>
+            <span class="castore-person-sub">${sec.items.length} כותרים</span>
+          </div>
+          <div class="castore-person-row">${cardsHtml}</div>`;
+        wrap.appendChild(secEl);
+      }
+      host.prepend(wrap);
+    },
+
+    schedule() {
+      const q = this.getQuery();
+      if (!q || q.length < 3) {
+        this.lastQuery = "";
+        this.remove();
+        return;
+      }
+      if (q === this.lastQuery && document.querySelector(".castore-person-wrap")) return;
+      this.lastQuery = q;
+      clearTimeout(this.timer);
+      const mySeq = ++this.seq;
+      this.timer = setTimeout(async () => {
+        const data = await this.lookup(q).catch(() => null);
+        if (mySeq !== this.seq) return;
+        if (this.getQuery() !== q) return;
+        if (data) this.render(data);
+        else this.remove();
+      }, 380);
+    },
+  };
+  window.addEventListener("hashchange", () => castorePersonSearch.schedule());
+  setInterval(() => {
+    if (location.hash.startsWith("#/search")) castorePersonSearch.schedule();
+    else if (document.querySelector(".castore-person-wrap")) castorePersonSearch.remove();
+  }, 900);
+
+  // CastOre: One-time default subtitle configuration (Hebrew primary, English secondary)
+  // Guarded by localStorage flag so manual user changes are never overridden later.
+  (function castoreDefaultConfig() {
+    const FLAG = "castore.defaultsApplied.v1";
+    try { if (localStorage.getItem(FLAG)) return; } catch (_) { return; }
+    let tries = 0;
+    const timer = setInterval(async () => {
+      tries++;
+      if (tries > 25) { clearInterval(timer); return; }
+      try {
+        if (typeof core !== "function") return;
+        const c = core();
+        if (!c || typeof c.getState !== "function" || typeof c.dispatch !== "function") return;
+        const ctx = await c.getState("ctx").catch(() => null);
+        const current = ctx && ctx.profile && ctx.profile.settings;
+        if (!current) return;
+        clearInterval(timer);
+        const next = Object.assign({}, current);
+        let changed = false;
+        if (!next.subtitlesLanguage || next.subtitlesLanguage === "eng") {
+          next.subtitlesLanguage = "heb";
+          changed = true;
+        }
+        if (!next.secondarySubtitlesLanguage) {
+          next.secondarySubtitlesLanguage = "eng";
+          changed = true;
+        }
+        if (changed) {
+          c.dispatch({ action: "Ctx", args: { action: "UpdateSettings", args: next } });
+        }
+        try { localStorage.setItem(FLAG, "1"); } catch (_) {}
+      } catch (_) {}
+    }, 1200);
+  })();
+
+  // CastOre: Credits & Open-Source Attribution card inside CastOre Settings (#/settings/dxbi)
+  (function castoreCredits() {
+    const HASH_RE = /^#\/settings\/dxbi(?:[/?]|$)/;
+    function mountCredits() {
+      if (!HASH_RE.test(location.hash)) return;
+      const page = document.querySelector(".dxs-page");
+      if (!page || page.querySelector(".castore-credits-card")) return;
+      const card = document.createElement("div");
+      card.className = "castore-credits-card";
+      card.innerHTML =
+        '<h3>About &amp; Credits — CastOre</h3>' +
+        '<div>CastOre UI, addon pack &amp; extensions built for <b>Stremio Enhanced</b>.</div>' +
+        '<div>Core engine derived from <a href="https://github.com/notdxbi/dxbi-stremio" target="_blank" rel="noopener">dxbi-stremio</a> (GPLv3) and powered by the <a href="https://github.com/REVENGE977/stremio-enhanced" target="_blank" rel="noopener">Stremio Enhanced</a> community.</div>';
+      page.appendChild(card);
+    }
+    window.addEventListener("hashchange", () => setTimeout(mountCredits, 180));
+    setTimeout(mountCredits, 500);
+    setInterval(() => {
+      if (HASH_RE.test(location.hash)) mountCredits();
+    }, 1500);
+  })();
+
+  // CastOre: One-time native subtitle addon priority (HebSync > Ktuvit > OpenSubtitles)
+  (function castoreSubPriority() {
+    const FLAG = "castore.subPriority.v1";
+    async function run() {
+      try { if (localStorage.getItem(FLAG)) return; } catch {}
+      const t0 = Date.now();
+      let ctx = null;
+      while (Date.now() - t0 < 15000) {
+        try {
+          ctx = await core().getState("ctx");
+          if (ctx && ctx.profile && Array.isArray(ctx.profile.addons) && ctx.profile.addons.length) break;
+        } catch {}
+        await new Promise((r) => setTimeout(r, 500));
+      }
+      if (!ctx || !ctx.profile || !Array.isArray(ctx.profile.addons)) return;
+
+      const addons = ctx.profile.addons;
+      const isHebSync = (a) => /hebsync|vago\.co\.il/i.test(String((a && a.transportUrl) || "") + " " + String((a && a.manifest && a.manifest.name) || ""));
+      const isOpenSubs = (a) => /opensubtitles/i.test(String((a && a.transportUrl) || "") + " " + String((a && a.manifest && a.manifest.id) || ""));
+
+      const hebIdx = addons.findIndex(isHebSync);
+      const osList = addons.filter((a, i) => isOpenSubs(a) && (hebIdx === -1 || i < hebIdx));
+      if (hebIdx !== -1 && osList.length) {
+        for (const os of osList) {
+          try {
+            await core().dispatch({ action: "Ctx", args: { action: "UninstallAddon", args: os } });
+            await core().dispatch({ action: "Ctx", args: { action: "InstallAddon", args: os } });
+          } catch {}
+        }
+      }
+      try {
+        const cur = (ctx.profile && ctx.profile.settings) || {};
+        if (cur.subtitlesLanguage !== "heb") {
+          await core().dispatch({
+            action: "Ctx",
+            args: {
+              action: "UpdateSettings",
+              args: { ...cur, subtitlesLanguage: "heb", secondarySubtitlesLanguage: cur.secondarySubtitlesLanguage || "eng" },
+            },
+          });
+        }
+      } catch {}
+      try { localStorage.setItem(FLAG, "1"); } catch {}
+    }
+    setTimeout(run, 2500);
+  })();
+
+
+  // --- Bundled Module: CastOre Suggestions (Cinemeta toggle) ---
+/**
+ * @name CastOre Suggestions
+ * @description Adds a sleek "הצעות ↔ טורנטים" toggle inside the detail page right panel (same director, lead cast & similar titles via Cinemeta — zero API key required).
+ * @version 1.0.0
+ * @author CastOre
+ */
+(function () {
+  "use strict";
+  if (window.__castoreSuggestionsLoaded) return;
+  window.__castoreSuggestionsLoaded = true;
+
+  const STYLE_ID = "castore-suggestions-style";
+  const CACHE = new Map();
+
+  function injectStyle() {
+    if (document.getElementById(STYLE_ID)) return;
+    const style = document.createElement("style");
+    style.id = STYLE_ID;
+    style.textContent = `
+      .co-sug-toggle-bar {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        padding: 4px;
+        margin: 0 0 12px 0;
+        border-radius: 999px;
+        background: rgba(10, 17, 34, 0.56);
+        border: 1px solid rgba(255, 255, 255, 0.13);
+        backdrop-filter: blur(18px) saturate(160%);
+        -webkit-backdrop-filter: blur(18px) saturate(160%);
+        width: fit-content;
+        direction: rtl;
+        position: relative;
+        z-index: 6;
+      }
+      .co-sug-tab {
+        appearance: none;
+        border: none;
+        background: transparent;
+        color: rgba(212, 218, 230, 0.72);
+        font-family: inherit;
+        font-size: 0.84rem;
+        font-weight: 600;
+        padding: 7px 18px;
+        border-radius: 999px;
+        cursor: pointer;
+        transition: background 0.18s ease, color 0.18s ease;
+      }
+      .co-sug-tab:hover {
+        color: #D4DAE6;
+        background: rgba(255, 255, 255, 0.08);
+      }
+      .co-sug-tab.is-active {
+        background: var(--co-grad, linear-gradient(135deg, #B91C1C 0%, #DC2626 42%, #EA580C 78%, #F59E0B 100%));
+        color: #E2E8F0;
+      }
+      .co-sug-panel {
+        display: none;
+        direction: rtl;
+        padding: 4px 2px 24px;
+        overflow-y: auto;
+        max-height: calc(100vh - 180px);
+        scrollbar-width: thin;
+      }
+      .co-sug-panel.is-open {
+        display: block;
+      }
+      .co-sug-group {
+        margin-bottom: 18px;
+      }
+      .co-sug-head {
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+        margin-bottom: 10px;
+      }
+      .co-sug-title {
+        font-size: 0.96rem;
+        font-weight: 700;
+        color: #D4DAE6;
+      }
+      .co-sug-sub {
+        font-size: 0.76rem;
+        color: rgba(196, 206, 222, 0.68);
+      }
+      .co-sug-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
+        gap: 12px;
+      }
+      .co-sug-card {
+        display: flex;
+        flex-direction: column;
+        text-decoration: none;
+        color: #D4DAE6;
+        transition: transform 0.18s ease;
+      }
+      .co-sug-card:hover {
+        transform: translateY(-3px);
+      }
+      .co-sug-poster {
+        width: 100%;
+        aspect-ratio: 2 / 3;
+        object-fit: cover;
+        border-radius: 10px;
+        background: rgba(255, 255, 255, 0.06);
+        border: 1px solid rgba(255, 255, 255, 0.10);
+      }
+      .co-sug-card:hover .co-sug-poster {
+        border-color: rgba(255, 255, 255, 0.28);
+      }
+      .co-sug-name {
+        margin-top: 6px;
+        font-size: 0.78rem;
+        font-weight: 600;
+        color: #D4DAE6;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      .co-sug-meta {
+        font-size: 0.7rem;
+        color: rgba(196, 206, 222, 0.65);
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      .co-sug-status {
+        font-size: 0.84rem;
+        color: rgba(196, 206, 222, 0.75);
+        padding: 16px 4px;
+      }
+    `;
+    document.head.appendChild(style);
+  }
+
+  function fetchJson(url) {
+    return fetch(url).then((r) => (r.ok ? r.json() : null)).catch(() => null);
+  }
+
+  async function loadSuggestions(type, id) {
+    const key = `${type}:${id}`;
+    if (CACHE.has(key)) return CACHE.get(key);
+
+    const metaRes = await fetchJson(`https://v3-cinemeta.strem.io/meta/${encodeURIComponent(type)}/${encodeURIComponent(id)}.json`);
+    const meta = metaRes && metaRes.meta;
+    if (!meta) return { peopleNames: "", peopleItems: [], similarItems: [] };
+
+    const directors = Array.isArray(meta.director) ? meta.director.slice(0, 1) : [];
+    const cast = Array.isArray(meta.cast) ? meta.cast.slice(0, 2) : [];
+    const people = [...new Set([...directors, ...cast])].filter(Boolean);
+    const genres = Array.isArray(meta.genres) ? meta.genres.slice(0, 2) : [];
+
+    // 1. Fetch movies/series by same director & top 2 lead actors
+    const peopleSearches = await Promise.all(
+      people.map((person) =>
+        fetchJson(`https://v3-cinemeta.strem.io/catalog/${encodeURIComponent(type)}/top/search=${encodeURIComponent(person)}.json`)
+          .then((res) => ({ person, metas: (res && res.metas) || [] }))
+      )
+    );
+
+    const peopleMap = new Map();
+    for (const { person, metas } of peopleSearches) {
+      for (const item of metas) {
+        if (!item || !item.id || item.id === id || !item.poster) continue;
+        if (!peopleMap.has(item.id)) {
+          peopleMap.set(item.id, { ...item, _tag: person });
+        }
+      }
+    }
+
+    // 2. Fetch similar titles by primary genre
+    const genreRes = genres.length
+      ? await fetchJson(`https://v3-cinemeta.strem.io/catalog/${encodeURIComponent(type)}/top/genre=${encodeURIComponent(genres[0])}.json`)
+      : null;
+    const similarItems = ((genreRes && genreRes.metas) || [])
+      .filter((item) => item && item.id && item.id !== id && item.poster && !peopleMap.has(item.id))
+      .slice(0, 12);
+
+    const result = {
+      peopleNames: people.join(" • "),
+      genreLabel: genres[0] || "",
+      peopleItems: [...peopleMap.values()].slice(0, 12),
+      similarItems,
+    };
+    CACHE.set(key, result);
+    return result;
+  }
+
+  function renderCards(items, fallbackType) {
+    return items
+      .map((it) => {
+        const name = String(it.name || "").replace(/</g, "&lt;");
+        const year = String(it.releaseInfo || it.year || "").slice(0, 4);
+        const rating = it.imdbRating ? `★ ${it.imdbRating}` : "";
+        const sub = [year, rating, it._tag].filter(Boolean).join(" · ");
+        const href = `#/detail/${encodeURIComponent(it.type || fallbackType)}/${encodeURIComponent(it.id)}`;
+        return `<a class="co-sug-card" href="${href}">
+          <img class="co-sug-poster" src="${it.poster}" loading="lazy" alt="${name}"/>
+          <div class="co-sug-name" title="${name}">${name}</div>
+          <div class="co-sug-meta">${sub}</div>
+        </a>`;
+      })
+      .join("");
+  }
+
+  function findRightPanel() {
+    return (
+      document.querySelector('#app [class*="metadetails-container"] [class*="streams-list-container"]') ||
+      document.querySelector('#app [class*="metadetails-container"] [class*="videos-list-container"]') ||
+      document.querySelector('#app [class*="meta-details-container"] [class*="streams-list-container"]') ||
+      document.querySelector('#app [class*="meta-details-container"] [class*="videos-list-container"]')
+    );
+  }
+
+  function mountToggle() {
+    const h = location.hash || "";
+    const m = h.match(/^#\/detail\/(movie|series)\/([^/?]+)/i);
+    if (!m) return;
+    const type = m[1].toLowerCase();
+    const id = decodeURIComponent(m[2]);
+
+    const panel = findRightPanel();
+    if (!panel) return;
+    if (panel.dataset.coSugBound === h && panel.querySelector(".co-sug-toggle-bar")) return;
+
+    injectStyle();
+    panel.dataset.coSugBound = h;
+
+    // Remove previous instance if hash changed inside reused DOM
+    panel.querySelectorAll(".co-sug-toggle-bar, .co-sug-panel").forEach((el) => el.remove());
+
+    const bar = document.createElement("div");
+    bar.className = "co-sug-toggle-bar";
+    bar.innerHTML = `
+      <button type="button" class="co-sug-tab is-active" data-mode="streams">טורנטים</button>
+      <button type="button" class="co-sug-tab" data-mode="suggestions">הצעות</button>
+    `;
+
+    const sugBox = document.createElement("div");
+    sugBox.className = "co-sug-panel";
+    sugBox.innerHTML = `<div class="co-sug-status">טוען הצעות…</div>`;
+
+    let loaded = false;
+
+    function setMode(mode) {
+      bar.querySelectorAll(".co-sug-tab").forEach((b) => {
+        b.classList.toggle("is-active", b.dataset.mode === mode);
+      });
+      const showSug = mode === "suggestions";
+      sugBox.classList.toggle("is-open", showSug);
+      for (const child of [...panel.children]) {
+        if (child === bar || child === sugBox) continue;
+        if (showSug) {
+          if (child.dataset.coPrevDisp === undefined) child.dataset.coPrevDisp = child.style.display || "";
+          child.style.display = "none";
+        } else if (child.dataset.coPrevDisp !== undefined) {
+          child.style.display = child.dataset.coPrevDisp;
+          delete child.dataset.coPrevDisp;
+        }
+      }
+      if (showSug && !loaded) {
+        loaded = true;
+        loadSuggestions(type, id).then((data) => {
+          if (location.hash !== h) return;
+          let html = "";
+          if (data.peopleItems.length) {
+            html += `<div class="co-sug-group">
+              <div class="co-sug-head">
+                <div class="co-sug-title">עוד מאותו במאי ושחקנים ראשיים</div>
+                ${data.peopleNames ? `<div class="co-sug-sub">${data.peopleNames}</div>` : ""}
+              </div>
+              <div class="co-sug-grid">${renderCards(data.peopleItems, type)}</div>
+            </div>`;
+          }
+          if (data.similarItems.length) {
+            html += `<div class="co-sug-group">
+              <div class="co-sug-head">
+                <div class="co-sug-title">כותרים דומים באותו סגנון</div>
+                ${data.genreLabel ? `<div class="co-sug-sub">${data.genreLabel}</div>` : ""}
+              </div>
+              <div class="co-sug-grid">${renderCards(data.similarItems, type)}</div>
+            </div>`;
+          }
+          sugBox.innerHTML = html || `<div class="co-sug-status">לא נמצאו הצעות נוספות לכותרת הזו.</div>`;
+        });
+      }
+    }
+
+    bar.addEventListener("click", (e) => {
+      const btn = e.target.closest(".co-sug-tab");
+      if (btn) setMode(btn.dataset.mode);
+    });
+
+    panel.prepend(sugBox);
+    panel.prepend(bar);
+  }
+
+  function scheduleMount() {
+    if (!(location.hash || "").startsWith("#/detail/")) return;
+    setTimeout(mountToggle, 250);
+    setTimeout(mountToggle, 750);
+    setTimeout(mountToggle, 1500);
+  }
+
+  window.addEventListener("hashchange", scheduleMount);
+  scheduleMount();
+})();
+
+
+  // --- Bundled Module: CastOre 5-Screen Onboarding Wizard ---
+// CastOre: Minimalist 5-Screen Liquid Glass Onboarding Wizard (Desktop + TV D-Pad friendly)
+(function castoreWizard() {
+  "use strict";
+  if (window.__castoreWizardLoaded) return;
+  window.__castoreWizardLoaded = true;
+
+  const DONE_KEY = "castore.wizard.done.v1";
+  const STYLE_ID = "castore-wizard-style";
+  const OVERLAY_ID = "castore-wizard-overlay";
+  const PILL_ID = "castore-wizard-return-pill";
+  const TRAKT_ADDON_URL = "https://2ecbbd610840-trakt.baby-beamup.club/manifest.json";
+  const PRESET_URLS = ["https://v3-channels.strem.io/manifest.json","https://watchhub.strem.io/manifest.json","https://caching.stremio.net/publicdomainmovies.now.sh/manifest.json","https://torrentio.strem.fun/manifest.json","https://meteorfortheweebs.midnightignite.me/eyJjYWNoZWRPbmx5IjpmYWxzZSwic2tpcFJlbGVhc2VGaWx0ZXIiOnRydWUsInJlbW92ZVRyYXNoIjp0cnVlLCJyZW1vdmVTYW1wbGVzIjp0cnVlLCJhbGxvd0FkdWx0IjpmYWxzZSwiZXhjbHVkZTNEIjp0cnVlLCJlbmFibGVTZWFEZXgiOmZhbHNlLCJzaG93WW91ck1lZGlhIjpmYWxzZSwiaGlkZVlvdXJNZWRpYVN0cmVhbXMiOnRydWUsInlvdXJNZWRpYUxlZ2FjeU1vZGUiOmZhbHNlLCJtaW5TZWVkZXJzIjozLCJtYXhSZXN1bHRzIjowLCJtYXhQZXJSZXNvbHV0aW9uIjo1LCJtYXhTaXplQnl0ZXMiOjEyODg0OTAxODg4LCJyZXNvbHV0aW9ucyI6W10sImV4Y2x1ZGVkUmVzb2x1dGlvbnMiOlsiNGsiXSwicHJlZmVycmVkTGFuZ3MiOlsiZW4iLCJoZSIsIm11bHRpIl0sImxhbmd1YWdlcyI6W10sImV4Y2x1ZGVkTGFuZ3MiOltdLCJyZXN1bHRGb3JtYXQiOlsidGl0bGUiLCJxdWFsaXR5Iiwic2l6ZSIsImF1ZGlvIiwic2VlZGVycyJdLCJsYW5ndWFnZUZvcm1hdCI6ImZsYWdzIiwic29ydE9yZGVyIjpbInBhY2siLCJyZXNvbHV0aW9uIiwicXVhbGl0eSIsInNlZWRlcnMiLCJzaXplIiwic2NvcmUiLCJsYW5ndWFnZSIsImhkciIsImNvZGVjIiwieW91cm1lZGlhIiwiY2FjaGVkIiwic2VhZGV4Il0sImFsbG93UDJQIjp0cnVlLCJleGNsdWRlZFNvdXJjZXMiOltdfQ/manifest.json","https://4b139a4b7f94-ktuvit-stremio.baby-beamup.club/manifest.json","https://torrentsdb.com/eyJxdWFsaXR5ZmlsdGVyIjpbImNhbSIsInNjciIsIjRrIl0sImxpbWl0IjoiNSIsInNpemVmaWx0ZXIiOiIxMkdCLDZHQiJ9/manifest.json","https://comet.elfhosted.com/eyJtYXhSZXN1bHRzUGVyUmVzb2x1dGlvbiI6NSwibWF4U2l6ZSI6MTI4ODQ5MDE4ODguMCwiY2FjaGVkT25seSI6ZmFsc2UsInNvcnRDYWNoZWRVbmNhY2hlZFRvZ2V0aGVyIjpmYWxzZSwicmVtb3ZlVHJhc2giOnRydWUsInJlc3VsdEZvcm1hdCI6WyJhbGwiXSwiZGVicmlkU2VydmljZXMiOltdLCJlbmFibGVUb3JyZW50Ijp0cnVlLCJkZWR1cGxpY2F0ZVN0cmVhbXMiOmZhbHNlLCJzY3JhcGVEZWJyaWRBY2NvdW50VG9ycmVudHMiOmZhbHNlLCJkZWJyaWRTdHJlYW1Qcm94eVBhc3N3b3JkIjoiIiwibGFuZ3VhZ2VzIjp7InJlcXVpcmVkIjpbXSwiYWxsb3dlZCI6W10sImV4Y2x1ZGUiOltdLCJwcmVmZXJyZWQiOltdfSwicmVzb2x1dGlvbnMiOnsicjIxNjBwIjpmYWxzZSwicjE0NDBwIjpmYWxzZX0sIm9wdGlvbnMiOnsicmVtb3ZlX3JhbmtzX3VuZGVyIjotMTAwMDAwMDAwMDAsImFsbG93X2VuZ2xpc2hfaW5fbGFuZ3VhZ2VzIjpmYWxzZSwicmVtb3ZlX3Vua25vd25fbGFuZ3VhZ2VzIjpmYWxzZX19/manifest.json","https://israel-tv.israeltv2.workers.dev/manifest.json","https://bbab4a35b833-more-like-this.baby-beamup.club/manifest.json","https://hebsync.vago.co.il/manifest.json","https://streailer.elfhosted.com/manifest.json","https://94c8cb9f702d-tmdb-addon.baby-beamup.club/manifest.json"];
+  const TOTAL_STEPS = 5;
+  const WELCOME_LOGO_URI = "data:image/webp;base64,UklGRkwrAABXRUJQVlA4WAoAAAAQAAAA/wAA0QAAQUxQSLIQAAABsIdtm+HJ1VfdPdxZ20ZsrmKsOdnYtu0rawRrG7Gzto2TtTUza2N+3f1dV3c1qurrSs45/0SELLZtLElSz+54B7mgbm62KuXq1/3C/x82xgzGmLw2MvZP84pl8g0wLEO8iaYVbCr751D+K2lpNcqkpfsvGKJN5NqYxoWaxj8DBkDZJ77dvefUoT17/vrkUgAzNlyLKtz31dI9u/fsnNqvY0mvzf8E4SZkvF2AIZvzyxVgsPivVul7EEO2/V9d4bXGMrT/dfEKRNt2HNd1HDuFeP4DABb38/msp+yU4292ykZ0f2qRoftwC+4/gSkXwzbbxZFmLGlA9iCMaKKb8uLWv9uAC9e3fhDRxojNPY+TIMZHyTDKLPL/gaI220E8/2duNoBpavrranQcjN4KcQCYMf7EfK89cTbHD9/6SW0/XL+pmVFkvafjbClsHfkwoZv3FXNzbRvx1Pi7wA9nun1+F1MY78Pkbs+JiDGhIdouT/zwxc+U1m04g+L5Ttw308b7mRXxZ+a4Ngptrt8D5Q9uYmi1GrPgUe+1uLgzwQh/vhEdFN4c24tb9WpljQ7EJnzrpmJ/jPBIhdDiw2J9McUjGu4iHh1yOWgynEHaToFPk4ONI4LXRn0T7IHsv9pn+SMV0x/ZeejGx70rDAMqHUFXkMhqbHN3viTXHTn5AqSwB4QEmtA4+llCH4yzHszxeyC9kbFPiIHhNHRjIjoQb+9cnwv/Z8D7Jn3zq7Fzv95hcNWYlhkezo1uLCQNxGterc5VYxpmPJhhNMVQpPdAJye2yvAHYs1i4w/hf6zmSdf1URa+8b0a3ECsV34FI7SJy/myW2X40Ou4akynTI+oOz/CVBQqhqHp9/HzMq2QJ8SCiCZWO+W4IkgryfMGNOYGYn1gbhKqu1czYOG2Q4wnNQMxLnqiuEbmZQb8jrYAu9NDYUaZfD6x4vCUF76n+2XaCLdgsMCHycW8DGAQ+tQWC91wVA5Dzs+t07lwDdBXiP0eEY18GVMqZbRb/Uk9Ljzx9BOiIAdYlEvxOqItGyGj8uyfuUV8t1pjHCoNLNKmeeIoOqHuo/qBeNtntbhqTFccqwgsup21f0aMTKO4GjsxuhHnVuuJU9XBiLPs2njcGSQWvuClSlw1piHO1I4BtyBbv/MOf8GJTLiLeHTcHcwvybVD6uIYBH5Hiub+GhpOoxpb8VwZbiDWC3hVPAJWWt031/o9kEuoB8ofwFdjSeM1kYHUwZvi74DB/N+RtNa/B1OTqcamdMxJ2jBkQgsRbGwhtAOKYXlxV/cs4GtpOtXYzm5XJWNyHmEnykAovMyzi0n1wbYXN+vh4pxRqQVaB4xH0fBreuYhuqQG4r2d63I9kAbIFQeA+fVC6QcWEKrGkCvJx9+axg1DSefBGAgMQ41GnyY0EHMG37p3+HlZkknhU5IIDBW1P1pPrRo790sry++Dk8xL8YlbjWU0G3OYWkm+7rXKfufGEsvbUUjpgyu+vIpaNXZ0IOdWm3RpJManIUhLbXrpmv16DtEmE277bvWjJf23iBHlSscVoVcMZAxDXlyDHrvITM4DRd3+wQ2p9sEMyh4SWngbrYBA0VjsoclcOKGBGBc9VYroQGxuRUeAieFI74EafLGZVA/ku9Vd69EsyTcKMUEQ8ZI888Gp5Kqx79pnceGJIWThVWH49cOP++8ZpXnZlu6Xcz1QMrDxtwBKw6u+upRUNeZ4cZM7pvupk8EUUP7XM0wvXcNv8qhVY+vfr+6PcEYCmB3r6AM1A3HpZ5ZS64FOjLqBq8YYdRaCnIecw7TYnePPItqkwpc8X5Wrxijj4CrGQyS87kdbqFVjx8fezij0wZuE2JBGhcDMIbPVJG5yjoRK8hXPl1ZtVBowGW2RhdecOKgeiGu8sYVaNZbX/SK11ZgF3wgZ78dLSkDBvCy71R9IbF5WOO1BPlwVn5NDjlE5oIBUOHrh/a7jqjGClIqN+mqs3BMzUsTcapzVKYcbiIlxqqIK5BmVl3TdzbnVhIahHZ/yRiUpzlZXUXjKNCqLPUauGjs37k6Tm5fRobB+OCR7oJvGHvPXrShVY6s/5A//o4JzCQHEj2Cv/NYaajtynP6xeZqfmgZ4dXxIVWOs6fBD1OZla18tww3EkvgCUyjwaBIy8Saeuvzry6mF5/Xm52VSeFsEB+8MkITw5r+mqIXPfa4ityoo/HeGNmLGeycZxhuhedklPbdTmpf54siIJhJKcgOuRleEh+JDtBrLyf3uNDW3eu5jxbiBWIiLxHgwPnSrsTofbqFkVPrN392dPymCABeL8XiAZIU/NhcJhTt+NfZ7m2wuXAkvxCAZw9CN/Q9Sq8a2d76Uq8YU8HryCNQL5Z6dS82tTv2em8nNy2TzQRIJ1gvXfl1AbSDe9Fp5rgeSy+cJJVAvlH18GalqzEY8OLyxfwyoVHrGIGnD0O3fnkd0Sa3hr3yrJkRxiRgDidWditbwP/yb2t48p4ZlhaZgUOmo0JFnE5NNoGjMuHnUEWJLFteCGYq1Hh0BJoeQ8NSV3tpOyKi07UZghv+4BG2K0HOri3Sc5lAJd7ChTKbIhbxDc0WfPdwwlCxmKvFdSBuVuX9xbnWSWCDoOyeyJL+4F+9WJwQHl4OER/LmZcUfn8fNyxLCGiMaPQxDTcfze/Moo5FM1qeLkeSSvOor89T1wTa2jGKpEDuKSCC587KG3/DzMhU8ClY4s4UW3vNK6ImAi1LhzbVKwlP4cTgm9BdbeKscSKWlcAvAavvrOS5cMv3CseBtIeyqEkj8vKz+Z39z4Sp5RezIS30gdvhfc39ybjvqeFXsW61wNNUD8eE7OaOSIHihBHQxLyt63xz/jaIGIl4eQIvhjYYeQZceN4Ch09PmZ3R3HSn0lYiLN8mceGvAoLq6b57rSmGoRBy8W5MYnmr4vSOt7vwRjIgjz8VoB6YmI5r8wRlzkpgLLJx70Bb5jD4Mlv4UA7j+R0R5Z4VzcUda6MOAKxFFeBksDaqm37ucksf+jAiq2+iqQCN2ZLMZ3C8TymRfFNXEeFVreMrstJDPQ5e3wdKZsh5azu/GT5mPwdJXHiN3OW9C06abnmCW93rbJbwFT50vwdSTynokEEGfAWDqKE/J1zcid7EQVRwsEZXIEVp4HgOmfiLKvb2LX3xSx0nPTAql0hnRUw/rRpV4N1/14qNrF14dsfCevgEdoRrd0Iu5kPP6buXr746D0Qsvs9AWYIk+MEyACu9tV75Ppu2plY+ksYj6ZYoQi8HQh6rVJV+9chEX5bLo+m2qEMuA6SJP3b6n/J0OlKvJd/sVq0QcXKMLVav/acSU+jyTb+UvmyiV9SYwHeTpc4xEnlnN+IuASGZLZsIxDICL+h9XqwLz0hkBJZ2dOcASri4bXujlUa7ciY34PNJxMa8UsETnafijrb6/QTwz+mpexWa6EIfLJxbT5OxECnkKh1/IH4ElwEghztYAI7F24lVjHOUqheh8e5XwoUcWvCW28HQRGAlVjb+1fTtRtUqNulzCOQkseFQrBMqiFnNJ5Dn69cX8NZSFeVhs4e2SxGF6P90zjzNTVauDParz56NQzVUJw2TAOi5BdNTnOda5An/wsXoagpmwZYQ2CxFt9epEn6r8wefqcfA2MBNlprZboHi/Yv4DW9C5Jn9CIho0AzM5EUWeWoHoqFd7P63An46JCu3ATIyZ+vJmXynPs+HFEvy5N6TyiAi2f+RtMvIUe2OP+jwpxI2PZfInnZDMvWiL8BRYSVDZz21DTKnPs+PlHCUnIjPgWhRaeHiPOsz0Il7b4tsKytX6V0ooOg0b84x3IT4Di7qq9M52EmPNmmAeJZQ8LsSnYNHOU63bIfXKQVzaweKVIkqdEKIzXQwLoErv4yT6mwXtDP4EhDTpRRXDy1O58yESZuqyTow//SJV+oJFVdXtepCEmbrkPpOfqdJlKJg01YUDz6hXiDizFXCKNKPBpKiuHH1efR4XnQlNeEUBwYVng5667lubRJ7vr+HNVAqUPinEn7QwDS9ijEMiz+Sm/MUIaJC1Ax0B5gOjZSdeNrSQgp2IPzQmdeZpBjPEFt5oqVt+tCnYifa4q4ldzd6CbzElcupdSmZqq5lIQR0fcBlvppJikhh07MQO8xFd9erk17X5Sw8kiK0mMBKHzLeYT8JMPTcooBLFrizVMMuLu2u2P7lSrk71b8BfhShh7CuuEr4wsO5ZoN5Q883UHvX4azAlDBcLSivFN1OfWOXnUa7yPy3PX4EqgRyuoA7mq+c2k+hvdrxRhr8CGVm+Fb72rLr+Ju3RTSTM1IPvBQw1wowR4nw9MJSZqY+vJWGo7f+oIn9NXtK8J7bwdjWYavIUf20LCbXp7bJ8BHE6oS14lhIVERXf2UFCrXooYKaSp4UYN4IpX1XqcpiEnbj6voCZmgBaitFYLoa/X/znB/19o5Wr/zyazudJPrfLxDC9PJ/sJ7Fv9JonM3mVHATPUiPXTC2gYKjhqvtNXumBXDAlmqlDzpBQ01sb/FXodcEDYMpSV409R2IZ4aebA2aqPngGLDnqstEpEmbqtJv521BIGq3FeE0c0/DyDD1PYt/oWc2SeQcKJjR0XRQ78lRcXTb4HAn1fdOk3qSSAZVPCi28fC0CPzjc9otNwUgvHHutgmUEQr5zdr4Q34AlFtFyGlJQZ0dext+gVFLJzBNdeBWJuHUGoqM+jzPuIv5+fDTFkJgwbhnhTxKmijPhSv5uhHRF3CNvuRM+zCFhqJ0acgW/jKAtbPw2FiZYneaS2Df6QO+Amao1fo7hOzEGdy8mkefQJ+X4+3DSHH9Fw8DsQ2Lf6ONdAnuGa4F8IeYCi9TFplIwUw91r87fgJQeyNgrgINLI1tpsKlYqNxUyfuscmBirYvHHLEjL82IJwu+xvOq1Za3ymrmXuRMGCW28JYejgl3YUq1ofZwtnZuws2C/kLsDYcZGdtcW62R/lQmrzTDAKGFl7zsUCx4BG2l6qXAnuFa5WD4tWcNa61rq1N/P1eEv/08zXKkXBgGXOG6ygy15fek80q7nKgCRlgL31US7XhqToeAlaxhTtcKw4SBmFKiZjUHXmmZ8w3CC+8V6KjYN7p94BY8NcYgadeeZbBELtwQNb9dwFDTGh+LLbzfAGbYD2MxJVc5394isIyglbqzk5jxfncYFnSRiO2iMzGwb7T+uAkdEZpF4KYk9jc/Xcvfi7IOaSwNE+5GR9oywi8N+fvv/WeBQcWT6Eo60cv1vJ2oS5pIw2vBD25Kxt7BI67hlT65wXZE6s5KYIRyB9ripzzoVUe/9+Oevged+M+rgUUstsxAW/CUB92qhiidPo2P/9uUwk8i1l0MqHHKcUT2jf6mdqTSfaDrFEZeecSE+9F2406sD3HLCEzL953PpqAd9+dhYERXqQ8h2rFU/ueV+AgtAxelYn6Y3IIyBotzooozmHIijfStb0aYqRp+6SlMxetJ2oIZa55yCXef+rbrb7btW8nPFtVsnljv5VAsjJSOHfu62yZYz24KbeDWt4oBWFpX3OxoSJxb6n8HrNi/p5DeasTcQ4XnC8/PG9M2K6A0/zDgqbOecFw3+L8vONAJTLGjiaBMlcpVqgDEUtpONjF0Ren0sGpgCV7tiYU14B9iMwEafLJo38Gz9t7dk9/1i2cJn1Vvg3+SjXsTs0rXuSQzTa5P+s8irJCOxfgn/9+3GIzB/8E3AFZQOCB0GgAAcGcAnQEqAAHSAD4pEodCoaEKzS5eDAFCWZu/Hxy8Bzbq6wy/naf6z+v/8+/7P+g+Zqtv0L7k/1z/W/6vrsDbemXvf+w/xv7wf7L5uf4D1WfnD/re4D+k39//q/+E/1n95/////8Af9h9AH8z/s3/m/wnu0f6f9nvch/bf9V/yfcA/n/9r/7XtSf7j2Ff6h/vvYA/iP9l/43szf7z/uf6H9//oa/a7/3f6r9//oG/lP9i/6/7W//z/mfQB6AH7/+6D/AP3q9wfqT/avxj8JP8f+WfYbe0PbXfqssjvDfz4AXsPdldd8xH2q+4+AZqKeCvYA8Tv6f+w3lQfNf8x+xPwAfx7+t/9j+7+6n/Nf+3/PedP8z/zfsCfy7+2elf7TPRL/Zj/xDZtlsv+VRN+/gdVUqjXxzdEmEW/bhqaqpeg7z1L0Ip+3NDduSyzI1X1GfYyEl0a21F6yiZhcndJ7miJe9hQherNj0ZEWbiV+CmEgsnJzMQS7duqX5JrE6mYtvaZdsC7gU7J1MHIQzYiEyHQ7E6m5rA94/09Pf/eG38ZchlwhDegIdiWS9TlNbiFQvrtxc/vHFF8Yg/zhjr5M1O53xB67ULZTNMgWBVKIdtaxFRHbvisKha/6q+iPc1hUWGQtUuU7c53E2kzFpze99DDlMl+yPECSQZ0pKEiLjzAWP8iGKLQEk8FQTz7awuo56BqOUAdcX/3KIs8PsjhMmaRJdX5BGQOruJYEqLeQlqvu/r+O5HciTtGSE5zMZj/FDewFL8qWb/NACVXMqYZBnNDmfRbM0gjbX4sx9KyX2QRqqRF8ELOuoEwzEtRxzSTYWAWim3g6dQY8bbnPxqx4cdz3Z1jtqpRV795tH88k9eGfA/nTT1yYCSy1aSjQbb3Da+t2g3+s7DoCPClvEMTEC+yuFGVCg0h46krpT24kcGekjr5pGLWXWhk1eT6uXnc1VnBz4vkdt1uFaWx+DQzVAJ/fCcWPAD3zBytqZyCXH/8c5lpjwvBRNiweIER34oqCqhH3kkshRb7kdUq074t/3LlyO5HTICc4cegP9Bq7H3OlJXFsHhX5G9TLmp5tCmhTLT6L/U5MzEH+3FxyCsfejS42PpjkAA/v+TpS4r6nwSWja429keHy5Q/oifoJ/BcoFyqPuI1MtRtwqRJrfHhQSV8B/4LyNmdd1d8THgxSoWBBzJfRnQEQ0R9y/TxqVPyBQ5YC3+x22kHxGJjz3pCbc2rsxtvq6bsu9+zvfQniNxVfVHxktVWLDfzvFgQyDOmfLNHajSlw+b1lakeVUNfedm0yrau11OLwhQNpge9harV9fNtp4MNXYMUKYATqg3WqOdDhNLzjcYejE3NMFXw2l1l7ud3O18LiYqIrM9UyDeL844PYwwoWKPGdRdFWfkRxWg5P4aUc1lipUbSeA+8+OpZCcRUEHgC4XhrFdJF8btm49IdBXkVt5S1UCQoA75ae+gptM3dnyVK0Xp7TEB9n3arCS7hXgFXMlswOVrFp3r/lf/rq1LPhSJ3W1VKU+A/SmUYkab9RNFxcYfsEG5tSRY5Hw3qBKpJEaKuCMvWFdtYkPxNtfPoEgzAgnmgFkmeNCe2nNaT+dxkaTenrF4lP8NIkJpTu7BgI145f+gxysW0kPbNFJJ+9nO5vxXckayithicT3KnniRbgO4x/N4D5NvmakkB0gVMlt69L/5bY0swgSbB/GLy7Os9B7YQdiSfRF3xzj6us3WDz4cyLvj9pv2RHFTKks8DOxx6B/P7HPdJ+AB1V+W6/F47G9x2CQXClFgWoIcFcV9vPdK+bNzog9C0O1Ps02yqMIani/qkZLSEvQZ2CbJ+/oP2VNq0Wa3sCkphNcRcc0SP1QZ7Ri/kalzRREj45KU0jYhmqUfknpY1OSbD2EdDsxBhhgx04mOexw+UIrapGq0zCzGCruhKX7z1IWUH4As2uW+cL2oDMwi1jwwhDACIdJ7QVM/SvmdeAG/kPDlmRx1SkPh0BeOASGt3qU1LJvvxDuzN6ccbzYAJyE2BGPBH/Qql3ghh/NNYaRWNskFVmIYSbthmOxter0J1Ita4OJfR3Pb2PwpnMAMR0gKiwf1LPUG40YSRLaDnBeXZIshUW2upTl7XWCY1Fzh9ohnjMIseVW4cUk4hL6+5sSc4FBLC00eTQ/fuz6eL9ioaSf48GX4eNJsu7NOvaS+l5fE/FVDwXr3A5OkgwFQn3WViypOfSYpK2ndH7gRKkvVF81dX0M/h6a/EdwsfhnOykSGY8cGSHqA/yibEfWdK0VtDMOZm3uzaAKt4TaMDMv8c13CNgMt9piqX+4hB5qbMIBicdwHxnfiOaPBZN4DKbP1Cbvxo1Wg5zDo1ArpgrwA6m7i1r9kz9HXmqhiZzbGCXiAAisyORAqQHKoSA91lypqhWM6LYOHrPU+MGRewmXiQJ3FrWcNcyeC2dccwnS64cMsJcG84uW9K+oEZ50F4W/0ltAC8vf9d8CaDYJgdgAa1MbeyDvIdkfv4NTEAXEkOZBhbaQKHbwA8imUy3lwh1H3TX55T07t9/SBIfYDOi35laFuV+CE9N7Rom0gnvL0EbDUTkpjvUFe7O/+2BtbqFyFyrYrzVt/ayfVmYC5PN2nGm4y8Rc0i9pzNcIHYI59wRuJ4wMKMad08shQwmNXY9y676P8T4VdenOvpFu79LGTELj4FoW6YpZElwWkTr1Y4H3vlzbhW2drm6/n89SyIHMTyunZN/FXCgAPIaWLmYwNQVFulRZcI8uVUfdoquKvjsXUQYkKgbCBodE1VhDkBc8wa/csuH8HLHu6icZDhA9Yhpt7LyEYWr0m1PGcrpsHdcCeN76qxmR+rSAfdhb1W9TdDXPGgJEAHEyjTpfaKj1tanUcjiczAiscLRyNSgyEAD73t1bMjKcsq/KOWGLEZ+9Mtm6JdYz56JSZfTP0B9OLlSVNN8+YpYf/zRUFhSJ9FPxyG2EU8v+CtLkrVz/D/sIQtNubiIpY3a4ZmGuFuJycDUmgmO5nCbc+pGpYQoXgmwXgdFcj1bLMXJJU/npogsws8+CY+i5IUVIwsUpUgp29t0LA6unjLyu+DHtt1vU2q9wGaL++5kUbsws7mZdKAT2/CMdi50QxefbrXD7SaP1TrrRiZ7Whf/K/XEW9J8AWBc6Ba1cGt92ESWyBtubyIMAfGkj0nlMz/vTuRECU8blO3e9D32W7c0EYOpMLdjlGZl3dGN0Y7A30AMQCughEDqSh8CZHdNw5ucH4D8WtWa5j7lym6ROFrotuayApD8y7K+epu+EzeT+Qj3NScUwNboFcedYKKZ5s3muSQKb/Zq68E2nSytt1JrKsx1+8uL7rvncUcB7PI0jDN2ljQvHW9qjJEsOA6jKTRvog6tMf+dhRTLvn4HDCcbIfhWYxeatIfskixxoxBuleAvZ3PeoFa7QhcaF4UpvmlCTdswrCf3pr70kCbmJghUZ051rNgMW/iV+HVgNC6wb2ncv8ESjJPuvf87RFab+O9NFaKeynwwjv6oqRtIpAvFYsfNKiuqb0RNKGfUAKzfkh8ueY8rLW8DPCamJqHHGj5Y7On8IfCv8CdMIQtvAaD7R76iILqC/LURdvEtnNsjBH+LMS6qxZiXwTi6nEP4buPAyHrXnwE0KNsi3tHVmeE1xBP2P5G9ulmYWCjynzEghsRLPTzBfUTrWSkWVWqtIZcNSmeklOwz2J40BeWHIo65/3mAayeyTonS/KnyvGQiMvh9aUOvB66l4MnyXEVPyvIRWOE2s/j6IsyEENImtQQPPlp7juDbhePBA11ELujA75YSktfyDdTkzcUAYzMiEN7TFXu5VOBdE7+U7DBfLfsHKhdfMegJWwsoGnhOjaV5RvZAFlU6+3p7Xh49zFD4q54/IREUwD6eJoHAG0ILENyHRw8pCtK/UcRThwVSk+JkbOZadTNI7a/zv3+LPKHrfoZTce25i29R4AzuICT5bKH1JemB3jW9o5He+288iDDUSjb3yv3MAKlIiSdVVYM+3QfWKLnzh19sBjvi+iUVMwAUohi8tiNUqLYvxZFS8DVa2zE3vicMp4I7PW/zf2S0mvOXBORVAXNM3nRrxJTDzD5itwtDQqRy0+SKKa7TiX4G7ozIq8XzFpFPgu+pWhYgzdavPyD9kDviNOclbnzvQHLAjIQINxiVhw/Lwo9rflK7/m3zjG78PMSgs5DS6YcNPHCGY/8ctiu4nUyBvNaLdTxIqmUweej8DmLSEiifNqdakOX2cconovOqDdl75ozAYYt3RAh1gPWIDvEolMCdFFEKQMWiPaw8+kEtji6kETr4czoKediIcXnEgj+BFsCVTR34CH40jOD59R5ASXGtplDxthw18+3pw2SAGqLW1Yu1K+iP9d4vzKmRefnitNBUb5t/QR7ZtsTd9sEC79KrAXOha17wst28ZRH7n7wbHwNuutX3O5s3X0wobHPnAb7RfWbDpl/C3x7IvstTrwpLBh3MZMieNNaJcADUomhOup5YiQl92Bvpb7dS/jhYyDZv2j3Jy1qIshfZpA9iADR7/HgIgoAbCI5jxJ72IfxscUtMhZSSoM/QQnRtCeHqOe4i6XkJTwGvTSbM7wH+24ZF2JF1e1ZPIQefik5GtLSIZeDpaFPlj8VBQs5gE8DzX+JDqqlNO+BJsRe3pzvG+N0dabcbedQ6ZfLMAxyCGu7f3LmQgX0d+axjCk6BnJM7wAwtYn353mvs1kF5dVeSD4oqXSBlKo4wt/rw1iR0TtTQqLtiEMZnOcRRC9JL3x9+DqiOXU38fuLUS97MiemyhCrHxqMGk9cXoSBgwGu++7VEs6Ru7h66ZtI1j9m76RaT5K1GpNaCYOBPXpEHpoTgFuMIV3ZqX+kTW/cSwOJRQ3ksMBhA9wO2hAZqeD74spslVEG2oXFgd/AHixPqek/8vtX5czaRYpCZucgw/Z1BtvptNhaQMPkQIIrYEme8DrLar8P45KZbeeUpLe72Yrq+hxgcY0dNgONOFevXW06qhmU9kFv72KruyCEroIdrPNAS1Gibn0D65zqUklddH1ijynmQySl3i6pDeUTUGl0tnWYbCRsf2WsomHcW3UDIJtZL3dYm4Iw3axfXviUrvGimtAtaN1D6Bdc6uPZk2VAZ5Dj0pMW+kXkiodzbEYzkx/OwIWaA97nKTGAjVTrxIj2q3z3INchD4VR2VjPPOCAAMbNKOFEBznqv+6Xe5Drglrqhj/52cI4uelSk8e9HCJsYfuYl4eY21St9YtEMYGmJir0++hnNEtwDJbecijWSjEqJ4AcPZ+sH40Rxm0/l1ejrz7gjPSqlY0a8KF9n/U4EIQrwPCrFX36Yz8+KQB/hxeaNI6fP2M/kazOUe3OM8MLtWm5cYIy2qHkb3jpAAivnEFopd+YAAJPtyv8WuVs5/AKplyIDkMFhRVS/CJEgQrVeOUa+mIQeGnzKs4E0vo9F6IZo7rzVG1su2AwOJZ+hgSAjuYr4uJWHcnCupd5vtCtv9Bn2thiPpUzCJL3g2S81T74A9Q6YJ1KvDBr2/UvnH88RB8X4HsBy8lslk7A2pgOHv4wBse9STD1M26ukHVluuymW0m3e0LsinmqWv1RSpRZh8NDugQ8CxG7/LMabglOc6exvEpoY3pJb2nPy874Bj9mD7ASUMYPU9WoF8js6pDqoYm5Hr8IKPBxDBnjxkEMLEfC8zrTxOjj75sPNflL6ifizbXX6+EDvUL8xqK34Q8BSE6mVXAzyA30iA8TDhvpjB+tC6Fafy5OJpbeI0/SvoQ7yUBGfBtxmKK5C945paVFJPdkmj12V0gU6nGZ+QQZ7oA0Oi/9g9juLA7zq6j5gqhxAXAyEaJtE4KCPY27lGs8WaCLCHbDKiLUhIIGnGCcKLj369DrGc/RooDZnZ0UVlm38yXoPXHCth33yTdf2myK5JBz0S/Hz2L+YxDSQb4+xtO+t0Wf397o5mOpbxQmwWzHBDC34ThQUS2oqVGU0lyDHbElz8JcaHqWdci2yvninHDCsBLqFp0HB11xZALgTNHTw0Mqb9iKYtcQEXc427tA79Ahfh02hTDo80DdKwW2g4A4FTvKkPdI5fSemJ3XCs4jpz8O/fj5VkhTin/bEPXzwNtls/gmpKwtmtNXEQPZgp+4GxweitKYgpnTAHgu6AgjcexjPiovA3GTqa6ngDD1sFsDodWIldGOJdjNCic9/iFk+wVAiMS+KsC3HXGGm3TzvQ7jqskpbZprKUvmTedWm+oWDntCrS4FLTfcZj0m1d5bBxKzfWUF54/+ba0W3VgjU2txKciuhgBoJ1ERBg2qcQwbu7mJzay07DAuWy61JXTvB6yAgiI8AEJ3xTH+NrZ36OvxvZKT6ADKi1yJa3O7p9OmxAUuGFj4nTN1/mzIQl3KEZG21sOIlfBO8zVFAXkZsaXYZMQJn+DgZ405DH9W197oyDp4OvD8YntRV3Y6WtPKg1fsUVUnIk7cfzRCQmlkRofAYhXG4Ym3Li4tmiQmrT+1HyX3XDAhnBksT7Keoq7Y4iLVhejGblJuYIGHy0aPwYBA0Cs2vlHUkl/dkiuz0RP77Q0lFm03CQ3YkACpBqFC45yZKcc8qcLWMVHpShrUKAn1j5m1JquUpoi4Q26h46UAVxhyWgPDIwrCCBpwnqSNZqtlwzI0EndiRP9ZBPpQcpnawc1SwlrWQ685nmJTdMUk9cE0N3BvjEwgTn6v43JZQUBcqDGtv5fFuYgACX6e+orcOc7vIpzXkaBCK1rCAx2vHNOFemALM1sxI447XhW5WwBKuUUsovoiTb7eFA1o+sbogzQvI/+tJh5lorsq51jIIZ9NOkecP/c/ID2VvJm1rTx3qH4iQWzC//Ef/fxcIlsqwLE4NvAhZ1d2kQbVEbt7lIKEfg3lOKgB2t9S6LwVESPfRVBc6HUkS1JT4Qg8E3v9fRkSNm5aI40pf7ZUrgQQ1gX9mhqau4k9tp0lahtHbwNu6YIMYv7q1Sf5akH324v9U42xppszirdYiy1m+fUsQJN8kz7ZeQQINubPOFwoA4SLLDO7/McXZF6+u2Mpfl2xzVUR5m1wG1I5/qkvVwtt2qvZtPeA/EGW6D26HzhvyK6rIQt/dqagV75/Rp3AtpGA6Gc337W1L8cOFQ31mE+drP7xdy1IWtxbtKwNZbu+k0qKFMIosgEQePFs189vGkwVQsnS4QA9Rm26ifcxf5COUSDg5xLBlJPnNyzl5nJYftKQm296v8v4NsxvMd5wYAo2SEynNAAfZi6RDXqcUhsPFkN+Air5/KP8y1uR7D2EMxIxrECoAApWYU9Z6Qt6xpHsBlvpbF2FkZUlC/D07zLRf8LmcYe3FCv8AHE8PXIZhztdKWbP7mGOs1Gm75oCP/bvKdWblSdktsNWDEgG40OAhjy/pfU09X0kBPbdCmTHGQU4ByKLloL+mtYLzSM5xKBygXef8h+3RAt0YvxtXXvNmpwnbZ9WQ8v4bc66zrENr1HRCVR+M9NBx6aJQIA/rX6YPnFIkXQsWl6wxSSqZea5UWkJHkQPprom27x4BCcuEV2Y9h9Iy8LH9h1J6bVBGoZyd9UuEvGnO5rdgAoZjseVDzxtmgffpB3eGLDVkengsIiR+FWCC6K7XeCWhiNLGHHLoGhbbTMEU1eGf0RgAMj9RfrEVorprZULnLAjgAV64EtITB9kHX5cgwnobrvw2D8UVhUocApES/sYAesfkX4bZT0eqrxdf2RY8XYoFqrjcAPXlaEOXbePRMCL45mtE6kFMnQX2az0qAdfKmCkkPHXi2rctRH/ggbGY3h0ZRuGWCpkz2w1VkHxB4x9PNErp1XZB7/38NE00XiqfQUcvJOnbtNvM+/d8DSadnjh5oiJDmU5FQp4E0Bm/0UfI3j7P1+9sL2JKVrlqQP60b/wxCquxa5PhYB0WyIuBZEoIYLy/ilRE/bzt8iqXXdy1GROqNOr5H7BsMoSLtBW6hpSIddVhwsuzf0eKkZapj+UFISH15E20ErTLSivbZ6jdoW2iPECbSPIEMqQvVohMNU4aoW3It215kZVA+UY6b9mlu/6tspV9HWMmI6GrSx6i4nhHjTEpznfrpjSWM7NgSukfrC/MnpzlVWr4sr97td2uE39OiCqkaXCi5PcEZ3Z3tzARjlDgqqdTAZZykEb7waqclbmF4ejP3LSXBKF2pxp3nSkzN8r34jH5UBvNhOglwKwnZb+sws69pn1b9DzrCF3AKYiDAMEH1qBTNRs042e9agsZJvRusHTSRCTJfd+AJT4V4Tkf+WD3KGGHzzs4462sL7Jj/pGUs+BlDW+xElS3asTiQj7ox0lGz9Oi0edrSk88vegA0dbInrHdW6jKZHLspEZixDLI19+4GRb4x/+dSX2LLLuIcZcSAADozyHqNF8m5wtVAg3QnCa2dJHeJQWJgPDYTtRNUcRUEO43IUgeLkWJGMyk5C06jYDrFTlKBS0smHmxvKz7frvgCxB8wguCzMyrzd/+B0qRNeZEPLIgSL/b1JRTMJZh6qrXjlu/1qEpZ9fvvM7vWLUbsBuYEooZg//ONuToHVmZO/wPJAMRO0fJAokjpFETPvvK+Mg0iyTwjm8/yVYXw7ERZcvFBAQjhts7sZCZUXuIMbvTiBwpdY6sqF0xIKMunxlDmZkHiBgxMWvFFo9czgsVDvkMrhjgM7yrnMiLM+9gM5MlH4pUKib6EUfKh5c2/52A96i/CLhvslTMAhJg/TWWI8fhALgvmhT2twGsdGUCvVxTxkeO1h/3I2I+vkbj0BCG/boUvkma3kxFrMiTGrfukXmyhs+k8B5G1Exp8XWaIkPipJwP6qb5zN/coG36VFcirJxAQxtR+VNRj/wZcSL6QdPjPFoHFW93pE/6s0dvlzgXOpKOGJvdplrlN8iL1ko1JzHNLrhlXSh5lCihZCHfDllhOJl42kfwfgfIMDa4sNF+LZvZT5yVEanzkWBNtgbKh3/FKVA22wekWcx/3KilQPERCe1f+ZAAAQiL5iCAAAABXyEDAAAA==";
+
+  const state = {
+    open: false,
+    step: 0, // 0: Account, 1: Terms & Install, 2: Personalization, 3: Optional, 4: Welcome
+    authChecked: false,
+    authEmail: null,
+    addonsRunning: false,
+    addonsDone: false,
+    addonsSummary: "",
+    addonsProgress: 0,
+    quality: readLS("castore.pref.quality", "1080p"),
+    subLangs: (() => {
+      const list = [readLS("castore.pref.subLang", "heb")];
+      const s2 = readLS("castore.pref.subLang2", "none");
+      const s3 = readLS("castore.pref.subLang3", "none");
+      if (s2 && s2 !== "none") list.push(s2);
+      if (s3 && s3 !== "none") list.push(s3);
+      return list.slice(0, 3);
+    })(),
+    audioLang: readLS("castore.pref.audioLang", "orig"),
+    ageProfile: readLS("castore.pref.ageProfile", "adult"),
+    traktBusy: false,
+    traktMsg: "",
+    debridHintOpen: readLS("castore.pref.playbackMode", "p2p") === "debrid",
+  };
+
+  function readLS(key, fallback) {
+    try {
+      const v = localStorage.getItem(key);
+      return v != null && v !== "" ? v : fallback;
+    } catch {
+      return fallback;
+    }
+  }
+
+  function writeLS(key, value) {
+    try { localStorage.setItem(key, value); } catch {}
+  }
+
+  function getCore() {
+    try {
+      if (typeof core === "function") return core();
+    } catch {}
+    return null;
+  }
+
+  async function waitForCore(maxMs = 8000) {
+    const t0 = Date.now();
+    while (Date.now() - t0 < maxMs) {
+      const c = getCore();
+      if (c && typeof c.getState === "function") {
+        try {
+          const ctx = await c.getState("ctx");
+          if (ctx && ctx.profile) return { c, ctx };
+        } catch {}
+      }
+      await new Promise((r) => setTimeout(r, 350));
+    }
+    return { c: getCore(), ctx: null };
+  }
+
+  async function refreshAuth() {
+    state.authChecked = false;
+    state.authEmail = null;
+    try {
+      const { ctx } = await waitForCore(4000);
+      const auth = ctx && ctx.profile && ctx.profile.auth;
+      if (auth && (auth.key || (auth.user && auth.user.email))) {
+        state.authEmail = (auth.user && auth.user.email) || "Stremio Account";
+      }
+    } catch {}
+    state.authChecked = true;
+    if (state.open && state.step === 0) render();
+  }
+
+  function escHtml(s) {
+    return String(s || "").replace(/[&<>"']/g, (m) => ({
+      "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+    }[m]));
+  }
+
+  function injectStyle() {
+    if (document.getElementById(STYLE_ID)) return;
+    const style = document.createElement("style");
+    style.id = STYLE_ID;
+    style.textContent = `
+      #${OVERLAY_ID} {
+        position: fixed;
+        inset: 0;
+        z-index: 2147483000;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 24px;
+        background: radial-gradient(circle at 22% 18%, rgba(185, 28, 28, 0.14), transparent 46%),
+                    radial-gradient(circle at 78% 82%, rgba(245, 158, 11, 0.09), transparent 48%),
+                    rgba(5, 9, 20, 0.88);
+        backdrop-filter: blur(24px) saturate(140%);
+        -webkit-backdrop-filter: blur(24px) saturate(140%);
+        direction: rtl;
+        font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        color: #D4DAE6;
+        box-sizing: border-box;
+      }
+      #${OVERLAY_ID} * { box-sizing: border-box; }
+      .co-wiz-card {
+        position: relative;
+        width: 100%;
+        max-width: 580px;
+        max-height: 92vh;
+        overflow-y: auto;
+        border-radius: 26px;
+        background: rgba(11, 15, 26, 0.88);
+        border: 1px solid rgba(255, 255, 255, 0.11);
+        box-shadow: 0 32px 84px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+        padding: 36px 38px 34px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        gap: 24px;
+      }
+      .co-wiz-close {
+        position: absolute;
+        top: 18px;
+        left: 18px;
+        appearance: none;
+        background: transparent;
+        border: 1px solid transparent;
+        color: rgba(212, 218, 230, 0.45);
+        width: 34px;
+        height: 34px;
+        border-radius: 10px;
+        font-size: 0.95rem;
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        transition: background 0.16s ease, color 0.16s ease, border-color 0.16s ease;
+      }
+      .co-wiz-close:hover, .co-wiz-close:focus-visible {
+        background: rgba(255, 255, 255, 0.08);
+        color: #F1F5F9;
+        border-color: rgba(255, 255, 255, 0.16);
+        outline: none;
+      }
+      .co-wiz-dots {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 7px;
+        margin-top: 2px;
+      }
+      .co-wiz-dot-ind {
+        width: 6px;
+        height: 6px;
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.16);
+        transition: width 0.22s ease, background 0.22s ease;
+      }
+      .co-wiz-dot-ind.active {
+        width: 22px;
+        background: linear-gradient(90deg, #DC2626 0%, #EA580C 60%, #F59E0B 100%);
+      }
+      .co-wiz-dot-ind.done {
+        background: rgba(255, 255, 255, 0.42);
+      }
+      .co-wiz-welcome-logo-box {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 18px 32px;
+        border-radius: 24px;
+        background: rgba(255, 255, 255, 0.06);
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+      }
+      .co-wiz-welcome-logo {
+        height: 76px;
+        width: auto;
+        display: block;
+      }
+      .co-wiz-heading {
+        margin: 0;
+        font-size: 2rem;
+        font-weight: 800;
+        letter-spacing: -0.02em;
+        color: #F1F5F9;
+        line-height: 1.22;
+      }
+      .co-wiz-sub {
+        margin: -10px 0 0;
+        font-size: 0.96rem;
+        font-weight: 400;
+        color: rgba(212, 218, 230, 0.68);
+        line-height: 1.55;
+        max-width: 440px;
+      }
+      .co-wiz-email-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 8px 16px;
+        border-radius: 999px;
+        background: rgba(34, 197, 94, 0.10);
+        border: 1px solid rgba(34, 197, 94, 0.28);
+        color: #A7F3D0;
+        font-size: 0.88rem;
+        font-weight: 600;
+      }
+      .co-wiz-legal {
+        width: 100%;
+        max-height: 250px;
+        overflow-y: auto;
+        direction: ltr;
+        text-align: left;
+        font-size: 11.5px;
+        line-height: 1.55;
+        color: rgba(212, 218, 230, 0.78);
+        background: rgba(255, 255, 255, 0.035);
+        border: 1px solid rgba(255, 255, 255, 0.09);
+        border-radius: 14px;
+        padding: 16px 18px;
+        scrollbar-width: thin;
+        scrollbar-color: rgba(255, 255, 255, 0.22) transparent;
+      }
+      .co-wiz-legal:focus-visible {
+        outline: 2px solid #F59E0B;
+        outline-offset: 2px;
+      }
+      .co-wiz-legal h4 {
+        margin: 12px 0 4px;
+        font-size: 12px;
+        font-weight: 700;
+        color: #F1F5F9;
+        letter-spacing: 0.01em;
+      }
+      .co-wiz-legal h4:first-child { margin-top: 0; }
+      .co-wiz-legal p { margin: 0 0 8px; }
+      .co-wiz-legal p:last-child { margin-bottom: 0; }
+      .co-wiz-progress-wrap {
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+      .co-wiz-bar {
+        width: 100%;
+        height: 5px;
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.09);
+        overflow: hidden;
+      }
+      .co-wiz-bar > span {
+        display: block;
+        height: 100%;
+        background: linear-gradient(90deg, #DC2626 0%, #EA580C 55%, #F59E0B 100%);
+        transition: width 0.25s ease;
+      }
+      .co-wiz-progress-txt {
+        font-size: 0.84rem;
+        color: rgba(212, 218, 230, 0.78);
+      }
+      .co-wiz-prefs {
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+        text-align: right;
+      }
+      .co-wiz-pref-block {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        padding: 12px 14px;
+        border-radius: 15px;
+        background: rgba(255, 255, 255, 0.035);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+      }
+      .co-wiz-pref-lbl {
+        font-size: 0.84rem;
+        font-weight: 700;
+        color: rgba(226, 232, 240, 0.86);
+        white-space: nowrap;
+      }
+      .co-wiz-seg-row {
+        display: grid;
+        gap: 8px;
+        width: 100%;
+      }
+      .co-wiz-seg-row.cols-4 { grid-template-columns: repeat(4, 1fr); }
+      .co-wiz-seg-row.cols-3 { grid-template-columns: repeat(3, 1fr); }
+      .co-wiz-sub-list {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+      .co-wiz-sub-row {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+      .co-wiz-sub-row .co-wiz-seg-row {
+        flex: 1;
+      }
+      .co-wiz-sub-tag {
+        font-size: 0.75rem;
+        font-weight: 600;
+        color: rgba(212, 218, 230, 0.56);
+        min-width: 48px;
+        flex-shrink: 0;
+      }
+      .co-wiz-sub-remove {
+        appearance: none;
+        width: 28px;
+        height: 28px;
+        border-radius: 8px;
+        border: 1px solid rgba(255, 255, 255, 0.11);
+        background: rgba(255, 255, 255, 0.04);
+        color: rgba(212, 218, 230, 0.65);
+        font-size: 0.9rem;
+        line-height: 1;
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+        transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+      }
+      .co-wiz-sub-remove:hover, .co-wiz-sub-remove:focus-visible {
+        background: rgba(239, 68, 68, 0.18);
+        border-color: rgba(239, 68, 68, 0.48);
+        color: #FECACA;
+        outline: none;
+      }
+      .co-wiz-add-sub {
+        appearance: none;
+        align-self: flex-start;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 6px 12px;
+        border-radius: 9px;
+        border: 1px dashed rgba(255, 255, 255, 0.18);
+        background: rgba(255, 255, 255, 0.03);
+        color: rgba(212, 218, 230, 0.78);
+        font-family: inherit;
+        font-size: 0.8rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+      }
+      .co-wiz-add-sub:hover, .co-wiz-add-sub:focus-visible {
+        background: rgba(255, 255, 255, 0.08);
+        border-color: rgba(245, 158, 11, 0.58);
+        color: #FEF3C7;
+        outline: none;
+      }
+      .co-wiz-pill {
+        appearance: none;
+        width: 100%;
+        border: 1px solid rgba(255, 255, 255, 0.11);
+        background: rgba(255, 255, 255, 0.05);
+        color: rgba(212, 218, 230, 0.84);
+        padding: 8px 6px;
+        border-radius: 10px;
+        font-family: inherit;
+        font-size: 0.82rem;
+        font-weight: 600;
+        cursor: pointer;
+        text-align: center;
+        transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+      }
+      .co-wiz-pill:hover {
+        background: rgba(255, 255, 255, 0.11);
+        color: #F1F5F9;
+      }
+      .co-wiz-pill.selected {
+        background: rgba(234, 88, 12, 0.22);
+        border-color: rgba(245, 158, 11, 0.78);
+        color: #FEF3C7;
+      }
+      .co-wiz-pill:focus-visible, .co-wiz-btn:focus-visible {
+        outline: 2px solid #F59E0B;
+        outline-offset: 2px;
+      }
+      .co-wiz-opt-list {
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        text-align: right;
+      }
+      .co-wiz-opt-card {
+        width: 100%;
+        padding: 16px 18px;
+        border-radius: 16px;
+        background: rgba(255, 255, 255, 0.04);
+        border: 1px solid rgba(255, 255, 255, 0.09);
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+      .co-wiz-opt-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        flex-wrap: wrap;
+      }
+      .co-wiz-opt-title {
+        font-size: 0.96rem;
+        font-weight: 700;
+        color: #F1F5F9;
+      }
+      .co-wiz-opt-desc {
+        font-size: 0.82rem;
+        color: rgba(212, 218, 230, 0.66);
+        margin-top: 2px;
+      }
+      .co-wiz-opt-btns {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        flex-wrap: wrap;
+      }
+      .co-wiz-inline-msg {
+        font-size: 0.81rem;
+        color: rgba(253, 230, 138, 0.9);
+        line-height: 1.45;
+      }
+      .co-wiz-actions {
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 10px;
+        margin-top: 4px;
+      }
+      .co-wiz-actions-row {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 12px;
+        flex-wrap: wrap;
+      }
+      .co-wiz-btn {
+        appearance: none;
+        border: 1px solid rgba(255, 255, 255, 0.14);
+        background: rgba(255, 255, 255, 0.07);
+        color: #E2E8F0;
+        padding: 11px 24px;
+        border-radius: 13px;
+        font-family: inherit;
+        font-size: 0.93rem;
+        font-weight: 700;
+        cursor: pointer;
+        transition: background 0.15s ease, border-color 0.15s ease, opacity 0.15s ease;
+        box-shadow: none;
+      }
+      .co-wiz-btn:hover:not(:disabled) {
+        background: rgba(255, 255, 255, 0.13);
+      }
+      .co-wiz-btn:disabled {
+        opacity: 0.52;
+        cursor: default;
+      }
+      .co-wiz-btn.sm {
+        padding: 7px 14px;
+        font-size: 0.82rem;
+        border-radius: 10px;
+      }
+      .co-wiz-btn.lg {
+        padding: 13px 36px;
+        font-size: 1rem;
+        border-radius: 14px;
+      }
+      .co-wiz-btn.primary {
+        border: 1px solid rgba(245, 158, 11, 0.45);
+        background: linear-gradient(135deg, #B91C1C 0%, #DC2626 42%, #EA580C 78%, #F59E0B 100%);
+        color: #FFFFFF;
+      }
+      .co-wiz-btn.primary:hover:not(:disabled) {
+        background: linear-gradient(135deg, #DC2626 0%, #EF4444 40%, #F97316 78%, #FBBF24 100%);
+      }
+      .co-wiz-btn.quiet {
+        background: transparent;
+        border-color: transparent;
+        color: rgba(212, 218, 230, 0.6);
+        padding: 8px 14px;
+        font-size: 0.86rem;
+        font-weight: 600;
+      }
+      .co-wiz-btn.quiet:hover:not(:disabled) {
+        background: rgba(255, 255, 255, 0.06);
+        color: #F1F5F9;
+      }
+      @media (max-width: 560px) {
+        .co-wiz-card { padding: 28px 20px 26px; }
+        .co-wiz-heading { font-size: 1.65rem; }
+        .co-wiz-pref-row { flex-direction: column; align-items: flex-start; }
+        .co-wiz-pills { justify-content: flex-start; }
+      }
+      #${PILL_ID} {
+        position: fixed;
+        bottom: 22px;
+        left: 22px;
+        z-index: 2147483000;
+        direction: rtl;
+        appearance: none;
+        border: 1px solid rgba(245, 158, 11, 0.55);
+        background: rgba(11, 15, 26, 0.92);
+        color: #FEF3C7;
+        padding: 10px 18px;
+        border-radius: 999px;
+        font-family: inherit;
+        font-size: 0.88rem;
+        font-weight: 700;
+        cursor: pointer;
+        backdrop-filter: blur(16px);
+        -webkit-backdrop-filter: blur(16px);
+        box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
+      }
+      .castore-wizard-relaunch-btn {
+        appearance: none;
+        margin-top: 12px;
+        padding: 9px 16px;
+        border-radius: 10px;
+        border: 1px solid rgba(245, 158, 11, 0.42);
+        background: rgba(234, 88, 12, 0.16);
+        color: #FEF3C7;
+        font-family: inherit;
+        font-size: 0.86rem;
+        font-weight: 700;
+        cursor: pointer;
+        direction: rtl;
+        transition: background 0.15s ease, border-color 0.15s ease;
+      }
+      .castore-wizard-relaunch-btn:hover, .castore-wizard-relaunch-btn:focus-visible {
+        background: rgba(234, 88, 12, 0.28);
+        border-color: rgba(245, 158, 11, 0.78);
+        outline: none;
+      }
+    `;
+    (document.head || document.documentElement).appendChild(style);
+  }
+
+  async function applyPersonalization() {
+    const s1 = (state.subLangs && state.subLangs[0]) || "heb";
+    const s2 = (state.subLangs && state.subLangs[1]) || "none";
+    const s3 = (state.subLangs && state.subLangs[2]) || "none";
+    writeLS("castore.pref.quality", state.quality);
+    writeLS("castore.pref.subLang", s1);
+    writeLS("castore.pref.subLang2", s2);
+    writeLS("castore.pref.subLang3", s3);
+    writeLS("castore.pref.audioLang", state.audioLang);
+    writeLS("castore.pref.ageProfile", state.ageProfile);
+
+    // Sync preferred quality to dxbi.settings (quickPlayQuality)
+    const qpMap = { "720p": "720", "1080p": "1080", "4k": "2160", "auto": "best" };
+    const qpVal = qpMap[state.quality] || "1080";
+    try {
+      if (typeof settings === "object" && settings) {
+        settings.quickPlayQuality = qpVal;
+      }
+      const raw = JSON.parse(localStorage.getItem("dxbi.settings") || "{}") || {};
+      raw.quickPlayQuality = qpVal;
+      localStorage.setItem("dxbi.settings", JSON.stringify(raw));
+    } catch {}
+
+    // Apply primary + secondary subtitle & audio settings to Stremio profile
+    try {
+      const { c, ctx } = await waitForCore(3000);
+      if (c && ctx && ctx.profile && ctx.profile.settings) {
+        const next = Object.assign({}, ctx.profile.settings, {
+          subtitlesLanguage: s1,
+          secondarySubtitlesLanguage: s2 === "none" ? null : s2,
+        });
+        if (state.audioLang === "heb" || state.audioLang === "eng") {
+          next.audioLanguage = state.audioLang;
+        }
+        await c.dispatch({ action: "Ctx", args: { action: "UpdateSettings", args: next } });
+      }
+    } catch {}
+  }
+
+  async function runAddonSetup() {
+    if (state.addonsRunning) return;
+    state.addonsRunning = true;
+    state.addonsDone = false;
+    state.addonsProgress = 8;
+    state.addonsSummary = "מתחיל התקנה…";
+    render();
+
+    const { c, ctx } = await waitForCore(6000);
+    if (!c || !ctx || !ctx.profile) {
+      state.addonsRunning = false;
+      state.addonsProgress = 0;
+      state.addonsSummary = "Stremio Core עדיין נטען — נסה שוב בעוד כמה שניות.";
+      render();
+      return;
+    }
+
+    const installed = new Set(
+      (Array.isArray(ctx.profile.addons) ? ctx.profile.addons : [])
+        .map((a) => a && a.transportUrl)
+        .filter(Boolean)
+    );
+    const missing = PRESET_URLS.filter((u) => !installed.has(u));
+
+    if (!missing.length) {
+      state.addonsProgress = 70;
+      state.addonsSummary = "מעדכן הגדרות כתוביות…";
+      render();
+    } else {
+      for (let i = 0; i < missing.length; i++) {
+        const url = missing[i];
+        state.addonsSummary = `מתקין ${i + 1} / ${missing.length}…`;
+        state.addonsProgress = Math.round(10 + ((i + 1) / missing.length) * 62);
+        render();
+        try {
+          const res = await fetch(url);
+          if (!res.ok) throw new Error("HTTP " + res.status);
+          const manifest = await res.json();
+          await c.dispatch({
+            action: "Ctx",
+            args: {
+              action: "InstallAddon",
+              args: { manifest, transportUrl: url, flags: { official: false, protected: false } },
+            },
+          });
+        } catch {}
+      }
+    }
+
+    // Apply Hebrew primary subtitle default
+    state.addonsProgress = 84;
+    state.addonsSummary = "מגדיר כתוביות עברית…";
+    render();
+    try {
+      const freshCtx = await c.getState("ctx").catch(() => ctx);
+      const cur = (freshCtx && freshCtx.profile && freshCtx.profile.settings) || {};
+      await c.dispatch({
+        action: "Ctx",
+        args: {
+          action: "UpdateSettings",
+          args: Object.assign({}, cur, {
+            subtitlesLanguage: "heb",
+            secondarySubtitlesLanguage: state.subLangs[1] || null,
+          }),
+        },
+      });
+      writeLS("castore.defaultsApplied.v1", "1");
+    } catch {}
+
+    // Reorder OpenSubtitles below HebSync natively
+    state.addonsProgress = 94;
+    state.addonsSummary = "מסדר עדיפות כתוביות (HebSync)…";
+    render();
+    try {
+      const freshCtx = await c.getState("ctx").catch(() => null);
+      const addons = (freshCtx && freshCtx.profile && Array.isArray(freshCtx.profile.addons)) ? freshCtx.profile.addons : [];
+      const isHebSync = (a) => /hebsync|vago\.co\.il/i.test(String((a && a.transportUrl) || "") + " " + String((a && a.manifest && a.manifest.name) || ""));
+      const isOpenSubs = (a) => /opensubtitles/i.test(String((a && a.transportUrl) || "") + " " + String((a && a.manifest && a.manifest.id) || ""));
+      const hebIdx = addons.findIndex(isHebSync);
+      const osBefore = addons.filter((a, idx) => isOpenSubs(a) && (hebIdx === -1 || idx < hebIdx));
+      if (hebIdx !== -1 && osBefore.length) {
+        for (const os of osBefore) {
+          try {
+            await c.dispatch({ action: "Ctx", args: { action: "UninstallAddon", args: os } });
+            await c.dispatch({ action: "Ctx", args: { action: "InstallAddon", args: os } });
+          } catch {}
+        }
+      }
+      writeLS("castore.subPriority.v1", "1");
+    } catch {}
+
+    state.addonsRunning = false;
+    state.addonsDone = true;
+    state.addonsProgress = 100;
+    state.addonsSummary = "ההתקנה הושלמה ✓";
+    render();
+
+    setTimeout(() => {
+      if (state.open && state.step === 1) {
+        state.step = 2;
+        render();
+        focusPrimary();
+      }
+    }, 450);
+  }
+
+  async function installTraktAddon() {
+    if (state.traktBusy) return;
+    state.traktBusy = true;
+    state.traktMsg = "מתקין הרחבת Trakt…";
+    render();
+    try {
+      const { c } = await waitForCore(4000);
+      if (!c) throw new Error("Core unavailable");
+      const res = await fetch(TRAKT_ADDON_URL);
+      if (!res.ok) throw new Error("HTTP " + res.status);
+      const manifest = await res.json();
+      await c.dispatch({
+        action: "Ctx",
+        args: {
+          action: "InstallAddon",
+          args: { manifest, transportUrl: TRAKT_ADDON_URL, flags: { official: false, protected: false } },
+        },
+      });
+      state.traktMsg = "הרחבת Trakt הותקנה ✓";
+    } catch {
+      state.traktMsg = "לא ניתן היה להתקין אוטומטית — אפשר להתקין מהגדרות ההרחבות.";
+    }
+    state.traktBusy = false;
+    render();
+  }
+
+  function removeReturnPill() {
+    const p = document.getElementById(PILL_ID);
+    if (p) p.remove();
+  }
+
+  function navigateAndOfferReturn(targetHash, returnStep) {
+    closeWizard(false);
+    location.hash = targetHash;
+    removeReturnPill();
+    const pill = document.createElement("button");
+    pill.id = PILL_ID;
+    pill.type = "button";
+    pill.textContent = "← חזור ל-CastOre";
+    pill.addEventListener("click", () => {
+      removeReturnPill();
+      openWizard(returnStep);
+    });
+    document.body.appendChild(pill);
+
+    if (targetHash === "#/intro") {
+      const onHash = () => {
+        if (!(location.hash || "").startsWith("#/intro")) {
+          window.removeEventListener("hashchange", onHash);
+          removeReturnPill();
+          openWizard(0);
+        }
+      };
+      window.addEventListener("hashchange", onHash);
+    }
+  }
+
+  const SUB_LANG_OPTIONS = [["heb", "עברית"], ["eng", "אנגלית"], ["rus", "רוסית"], ["ara", "ערבית"]];
+
+  function segBlock(label, group, options, currentVal, cols) {
+    return `
+      <div class="co-wiz-pref-block">
+        <span class="co-wiz-pref-lbl">${label}</span>
+        <div class="co-wiz-seg-row cols-${cols}">
+          ${options.map(([val, lbl]) => `
+            <button type="button" class="co-wiz-pill ${currentVal === val ? "selected" : ""}" data-co-focus data-co-pill="${group}" data-co-val="${val}">${lbl}</button>
+          `).join("")}
+        </div>
+      </div>
+    `;
+  }
+
+  function renderSubLangBlock() {
+    const rowLabels = ["ראשית", "משנית", "שלישית"];
+    const rowsHtml = state.subLangs.map((lang, idx) => `
+      <div class="co-wiz-sub-row">
+        ${state.subLangs.length > 1 ? `<span class="co-wiz-sub-tag">${rowLabels[idx]}</span>` : ""}
+        <div class="co-wiz-seg-row cols-4">
+          ${SUB_LANG_OPTIONS.map(([val, lbl]) => `
+            <button type="button" class="co-wiz-pill ${lang === val ? "selected" : ""}" data-co-focus data-co-sub-idx="${idx}" data-co-sub-val="${val}">${lbl}</button>
+          `).join("")}
+        </div>
+        ${idx > 0 ? `<button type="button" class="co-wiz-sub-remove" title="הסר שפה" aria-label="הסר שפה" data-co-focus data-co-sub-remove="${idx}">×</button>` : ""}
+      </div>
+    `).join("");
+
+    const addBtn = state.subLangs.length < 3
+      ? '<button type="button" class="co-wiz-add-sub" data-co-focus data-co-action="add-sub-lang">+ הוסף שפה</button>'
+      : "";
+
+    return `
+      <div class="co-wiz-pref-block">
+        <span class="co-wiz-pref-lbl">שפת כתוביות</span>
+        <div class="co-wiz-sub-list">${rowsHtml}</div>
+        ${addBtn}
+      </div>
+    `;
+  }
+
+  function renderStepBody() {
+    // Screen 0: Account
+    if (state.step === 0) {
+      if (state.authEmail) {
+        return `
+          <h2 class="co-wiz-heading">מחובר בהצלחה</h2>
+          <div class="co-wiz-email-pill">✓ <span dir="ltr">${escHtml(state.authEmail)}</span></div>
+          <div class="co-wiz-actions">
+            <button type="button" class="co-wiz-btn primary lg" data-co-focus data-co-action="next">המשך</button>
+          </div>
+        `;
+      }
+      return `
+        <h2 class="co-wiz-heading">התחבר ל-Stremio</h2>
+        ${!state.authChecked ? '<p class="co-wiz-sub">בודק חיבור…</p>' : ""}
+        <div class="co-wiz-actions">
+          <button type="button" class="co-wiz-btn primary lg" data-co-focus data-co-action="open-intro">התחבר / פתח חשבון</button>
+          <button type="button" class="co-wiz-btn quiet" data-co-focus data-co-action="continue-anyway">המשך בכל זאת</button>
+        </div>
+      `;
+    }
+
+    // Screen 1: Terms, Credits & Package Summary
+    if (state.step === 1) {
+      const progressBlock = (state.addonsRunning || state.addonsSummary) ? `
+        <div class="co-wiz-progress-wrap">
+          ${state.addonsProgress > 0 ? `<div class="co-wiz-bar"><span style="width:${state.addonsProgress}%"></span></div>` : ""}
+          <div class="co-wiz-progress-txt">${escHtml(state.addonsSummary)}</div>
+        </div>
+      ` : "";
+
+      return `
+        <h2 class="co-wiz-heading">לפני שמתקינים</h2>
+        <div class="co-wiz-legal" tabindex="0" data-co-focus data-co-scroll="legal">
+          <h4>1. What Will Be Installed</h4>
+          <p>Confirming below installs the CastOre Liquid Glass UI skin and configuration layer, configures default Hebrew subtitle ordering (prioritizing HebSync ahead of OpenSubtitles), and adds 13 public community Stremio addons to your Stremio account: Torrentio, Comet, TorrentsDB, Meteor, HebSync, Ktuvit, TMDB Addon, More Like This, Streailer, Israel TV, WatchHub, Public Domain Movies, and Channels. On Desktop builds, the Dual Subtitles community plugin is also included.</p>
+
+          <h4>2. Architecture &amp; Open-Source Credits</h4>
+          <p>CastOre is packaged as an open-source visual skin and onboarding preset layered on top of legitimate community-built software: Stremio (media center player), Stremio Enhanced by REVENGE977 (MIT License), dxbi-stremio by notdxbi (GNU GPL-3.0-or-later), Dual Subtitles by REVENGE977, and independent third-party Stremio addon developers. All upstream licenses, source attributions, and GNU GPLv3 terms remain fully intact.</p>
+
+          <h4>3. Terms of Use &amp; Non-Piracy Disclaimer</h4>
+          <p>CastOre does not host, index, store, transmit, stream, or encourage piracy or copyright infringement of any kind. CastOre is strictly an accessibility and configuration wrapper that packages open-source community features developed around a legitimate media player. Third-party addons are independent services outside CastOre's control. You are solely responsible for complying with applicable local laws and the terms of any third-party addons you choose to use.</p>
+
+          <h4>4. Intellectual Property Notice</h4>
+          <p>The name "CastOre" refers solely to the visual skin, curated preset, onboarding experience, and packaging bundle. CastOre makes no claim of ownership, sponsorship, or intellectual property rights over Stremio, Stremio Enhanced, dxbi-stremio, or any third-party community addon, trademark, or media content.</p>
+        </div>
+        ${progressBlock}
+        <div class="co-wiz-actions">
+          <div class="co-wiz-actions-row">
+            <button type="button" class="co-wiz-btn primary lg" data-co-focus data-co-action="install-addons" ${state.addonsRunning ? "disabled" : ""}>${state.addonsRunning ? "מתקין…" : "אישור והתקנה"}</button>
+            <button type="button" class="co-wiz-btn quiet" data-co-focus data-co-action="cancel" ${state.addonsRunning ? "disabled" : ""}>ביטול</button>
+          </div>
+        </div>
+      `;
+    }
+
+    // Screen 2: Personalization
+    if (state.step === 2) {
+      return `
+        <h2 class="co-wiz-heading">התאמה אישית</h2>
+        <div class="co-wiz-prefs">
+          ${renderSubLangBlock()}
+          ${segBlock("איכות מועדפת", "quality", [["720p", "720p"], ["1080p", "1080p"], ["4k", "4K"], ["auto", "אוטומטי"]], state.quality, 4)}
+          ${segBlock("פרופיל גיל", "ageProfile", [["adult", "רגיל"], ["teen", "נוער (13+)"], ["kids", "ילדים"]], state.ageProfile, 3)}
+          ${segBlock("שמע", "audioLang", [["orig", "שפת מקור"], ["heb", "עברית"], ["eng", "אנגלית"]], state.audioLang, 3)}
+        </div>
+        <div class="co-wiz-actions">
+          <div class="co-wiz-actions-row">
+            <button type="button" class="co-wiz-btn primary lg" data-co-focus data-co-action="save-personalization">המשך</button>
+            <button type="button" class="co-wiz-btn quiet" data-co-focus data-co-action="prev">חזור</button>
+          </div>
+        </div>
+      `;
+    }
+
+    // Screen 3: Optional (Trakt & Debrid)
+    if (state.step === 3) {
+      return `
+        <h2 class="co-wiz-heading">אופציונלי</h2>
+        <div class="co-wiz-opt-list">
+          <div class="co-wiz-opt-card">
+            <div class="co-wiz-opt-head">
+              <div>
+                <div class="co-wiz-opt-title">חיבור Trakt</div>
+                <div class="co-wiz-opt-desc">כדי לסנכרן את ההיסטוריה וההמלצות שלך</div>
+              </div>
+              <div class="co-wiz-opt-btns">
+                <button type="button" class="co-wiz-btn sm" data-co-focus data-co-action="trakt-settings">חבר Trakt</button>
+                <button type="button" class="co-wiz-btn sm" data-co-focus data-co-action="trakt-install" ${state.traktBusy ? "disabled" : ""}>${state.traktBusy ? "מתקין…" : "התקן הרחבת Trakt"}</button>
+              </div>
+            </div>
+            ${state.traktMsg ? `<div class="co-wiz-inline-msg">${escHtml(state.traktMsg)}</div>` : ""}
+          </div>
+
+          <div class="co-wiz-opt-card">
+            <div class="co-wiz-opt-head">
+              <div class="co-wiz-opt-title">חיבור Debrid</div>
+              <button type="button" class="co-wiz-btn sm" data-co-focus data-co-action="toggle-debrid">${state.debridHintOpen ? "הסתר" : "הגדר Debrid"}</button>
+            </div>
+            ${state.debridHintOpen ? '<div class="co-wiz-inline-msg">הדבק את מפתח ה-Debrid בהגדרות ההרחבות Torrentio או Comet בכל עת.</div>' : ""}
+          </div>
+        </div>
+        <div class="co-wiz-actions">
+          <div class="co-wiz-actions-row">
+            <button type="button" class="co-wiz-btn primary lg" data-co-focus data-co-action="next">המשך</button>
+            <button type="button" class="co-wiz-btn quiet" data-co-focus data-co-action="prev">חזור</button>
+          </div>
+        </div>
+      `;
+    }
+
+    // Screen 4: Welcome
+    return `
+      <div class="co-wiz-welcome-logo-box"><img class="co-wiz-welcome-logo" src="${WELCOME_LOGO_URI}" alt="CastOre" /></div>
+      <h2 class="co-wiz-heading">ברוכים הבאים ל-CastOre</h2>
+      <p class="co-wiz-sub">הכל מוכן. הצפייה שלך מסונכרנת גם לטלוויזיה ולנייד.</p>
+      <div class="co-wiz-actions">
+        <button type="button" class="co-wiz-btn primary lg" data-co-focus data-co-action="finish">התחל לצפות</button>
+      </div>
+    `;
+  }
+
+  function render() {
+    const overlay = document.getElementById(OVERLAY_ID);
+    if (!overlay) return;
+
+    const dotsHtml = Array.from({ length: TOTAL_STEPS }, (_, idx) => {
+      const cls = idx === state.step ? "active" : (idx < state.step ? "done" : "");
+      return `<span class="co-wiz-dot-ind ${cls}"></span>`;
+    }).join("");
+
+    overlay.innerHTML = `
+      <div class="co-wiz-card" role="dialog" aria-modal="true" aria-label="CastOre">
+        <button type="button" class="co-wiz-close" title="סגור" aria-label="סגור" data-co-focus data-co-action="close">✕</button>
+        <div class="co-wiz-dots" aria-hidden="true">${dotsHtml}</div>
+        ${renderStepBody()}
+      </div>
+    `;
+
+    overlay.querySelectorAll("[data-co-action]").forEach((el) => {
+      el.addEventListener("click", () => handleAction(el.dataset.coAction));
+    });
+    overlay.querySelectorAll("[data-co-pill]").forEach((el) => {
+      el.addEventListener("click", () => {
+        const group = el.dataset.coPill;
+        const val = el.dataset.coVal;
+        if (group && val) {
+          state[group] = val;
+          render();
+          const re = overlay.querySelector(`[data-co-pill="${group}"][data-co-val="${val}"]`);
+          if (re && typeof re.focus === "function") re.focus();
+        }
+      });
+    });
+    overlay.querySelectorAll("[data-co-sub-idx]").forEach((el) => {
+      el.addEventListener("click", () => {
+        const idx = Number(el.dataset.coSubIdx);
+        const val = el.dataset.coSubVal;
+        if (!Number.isNaN(idx) && idx >= 0 && idx < state.subLangs.length && val) {
+          state.subLangs[idx] = val;
+          render();
+          const re = overlay.querySelector(`[data-co-sub-idx="${idx}"][data-co-sub-val="${val}"]`);
+          if (re && typeof re.focus === "function") re.focus();
+        }
+      });
+    });
+    overlay.querySelectorAll("[data-co-sub-remove]").forEach((el) => {
+      el.addEventListener("click", () => {
+        const idx = Number(el.dataset.coSubRemove);
+        if (!Number.isNaN(idx) && idx > 0 && idx < state.subLangs.length) {
+          state.subLangs.splice(idx, 1);
+          render();
+          const addBtn = overlay.querySelector('[data-co-action="add-sub-lang"]');
+          if (addBtn && typeof addBtn.focus === "function") addBtn.focus();
+        }
+      });
+    });
+  }
+
+  function focusPrimary() {
+    const overlay = document.getElementById(OVERLAY_ID);
+    if (!overlay) return;
+    const primary = overlay.querySelector(".co-wiz-btn.primary:not(:disabled)") || overlay.querySelector("[data-co-focus]:not(:disabled)");
+    if (primary && typeof primary.focus === "function") primary.focus();
+  }
+
+  async function handleAction(action) {
+    if (action === "close") {
+      closeWizard(false);
+      return;
+    }
+    if (action === "cancel") {
+      closeWizard(false);
+      return;
+    }
+    if (action === "open-intro") {
+      navigateAndOfferReturn("#/intro", 0);
+      return;
+    }
+    if (action === "continue-anyway") {
+      await refreshAuth();
+      state.step = 1;
+      render();
+      focusPrimary();
+      return;
+    }
+    if (action === "next") {
+      state.step = Math.min(TOTAL_STEPS - 1, state.step + 1);
+      render();
+      focusPrimary();
+      return;
+    }
+    if (action === "prev") {
+      state.step = Math.max(0, state.step - 1);
+      render();
+      focusPrimary();
+      return;
+    }
+    if (action === "install-addons") {
+      runAddonSetup();
+      return;
+    }
+    if (action === "add-sub-lang") {
+      if (state.subLangs.length < 3) {
+        const fallbackOrder = ["eng", "rus", "ara", "heb"];
+        const nextLang = fallbackOrder.find((code) => !state.subLangs.includes(code)) || "eng";
+        state.subLangs.push(nextLang);
+        render();
+        const newIdx = state.subLangs.length - 1;
+        const overlay = document.getElementById(OVERLAY_ID);
+        const target = overlay && overlay.querySelector(`[data-co-sub-idx="${newIdx}"][data-co-sub-val="${nextLang}"]`);
+        if (target && typeof target.focus === "function") target.focus();
+      }
+      return;
+    }
+    if (action === "save-personalization") {
+      await applyPersonalization();
+      state.step = 3;
+      render();
+      focusPrimary();
+      return;
+    }
+    if (action === "trakt-settings") {
+      navigateAndOfferReturn("#/settings", 3);
+      return;
+    }
+    if (action === "trakt-install") {
+      installTraktAddon();
+      return;
+    }
+    if (action === "toggle-debrid") {
+      state.debridHintOpen = !state.debridHintOpen;
+      writeLS("castore.pref.playbackMode", state.debridHintOpen ? "debrid" : "p2p");
+      render();
+      return;
+    }
+    if (action === "finish") {
+      writeLS("castore.pref.playbackMode", state.debridHintOpen ? "debrid" : "p2p");
+      await applyPersonalization();
+      closeWizard(true);
+    }
+  }
+
+  function onKeyDown(e) {
+    if (!state.open) return;
+    const overlay = document.getElementById(OVERLAY_ID);
+    if (!overlay) return;
+
+    if (e.key === "Escape") {
+      e.preventDefault();
+      e.stopPropagation();
+      closeWizard(false);
+      return;
+    }
+
+    // Allow D-Pad ArrowUp/ArrowDown to scroll the legal document while focused on it
+    const active = document.activeElement;
+    if (active && active.dataset && active.dataset.coScroll === "legal") {
+      if (e.key === "ArrowDown") {
+        const atBottom = active.scrollTop + active.clientHeight >= active.scrollHeight - 2;
+        if (!atBottom) {
+          e.preventDefault();
+          active.scrollTop += 48;
+          return;
+        }
+      } else if (e.key === "ArrowUp") {
+        if (active.scrollTop > 0) {
+          e.preventDefault();
+          active.scrollTop -= 48;
+          return;
+        }
+      }
+    }
+
+    const focusables = [...overlay.querySelectorAll("[data-co-focus]:not(:disabled)")];
+    if (!focusables.length) return;
+    const idx = focusables.indexOf(active);
+
+    if (e.key === "Tab") {
+      e.preventDefault();
+      const next = e.shiftKey
+        ? (idx <= 0 ? focusables.length - 1 : idx - 1)
+        : (idx < 0 || idx >= focusables.length - 1 ? 0 : idx + 1);
+      focusables[next].focus();
+      return;
+    }
+
+    if (e.key === "ArrowDown" || e.key === "ArrowLeft") {
+      e.preventDefault();
+      const next = idx < 0 || idx >= focusables.length - 1 ? 0 : idx + 1;
+      focusables[next].focus();
+      return;
+    }
+
+    if (e.key === "ArrowUp" || e.key === "ArrowRight") {
+      e.preventDefault();
+      const next = idx <= 0 ? focusables.length - 1 : idx - 1;
+      focusables[next].focus();
+      return;
+    }
+
+    if ((e.key === "Enter" || e.key === " ") && active && overlay.contains(active) && active.tagName === "BUTTON") {
+      e.preventDefault();
+      active.click();
+    }
+  }
+
+  function openWizard(startStep = 0) {
+    injectStyle();
+    removeReturnPill();
+    state.open = true;
+    state.step = Math.max(0, Math.min(TOTAL_STEPS - 1, startStep));
+    let overlay = document.getElementById(OVERLAY_ID);
+    if (!overlay) {
+      overlay = document.createElement("div");
+      overlay.id = OVERLAY_ID;
+      document.body.appendChild(overlay);
+    }
+    render();
+    focusPrimary();
+    if (state.step === 0) refreshAuth();
+  }
+
+  function closeWizard(markDone) {
+    state.open = false;
+    if (markDone) writeLS(DONE_KEY, "1");
+    const overlay = document.getElementById(OVERLAY_ID);
+    if (overlay) overlay.remove();
+  }
+
+  window.addEventListener("keydown", onKeyDown, true);
+  window.__castoreOpenWizard = openWizard;
+
+  // Mount "הפעל אשף התקנה מחדש" button inside CastOre Settings (#/settings/dxbi)
+  const SETTINGS_RE = /^#\/settings\/dxbi(?:[/?]|$)/;
+  function mountSettingsButton() {
+    if (!SETTINGS_RE.test(location.hash || "")) return;
+    const page = document.querySelector(".dxs-page");
+    if (!page || page.querySelector(".castore-wizard-relaunch-btn")) return;
+    injectStyle();
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "castore-wizard-relaunch-btn";
+    btn.textContent = "הפעל אשף התקנה מחדש";
+    btn.addEventListener("click", () => openWizard(0));
+    const credits = page.querySelector(".castore-credits-card");
+    if (credits) {
+      credits.appendChild(document.createElement("br"));
+      credits.appendChild(btn);
+    } else {
+      page.appendChild(btn);
+    }
+  }
+
+  window.addEventListener("hashchange", () => setTimeout(mountSettingsButton, 220));
+  setTimeout(mountSettingsButton, 700);
+  setInterval(() => {
+    if (SETTINGS_RE.test(location.hash || "")) mountSettingsButton();
+  }, 1500);
+
+  // Auto-open once on first launch after Stremio UI settles
+  setTimeout(() => {
+    if (readLS(DONE_KEY, "") !== "1") {
+      openWizard(0);
+    }
+  }, 2000);
+})();
+
   const onTitle = new MutationObserver(brandTitle);
 
   // ---------------------------------------------------------------------------
@@ -8212,7 +10535,7 @@
 
   .dxe-menu-item svg { flex: none; }
 
-  .dxe-who { position: fixed; inset: 0; z-index: 100003; display: flex; align-items: center; justify-content: center; background: #0b0b0d; font-family: Inter, system-ui, sans-serif; opacity: 0; transition: opacity .35s ease; }
+  .dxe-who { position: fixed; inset: 0; z-index: 100003; display: flex; align-items: center; justify-content: center; background: #0a0a0c; font-family: Inter, system-ui, sans-serif; opacity: 0; transition: opacity .35s ease; }
   .dxe-who.is-in { opacity: 1; }
   .dxe-who-inner { display: flex; flex-direction: column; align-items: center; gap: 2.2rem; padding: 2rem; max-width: 60rem; text-align: center; }
   .dxe-who h1 { margin: 0; color: #fff; font: 600 2.8rem/1.1 Inter, system-ui, sans-serif !important; letter-spacing: -.02em; }
@@ -8247,7 +10570,7 @@
   .dx-hide-btn:not([data-dx-native]) span { font: 700 .95rem/1 Inter, system-ui, sans-serif !important; }
   .dxe-toast { position: fixed; left: 50%; bottom: 2.5rem; z-index: 100004; transform: translateX(-50%); display: flex; align-items: center; gap: 1.2rem; padding: .85rem 1rem .85rem 1.3rem; border-radius: .6rem; background: rgba(24,24,28,.97); box-shadow: 0 12px 40px rgba(0,0,0,.5); color: #fff; font: 500 .95rem Inter, system-ui, sans-serif; }
   .dxe-toast button { padding: .45rem .9rem; border: 0; border-radius: .4rem; background: #fff; color: #000; font: 700 .85rem Inter, system-ui, sans-serif; cursor: pointer; }
-  .dxe-kids-block { position: fixed; inset: 0; z-index: 100002; display: flex; align-items: center; justify-content: center; background: #0b0b0d; color: #fff; font-family: Inter, system-ui, sans-serif; text-align: center; }
+  .dxe-kids-block { position: fixed; inset: 0; z-index: 100002; display: flex; align-items: center; justify-content: center; background: #0a0a0c; color: #fff; font-family: Inter, system-ui, sans-serif; text-align: center; }
   .dxe-kids-block h2 { margin: 0 0 .6rem; font: 700 2rem Inter, system-ui, sans-serif !important; }
   .dxe-kids-block p { margin: 0 0 1.8rem; color: rgba(255,255,255,.6); font-size: 1.05rem; }
   .dxe-kids-block div div { display: flex; gap: .8rem; justify-content: center; }
@@ -9212,8 +11535,8 @@
       const chrome = (/Chrome\/([\d.]+)/.exec(ua) || [])[1];
       const hevc = convert.hevc === null ? "not checked" : convert.hevc ? "yes" : convert.hevcBrowser ? "no (played converted before)" : "no";
       return [
-        "dx.bi playback report",
-        `dx.bi ${PLUGIN_VERSION} · ${os}${r.platform ? ` (${r.platform})` : ""} · Chromium ${chrome || "?"}`,
+        "CastOre playback report",
+        `CastOre ${PLUGIN_VERSION} · ${os}${r.platform ? ` (${r.platform})` : ""} · Chromium ${chrome || "?"}`,
         `Streaming server ${r.server || "?"} · transcode profile: ${r.profile || "Disabled"} · hw accel: ${r.hwAccel}`,
         `Converted: ${convert.active()}${convert.wasGuess() ? " (up front, original not tried)" : ""} · 10-bit HEVC decoding: ${hevc}`,
         `File: ${r.format || "?"} · ${(r.streams || []).join(", ") || r.probe || "?"}`,
@@ -9254,7 +11577,7 @@
           } else if (why.kind === "dll") {
             text = IN_APP
               ? `<b>Windows can't start the streaming server's video tool (ffprobe): a file it needs is missing.</b> Restart ${APP_NAME}: when it starts, it checks the streaming server's ffmpeg and ffprobe and replaces copies that can't run, including the ones Stremio Service's Windows download comes with. If you've installed ffmpeg yourself (it's used first when it's on your PATH), remove or update it. Meanwhile, open this one in mpv or VLC.`
-              : `<b>Windows can't start the streaming server's video tool (ffprobe): a file it needs is missing.</b> If you use <i>Stremio Service</i>, its Windows download comes without the files its ffprobe needs: the dx.bi app repairs that by itself, or choose server.js when ${APP_NAME} starts instead. With server.js, close ${APP_NAME} and delete <i>ffmpeg.exe</i> and <i>ffprobe.exe</i> in <i>%APPDATA%\\stremio-enhanced\\streamingserver</i> so fresh copies are downloaded. If you've installed ffmpeg yourself (it's used first when it's on your PATH), remove or update it. Meanwhile, open this one in mpv or VLC.`;
+              : `<b>Windows can't start the streaming server's video tool (ffprobe): a file it needs is missing.</b> If you use <i>Stremio Service</i>, its Windows download comes without the files its ffprobe needs: the CastOre app repairs that by itself, or choose server.js when ${APP_NAME} starts instead. With server.js, close ${APP_NAME} and delete <i>ffmpeg.exe</i> and <i>ffprobe.exe</i> in <i>%APPDATA%\\stremio-enhanced\\streamingserver</i> so fresh copies are downloaded. If you've installed ffmpeg yourself (it's used first when it's on your PATH), remove or update it. Meanwhile, open this one in mpv or VLC.`;
           } else if (why.kind === "source") {
             text = `<b>The streaming server couldn't open this link.</b> Converting means the streaming server reads the file itself, and this source didn't let it: some only answer browsers, and links can expire. ${convert.wasGuess() ? "Try it as it is, pick" : "Pick"} another release, or open this one in mpv or VLC.`;
           } else if (why.kind === "converter") {
@@ -9262,7 +11585,7 @@
           } else if (convert.wasGuess()) {
             // Converted before it was tried: the original may well play (Macs decode HEVC themselves)
             tryOriginal = true;
-            text = "<b>Converting this release didn't work.</b> dx.bi converted it before trying it, because it looked like 10-bit HEVC and this computer seemed unable to play that. Try it as it is, pick another release (x264/H.264 or WEB-DL are the safest), or open it in mpv or VLC.";
+            text = "<b>Converting this release didn't work.</b> CastOre converted it before trying it, because it looked like 10-bit HEVC and this computer seemed unable to play that. Try it as it is, pick another release (x264/H.264 or WEB-DL are the safest), or open it in mpv or VLC.";
           } else {
             text = "<b>This release can't play here, even converted.</b> The file may be damaged or in an unusual format. Pick another release (x264/H.264 or WEB-DL are the safest), or open this one in mpv or VLC.";
           }
@@ -9590,7 +11913,7 @@
       if (!this.info || root.querySelector(":scope > .dx-mini-ui")) return;
       const ui = document.createElement("div");
       ui.className = "dx-mini-ui";
-      ui.innerHTML = `<div class="dx-mini-top"><button class="dx-mini-btn is-expand" title="Back to dx.bi">${ICONS.expand}</button><button class="dx-mini-btn is-close" title="Close">${ICONS.close}</button></div>` +
+      ui.innerHTML = `<div class="dx-mini-top"><button class="dx-mini-btn is-expand" title="Back to CastOre">${ICONS.expand}</button><button class="dx-mini-btn is-close" title="Close">${ICONS.close}</button></div>` +
         `<button class="dx-mini-btn is-play" title="Play / pause">${ICONS.pause}</button><div class="dx-mini-line"><i></i></div><div class="dx-mini-grip" title="Drag to resize"></div>`;
       const video = () => root.querySelector("video");
       const play = ui.querySelector(".is-play");
@@ -9705,7 +12028,7 @@
             <button class="dxe-btn" data-act="export">Back up</button>
             <button class="dxe-btn" data-act="import">Restore…</button>
             ${this.lastBackup() ? '<button class="dxe-btn" data-act="undo">Undo last change</button>' : ""}
-            ${this.missingPack(profile.addons).length ? '<button class="dxe-btn" data-act="pack">Add dx.bi Home rows</button>' : ""}
+            ${this.missingPack(profile.addons).length ? '<button class="dxe-btn" data-act="pack">Add CastOre Home rows</button>' : ""}
             <span class="dxe-spacer"></span>
             <button class="dxe-btn" data-act="close">Close</button>
             <button class="dxe-btn is-primary" data-act="save" disabled>Save order</button>
@@ -9863,10 +12186,10 @@
       }
       try { localStorage.setItem("dxbi.packOffered", "1"); } catch (_) { /* ignore */ }
       const list = missing.map((p) => `• ${p.name}: ${p.what}`).join("\n");
-      const choice = await launcher.showAlert("question", "Set up Home like dx.bi?", `Home's rows come from catalog addons on your Stremio account. Add these free ones (no accounts or keys needed)?\n\n${list}\n\nYou can remove them any time in Addons, or undo from Addons → Order & backup.`, ["Add them", "Not now"]);
+      const choice = await launcher.showAlert("question", "Set up Home like CastOre?", `Home's rows come from catalog addons on your Stremio account. Add these free ones (no accounts or keys needed)?\n\n${list}\n\nYou can remove them any time in Addons, or undo from Addons → Order & backup.`, ["Add them", "Not now"]);
       if (choice !== 0) return;
       const added = await this.installPack();
-      if (!added) launcher.showAlert("info", "dx.bi", "Couldn't reach the catalog addons right now. You can add them later from Addons → Order & backup.", ["OK"]);
+      if (!added) launcher.showAlert("info", "CastOre", "Couldn't reach the catalog addons right now. You can add them later from Addons → Order & backup.", ["OK"]);
     },
 
     // Replace the account's addon collection, keeping the previous one so it can be undone
@@ -9899,7 +12222,7 @@
     },
 
     exportFile() {
-      const data = { app: "dx.bi", type: "stremio-addons", exported: new Date().toISOString(), addons: this.original };
+      const data = { app: "CastOre", type: "stremio-addons", exported: new Date().toISOString(), addons: this.original };
       const url = URL.createObjectURL(new Blob([JSON.stringify(data, null, 2)], { type: "application/json" }));
       const a = Object.assign(document.createElement("a"), { href: url, download: `stremio-addons-${new Date().toISOString().slice(0, 10)}.json` });
       document.body.append(a);
@@ -11528,8 +13851,8 @@
 
     where() {
       // (the report relay knows these three: a phone's report says it's a phone in its device details)
-      if (IN_TV) return "dx.bi TV";
-      if (IN_APP) return "dx.bi app";
+      if (IN_TV) return "CastOre TV";
+      if (IN_APP) return "CastOre app";
       return "Stremio Enhanced plugin";
     },
 
@@ -11675,7 +13998,7 @@
       for (const type of ["keydown", "keyup", "keypress"]) el.addEventListener(type, (e) => e.stopPropagation());
       el.innerHTML = `<div class="dxe-report-card" role="dialog" aria-label="Report a problem">
         <h2>Report a problem</h2>
-        <p>Say what went wrong and what you were doing. dx.bi adds the details that help fix it: its version, your device, your settings, addon names, how many titles are in your library, and recent errors. No e-mail, passwords, keys or stream links are sent.</p>
+        <p>Say what went wrong and what you were doing. CastOre adds the details that help fix it: its version, your device, your settings, addon names, how many titles are in your library, and recent errors. No e-mail, passwords, keys or stream links are sent.</p>
         <textarea rows="5" maxlength="1500" placeholder="e.g. The calendar is empty, even though my library has shows that are airing"></textarea>
         <div class="dxe-report-btns"><span class="dxe-report-status"></span><button class="dxe-btn" data-cancel>Cancel</button><button class="dxe-btn is-primary" data-send>Send report</button></div>
       </div>`;
@@ -11688,7 +14011,7 @@
         status.textContent = "Sending…";
         try {
           const code = await this.send(el.querySelector("textarea").value);
-          el.querySelector(".dxe-report-card").innerHTML = `<h2>Report sent</h2><p>Thanks! Your report code is <b class="dxe-report-code">${esc(code)}</b>. Post it in dx.bi's Discord (#bug-reports) so it can be matched to you.</p><div class="dxe-report-btns"><button class="dxe-btn is-primary" data-close>Done</button></div>`;
+          el.querySelector(".dxe-report-card").innerHTML = `<h2>Report sent</h2><p>Thanks! Your report code is <b class="dxe-report-code">${esc(code)}</b>. Share it with CastOre support so it can be matched to you.</p><div class="dxe-report-btns"><button class="dxe-btn is-primary" data-close>Done</button></div>`;
         } catch (err) {
           status.textContent = err.message;
           send.disabled = false;
@@ -11970,7 +14293,7 @@
         while (g.measureText(s).width > 930 && s.length > 4) s = `${s.slice(0, -2).trimEnd()}…`;
         g.fillText(s, x, y);
       };
-      text("dx.bi", 80, 120, "800 44px");
+      text("CastOre", 80, 120, "800 44px");
       text(`My ${year}`, 80, 240, "800 96px");
       text(hoursText(f.total), 80, 420, "800 124px", accent);
       text("watched", 80, 480, "500 40px", "rgba(255,255,255,.7)");
@@ -11979,7 +14302,7 @@
       text(f.genre ? `Top genre: ${f.genre}` : "", 80, 1110, "600 40px");
       text(`Longest streak: ${f.best} day${f.best === 1 ? "" : "s"}`, 80, 1170, "600 40px");
       const link = document.createElement("a");
-      link.download = `dxbi-${year}.png`;
+      link.download = `castore-${year}.png`;
       link.href = c.toDataURL("image/png");
       link.click();
     },
@@ -12000,7 +14323,7 @@
 
       return `
         <div class="dxe-head">
-          <b>Your stats<small>${esc(viewer.name)} · counted by dx.bi since ${esc(since)} · ${hoursText(total)} in total</small></b>
+          <b>Your stats<small>${esc(viewer.name)} · counted by CastOre since ${esc(since)} · ${hoursText(total)} in total</small></b>
           ${viewers.list().list.length > 1 ? '<button class="dxe-btn" data-act="who">Switch viewer</button>' : ""}
           ${IN_TV || tiles[3][1] < 60 ? "" : '<button class="dxe-btn" data-act="year">Save my year</button>'}
           <button class="dxe-btn" data-act="close">Close</button>
@@ -12025,7 +14348,7 @@
               </div>
             </div>
           </div>
-          <p class="dxe-note">Stats stay on this PC (saved with dx.bi's data, per viewer). Only time spent actually playing counts.</p>
+          <p class="dxe-note">Stats stay on this PC (saved with CastOre's data, per viewer). Only time spent actually playing counts.</p>
         </div>`;
     },
   };
@@ -12278,7 +14601,7 @@
           <div class="dxe-head"><b>Keyboard shortcuts<small>Press ? any time to open this list</small></b><button class="dxe-btn" data-act="close">Close</button></div>
           <div class="dxe-keys">${SHORTCUTS.map(([group, rows]) => `
             <div class="dxe-section"><div class="dxe-label">${esc(group)}</div>
-              ${rows.map(([k, label, dx]) => `<div class="dxe-key"><span>${esc(label)}${dx ? '<em>dx.bi</em>' : ""}</span><kbd>${esc(k)}</kbd></div>`).join("")}
+              ${rows.map(([k, label, dx]) => `<div class="dxe-key"><span>${esc(label)}${dx ? '<em>CastOre</em>' : ""}</span><kbd>${esc(k)}</kbd></div>`).join("")}
             </div>`).join("")}
           </div>
         </div>`;
@@ -13579,7 +15902,7 @@
           src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(id)}?autoplay=1&mute=0&controls=0&disablekb=1&fs=0&iv_load_policy=3&cc_load_policy=0&modestbranding=1&playsinline=1&rel=0&enablejsapi=1&start=${start}&origin=${encodeURIComponent(location.origin)}"></iframe></div>
         <div class="dxe-th-shade"></div>
         <div class="dxe-th-top">
-          <div class="dxe-th-kicker"><b>DX.BI</b>Trailer</div>
+          <div class="dxe-th-kicker"><b>CastOre</b>Trailer</div>
           <button class="dxe-th-icon" data-th="close" aria-label="Close trailer" data-tip="Close (Esc)">${ICONS.close}</button>
         </div>
         <div class="dxe-th-bottom">
@@ -15501,10 +17824,10 @@
       const modal = document.createElement("div");
       modal.className = "dxe-modal dxw-torrent";
       modal.innerHTML = `
-        <div class="dxe-sheet" role="dialog" aria-label="Torrents need the dx.bi app or a debrid service">
-          <div class="dxe-head"><b>This needs the dx.bi app or a debrid service<small>It's a torrent, and a browser can't download torrents.</small></b></div>
+        <div class="dxe-sheet" role="dialog" aria-label="Torrents need the CastOre app or a debrid service">
+          <div class="dxe-head"><b>This needs the CastOre app or a debrid service<small>It's a torrent, and a browser can't download torrents.</small></b></div>
           <div class="dxe-text">
-            <p><b>Get the dx.bi app</b> for Windows, Mac, Linux, TV or your phone: torrents play there, nothing else needed.</p>
+            <p><b>Get the CastOre app</b> for Windows, Mac, Linux, TV or your phone: torrents play there, nothing else needed.</p>
             <p><b>Or add a debrid service</b> (Real-Debrid, TorBox, AllDebrid…) to Torrentio: its streams then play right here in the browser.</p>
           </div>
           <div class="dxe-foot">
@@ -15567,7 +17890,7 @@
     // An episode click: its address decides whether it opens a new page or the one already open
     onClick(e) {
       if (!settings.quickPlay || !e.target.closest) return;
-      const play = e.target.closest(".dx-hero .dx-btn-primary[data-href], .dx-preview .dx-round.is-primary[data-href]");
+      const play = e.target.closest('.dx-hero .dx-btn-primary[data-href], .dx-preview .dx-round.is-primary[data-href], [class*="metadetails-container"] [class*="action-button-container"][class*="wide"]');
       if (play) {
         const path = play.dataset.href;
         this.intent = { at: Date.now(), hash: `#${path}`, series: /^\/detail\/series\/[^/]+$/.test(path) };
@@ -15670,7 +17993,7 @@
       const options = {
         limit: streamChoice.limit(settings.quickPlayQuality),
         fallback: settings.quickPlayFallback,
-        torrents: serverUp || (IN_TV && settings.tvTorrents),
+        torrents: true,
       };
       this.status("Finding the best stream…");
       const started = Date.now();
@@ -16405,6 +18728,7 @@
     window.addEventListener("resize", onResize);
     document.addEventListener("visibilitychange", onHash);
     document.addEventListener("click", onSoundClick, true);
+    document.addEventListener("click", onCastoreSearchToDiscover, true);
     document.addEventListener("pointerdown", onDiscoverPick, true);
     document.addEventListener("keydown", onDiscoverPick, true);
     document.addEventListener("click", onStreamDocClick, true);
@@ -16654,10 +18978,10 @@
           if (problem) items = items.filter((x) => x !== next);
           else item = next;
         }
-        if (!item) return { error: problem || (torrents ? "No stream is ready to download yet (the ones there need your debrid service to fetch them first)." : IN_TV ? "No debrid or direct stream for it: torrents can't be downloaded here." : "No debrid or direct stream for it: torrents need dx.bi's streaming server.") };
+        if (!item) return { error: problem || (torrents ? "No stream is ready to download yet (the ones there need your debrid service to fetch them first)." : IN_TV ? "No debrid or direct stream for it: torrents can't be downloaded here." : "No debrid or direct stream for it: torrents need CastOre's streaming server.") };
       }
       const st = item.st;
-      if (!st.url && !(st.infoHash && torrents)) return { error: IN_TV ? "Torrents can't be downloaded here. Pick a debrid or direct stream." : "Torrents need dx.bi's streaming server, which isn't running." };
+      if (!st.url && !(st.infoHash && torrents)) return { error: IN_TV ? "Torrents can't be downloaded here. Pick a debrid or direct stream." : "Torrents need CastOre's streaming server, which isn't running." };
       const video = (meta.videos || []).find((v) => v.id === videoId);
       const episode = video && video.season != null ? `S${video.season} E${video.episode}${video.title || video.name ? ` · ${video.title || video.name}` : ""}` : "";
       const subtitles = await this.subtitlesFor(type, videoId, st.subtitles).catch(() => []);
@@ -16883,7 +19207,7 @@
       if (!x || !x.play) return;
       const stream = {
         url: x.play.url,
-        name: "dx.bi",
+        name: "CastOre",
         title: `Downloaded · ${x.quality || "on this computer"}`,
         subtitles: (x.play.subtitles || []).map((s, i) => ({ id: `dxbi-dl-${i}`, url: s.url, lang: s.lang })),
         behaviorHints: { filename: x.filename || undefined, bingeGroup: `dxbi-download-${x.metaId}` },
@@ -17332,11 +19656,11 @@
           <div class="dxd-set-btns"><button class="dxe-btn is-primary" data-a="pickFolder">Change…</button><button class="dxe-btn" data-a="openFolder">Open</button>${p.defaultFolder && p.folder !== p.defaultFolder ? '<button class="dxe-btn" data-a="resetFolder">Use the default</button>' : ""}</div></div>
         <div class="dxd-set"><div><b>Quality</b><small>What the Download buttons save. "Ask each time" lets you choose for every download, including picking the exact stream yourself.</small></div>
           ${select("quality", [["ask", "Ask each time"], ...DL_QUALITIES.map(([v, l]) => [v, l])])}</div>
-        <div class="dxd-set"><div><b>Delete watched downloads</b><small>A download counts as watched once you play it to the end in dx.bi. You can always delete any download yourself.</small></div>
+        <div class="dxd-set"><div><b>Delete watched downloads</b><small>A download counts as watched once you play it to the end in CastOre. You can always delete any download yourself.</small></div>
           ${select("autoDelete", [["off", "Never: I'll delete them"], ["finished", "As soon as I finish one"], ["day", "A day after I finish one"]])}</div>
         <div class="dxd-set"><div><b>Downloads at once</b><small>More at once can be quicker on a fast connection.</small></div>
           ${select("parallel", [[1, "1"], [2, "2"], [3, "3"], [4, "4"]])}</div>
-        <p class="dxe-note">Downloads are ordinary video files with their subtitles beside them, so other players can open them too. Debrid and direct streams download fastest; torrents download through dx.bi's streaming server from the people sharing them.</p>
+        <p class="dxe-note">Downloads are ordinary video files with their subtitles beside them, so other players can open them too. Debrid and direct streams download fastest; torrents download through CastOre's streaming server from the people sharing them.</p>
       </div>`;
     },
 
@@ -17503,7 +19827,7 @@
             } : null,
             headers: s.headers,
             subtitles: s.subtitles.map((x, i) => ({ url: x.url, lang: x.lang, label: x.lang, start: i === 0 })),
-            title: s.name || "dx.bi",
+            title: s.name || "CastOre",
             subtitle: s.episode,
             background: s.background,
             poster: s.poster,
@@ -17861,7 +20185,7 @@
                   return titleMatches(result) || identityMatches(result);
                 }) : [];
               })().catch((error) => {
-                console.warn("[dx.bi] library catalog lookup failed", (addon.manifest && addon.manifest.name) || "library addon", error);
+                console.warn("[CastOre] library catalog lookup failed", (addon.manifest && addon.manifest.name) || "library addon", error);
                 return [];
               });
               this.libraryCache.set(key, entry);
@@ -17888,7 +20212,7 @@
               return body && body.meta;
             })().catch((error) => {
               entry.failed = true;
-              console.warn("[dx.bi] library metadata lookup failed", (addon.manifest && addon.manifest.name) || "library addon", error);
+              console.warn("[CastOre] library metadata lookup failed", (addon.manifest && addon.manifest.name) || "library addon", error);
               return null;
             });
             this.libraryMetaCache.set(key, entry);
@@ -18147,6 +20471,7 @@
       window.removeEventListener("resize", onResize);
       document.removeEventListener("visibilitychange", onHash);
       document.removeEventListener("click", onSoundClick, true);
+      document.removeEventListener("click", onCastoreSearchToDiscover, true);
       document.removeEventListener("pointerdown", onDiscoverPick, true);
       document.removeEventListener("keydown", onDiscoverPick, true);
       document.body.classList.remove("dx-discover-picked");
@@ -18234,7 +20559,7 @@ vec4 hook() {
   // ---------------------------------------------------------------------------
   // Generated from dxbi.theme.css by tools/bundle-theme.mjs: edit the theme, then run it
   function bundledThemeCss() {
-    return /*@bundled-theme*/"/* dx.bi — Copyright (C) 2026 dx.bi. Free software under the GNU General Public License, version 3\n   or later (see LICENSE and NOTICE.md at github.com/notdxbi/dxbi-stremio). Versions up to 2.15.9: MIT. */\n\n@import url(\"https://fonts.googleapis.com/css2?family=Inter:wght@300..800&family=Bebas+Neue&display=swap\");\n\n/* Country flags drawn the same on every OS: Windows has no flag emoji and shows letters (\"GB\")\n   instead. A flag-only font (Twemoji Country Flags, 78 KB), downloaded only when a flag is on screen. */\n@font-face {\n    font-family: \"Twemoji Country Flags\";\n    unicode-range: U+1F1E6-1F1FF, U+1F3F4, U+E0062-E0063, U+E0065, U+E0067, U+E006C, U+E006E, U+E0073-E0074, U+E0077, U+E007F;\n    src: url(\"https://cdn.jsdelivr.net/npm/country-flag-emoji-polyfill@0.1.8/dist/TwemojiCountryFlags.woff2\") format(\"woff2\");\n    font-display: swap;\n}\n\n/* =====================================================================\n   1. TOKENS\n   ===================================================================== */\n\n:root {\n    /* Accent is overridable by the plugin (Settings → dx.bi) */\n    --dx-accent: #e50914;\n    --dx-accent-hover: color-mix(in srgb, var(--dx-accent) 85%, white);\n    --dx-accent-soft: color-mix(in srgb, var(--dx-accent) 18%, transparent);\n\n    --dx-bg: #0b0b0d;\n    --dx-bg-raised: #131317;\n    --dx-surface: #18181d;\n    --dx-surface-2: #212128;\n    --dx-surface-3: #2b2b33;\n    --dx-line: rgba(255, 255, 255, 0.08);\n    --dx-line-strong: rgba(255, 255, 255, 0.16);\n\n    --dx-text: #f4f4f5;\n    --dx-text-2: #c4c4cc;\n    --dx-text-3: #8a8a96;\n\n    --dx-radius-s: 4px;\n    --dx-radius: 8px;\n    --dx-radius-l: 14px;\n\n    --dx-gutter: clamp(1.25rem, 4vw, 4.5rem);\n    --dx-nav-h: 4.25rem;\n    --dx-cols: 7;\n\n    --dx-ease: cubic-bezier(0.22, 0.61, 0.36, 1);\n    --dx-ease-out: cubic-bezier(0.16, 1, 0.3, 1);\n    --dx-shadow-1: 0 2px 10px rgba(0, 0, 0, 0.35);\n    --dx-shadow-2: 0 18px 50px rgba(0, 0, 0, 0.6);\n\n    /* Stremio's own variables — recolours every stock component at once */\n    --primary-background-color: var(--dx-bg);\n    --secondary-background-color: var(--dx-bg);\n    --primary-foreground-color: var(--dx-text);\n    --secondary-foreground-color: var(--dx-bg);\n    --primary-accent-color: var(--dx-accent);\n    --secondary-accent-color: var(--dx-accent);\n    --tertiary-accent-color: #f5c518;\n    --overlay-color: rgba(255, 255, 255, 0.07);\n    --modal-background-color: var(--dx-surface);\n    --outer-glow: 0 0 0 transparent;\n    --border-radius: var(--dx-radius);\n    --horizontal-nav-bar-size: var(--dx-nav-h);\n    --color-placeholder: rgba(255, 255, 255, 0.05);\n    --color-placeholder-background: rgba(255, 255, 255, 0.04);\n}\n\n/* Stremio's newer colour variables (its colour themes write them on :root at run time, after this\n   sheet: html:root outranks them). Its purple showed on the Interface zoom slider, radio buttons,\n   the avatar ring and selected filters. */\nhtml:root {\n    --accent-color: var(--dx-accent);\n    --accent-background-color: var(--dx-accent);\n    --background-color-primary: var(--dx-bg);\n    --background-color-secondary: var(--dx-surface-2);\n    --modal-background-color: var(--dx-surface);\n    --overlay-background-color: rgba(0, 0, 0, 0.65);\n    --drop-shadow-color: rgba(0, 0, 0, 0.6);\n}\n\n@media (max-width: 2200px) { :root { --dx-cols: 7; --dx-wide-cols: 4.6; } }\n@media (max-width: 1800px) { :root { --dx-cols: 6; --dx-wide-cols: 4.2; } }\n@media (max-width: 1400px) { :root { --dx-cols: 5; --dx-wide-cols: 3.6; } }\n@media (max-width: 1050px) { :root { --dx-cols: 4; --dx-wide-cols: 2.6; } }\n@media (min-width: 2201px) { :root { --dx-cols: 8; --dx-wide-cols: 5.4; } }\n/* Phones held upright: ~2.7 posters across (dxbi.zip's ~140px phone cards, Stremio's own phone\n   app), big enough to aim a thumb at; four across left them ~75px wide */\n@media only screen and (max-width: 640px) and (orientation: portrait) { :root { --dx-cols: 2.7; --dx-wide-cols: 1.6; } }\n\n/* =====================================================================\n   2. BASE\n   ===================================================================== */\n\nhtml,\nhtml body {\n    background: var(--dx-bg) !important;\n    font-family: \"Twemoji Country Flags\", \"Inter\", \"PlusJakartaSans\", system-ui, sans-serif !important;\n    -webkit-font-smoothing: antialiased;\n    text-rendering: optimizeLegibility;\n}\n\n#app,\n#app * {\n    font-family: \"Twemoji Country Flags\", \"Inter\", \"PlusJakartaSans\", system-ui, sans-serif;\n}\n\n::selection {\n    background: var(--dx-accent);\n    color: #fff;\n}\n\n/* Thin, but a thumb you can see and drag (at 14% white the stream list's scrollbar was all but\n   invisible: \"no bar to drag when choosing servers\") */\n* {\n    scrollbar-width: thin;\n    scrollbar-color: rgba(255, 255, 255, 0.32) transparent;\n}\n\n::-webkit-scrollbar {\n    width: 8px;\n    height: 8px;\n}\n\n::-webkit-scrollbar-thumb {\n    background: rgba(255, 255, 255, 0.32);\n    border-radius: 8px;\n}\n\n::-webkit-scrollbar-track {\n    background: transparent;\n}\n\n/* Smooth page entry */\n#app .animation-fade-in {\n    animation: dx-rise 0.5s var(--dx-ease-out) both !important;\n}\n\n@keyframes dx-rise {\n    from { opacity: 0; transform: translateY(10px); }\n    to { opacity: 1; transform: none; }\n}\n\n@keyframes dx-fade {\n    from { opacity: 0; }\n    to { opacity: 1; }\n}\n\n/* =====================================================================\n   3. TOP NAVIGATION (main pages)\n   ===================================================================== */\n\n#app [class*=\"main-nav-bars-container\"] > nav[class*=\"horizontal-nav-bar\"] {\n    z-index: 5;\n    height: var(--dx-nav-h);\n    padding: 0 var(--dx-gutter);\n    gap: 1.25rem;\n    justify-content: flex-start;\n    background: var(--dx-bg);\n    transition: background-color 0.35s var(--dx-ease), box-shadow 0.35s var(--dx-ease);\n}\n\n/* Board: header floats over the billboard and turns solid on scroll */\nbody[data-dx-route=\"board\"] #app [class*=\"main-nav-bars-container\"] > nav[class*=\"horizontal-nav-bar\"] {\n    background: linear-gradient(180deg, rgba(0, 0, 0, 0.72) 0%, rgba(0, 0, 0, 0.25) 70%, transparent 100%);\n}\n\nbody.dx-scrolled #app [class*=\"main-nav-bars-container\"] > nav[class*=\"horizontal-nav-bar\"],\nbody #app [class*=\"main-nav-bars-container\"] > nav[class*=\"horizontal-nav-bar\"][data-dx-scrolled] {\n    background-color: rgba(11, 11, 13, 0.97);\n    box-shadow: 0 1px 0 var(--dx-line), 0 10px 30px rgba(0, 0, 0, 0.35);\n}\n\n/* Wordmark */\n#app nav[class*=\"horizontal-nav-bar\"] [class*=\"logo-container\"] {\n    flex: none;\n    margin-right: auto;\n    width: 6.5rem;\n    height: var(--dx-nav-h);\n    justify-content: flex-start;\n    order: 0;\n}\n\n#app nav[class*=\"horizontal-nav-bar\"] [class*=\"logo-container\"] img {\n    display: none !important;\n}\n\n#app nav[class*=\"horizontal-nav-bar\"] [class*=\"logo-container\"]::before {\n    content: \"DX.BI\";\n    font-family: \"Bebas Neue\", \"Inter\", sans-serif;\n    font-size: 2.35rem;\n    line-height: 1;\n    letter-spacing: 0.05em;\n    color: var(--dx-accent);\n    text-shadow: 0 2px 14px rgba(0, 0, 0, 0.45);\n    transform: translateY(2px);\n}\n\n/* Tabs: the stock vertical bar becomes a row of text links beside the logo */\n#app [class*=\"main-nav-bars-container\"] > nav[class*=\"vertical-nav-bar\"] {\n    top: 0;\n    bottom: auto;\n    left: calc(var(--dx-gutter) + 6.5rem + 1.5rem);\n    z-index: 6;\n    width: auto;\n    height: var(--dx-nav-h);\n    padding: 0;\n    flex-direction: row;\n    align-items: center;\n    gap: 1.75rem;\n    background: transparent;\n    overflow: visible;\n}\n\n#app nav[class*=\"vertical-nav-bar\"] a[class*=\"nav-tab-button\"] {\n    position: relative;\n    width: auto;\n    height: auto;\n    min-height: 0;\n    padding: 0.4rem 0;\n    flex-direction: row;\n    border-radius: 0;\n    background: transparent !important;\n    overflow: visible;\n}\n\n#app nav[class*=\"vertical-nav-bar\"] a[class*=\"nav-tab-button\"] svg {\n    display: none;\n}\n\n#app nav[class*=\"vertical-nav-bar\"] a[class*=\"nav-tab-button\"] [class*=\"label\"] {\n    display: block;\n    max-height: none;\n    padding: 0;\n    margin: 0;\n    font-size: 0.92rem;\n    font-weight: 500;\n    letter-spacing: 0.01em;\n    text-transform: capitalize;\n    color: var(--dx-nav-label, var(--dx-text-2));\n    opacity: 1;\n    overflow: visible;\n    white-space: nowrap;\n    transition: color 0.25s var(--dx-ease);\n}\n\n/* Hover effects below set a variable on the hovered element itself, never \"hovered [class*=x]\":\n   that shape makes the browser restyle the whole page on every hover change. */\n#app nav[class*=\"vertical-nav-bar\"] a[class*=\"nav-tab-button\"]:hover,\n#app nav[class*=\"vertical-nav-bar\"] a[class*=\"nav-tab-button\"]:focus-visible {\n    --dx-nav-label: var(--dx-text);\n}\n\n#app nav[class*=\"vertical-nav-bar\"] a[class*=\"nav-tab-button\"].selected [class*=\"label\"] {\n    color: #fff;\n    font-weight: 700;\n}\n\n#app nav[class*=\"vertical-nav-bar\"] a[class*=\"nav-tab-button\"]::after {\n    content: \"\";\n    position: absolute;\n    left: 0;\n    right: 0;\n    bottom: -0.15rem;\n    height: 2px;\n    border-radius: 2px;\n    background: var(--dx-accent);\n    transform: scaleX(0);\n    transform-origin: left;\n    transition: transform 0.35s var(--dx-ease-out);\n}\n\n#app nav[class*=\"vertical-nav-bar\"] a[class*=\"nav-tab-button\"].selected::after {\n    transform: scaleX(1);\n}\n\n/* \"Board\" reads as \"Home\" */\n#app nav[class*=\"vertical-nav-bar\"] a[href=\"#/\"] [class*=\"label\"] {\n    font-size: 0 !important;\n}\n\n#app nav[class*=\"vertical-nav-bar\"] a[href=\"#/\"] [class*=\"label\"]::after {\n    content: \"Home\";\n    font-size: 0.92rem;\n}\n\n/* Search: compact field on the right */\n#app [class*=\"main-nav-bars-container\"] nav[class*=\"horizontal-nav-bar\"] [class*=\"search-bar-container\"] {\n    flex: none;\n    order: 1;\n    width: 15rem;\n    height: 2.4rem;\n    padding: 0 0.35rem 0 0.9rem;\n    border-radius: var(--dx-radius);\n    background: rgba(255, 255, 255, 0.06);\n    border: 1px solid var(--dx-line);\n    transition: width 0.4s var(--dx-ease-out), background-color 0.25s, border-color 0.25s;\n}\n\n#app [class*=\"main-nav-bars-container\"] nav[class*=\"horizontal-nav-bar\"] [class*=\"search-bar-container\"]:hover,\n#app [class*=\"main-nav-bars-container\"] nav[class*=\"horizontal-nav-bar\"] [class*=\"search-bar-container\"]:focus-visible {\n    background: rgba(255, 255, 255, 0.09);\n}\n\n#app [class*=\"main-nav-bars-container\"] nav[class*=\"horizontal-nav-bar\"] [class*=\"search-bar-container\"]:focus-within,\n#app [class*=\"main-nav-bars-container\"] nav[class*=\"horizontal-nav-bar\"] [class*=\"search-bar-container\"].active {\n    width: 22rem;\n    background: rgba(0, 0, 0, 0.85);\n    border-color: rgba(255, 255, 255, 0.55);\n}\n\n#app nav[class*=\"horizontal-nav-bar\"] [class*=\"search-bar-container\"] [class*=\"search-input\"],\n#app nav[class*=\"horizontal-nav-bar\"] [class*=\"search-bar-container\"] input {\n    font-size: 0.9rem;\n    color: var(--dx-text);\n}\n\n#app nav[class*=\"horizontal-nav-bar\"] [class*=\"search-bar-container\"] [class*=\"placeholder-label\"] {\n    font-size: 0.9rem;\n    color: var(--dx-text-3);\n    opacity: 1;\n}\n\n#app nav[class*=\"horizontal-nav-bar\"] [class*=\"search-bar-container\"] [class*=\"submit-button-container\"] {\n    width: 2rem;\n    height: 2rem;\n    padding: 0;\n    border-radius: var(--dx-radius-s);\n}\n\n#app nav[class*=\"horizontal-nav-bar\"] [class*=\"search-bar-container\"] svg {\n    width: 1.1rem;\n    height: 1.1rem;\n    color: var(--dx-text-2);\n    opacity: 1;\n}\n\n/* Right-hand buttons */\n#app nav[class*=\"horizontal-nav-bar\"] [class*=\"buttons-container\"] {\n    flex: none;\n    order: 2;\n    gap: 0.35rem;\n}\n\n#app nav[class*=\"horizontal-nav-bar\"] [class*=\"buttons-container\"] > [class*=\"button-container\"] {\n    height: 2.5rem;\n    min-width: 2.5rem;\n    border-radius: var(--dx-radius);\n    background: transparent;\n    transition: background-color 0.2s;\n}\n\n#app nav[class*=\"horizontal-nav-bar\"] [class*=\"buttons-container\"] > [class*=\"button-container\"]:hover,\n#app nav[class*=\"horizontal-nav-bar\"] [class*=\"buttons-container\"] > [class*=\"button-container\"]:focus-visible {\n    background: rgba(255, 255, 255, 0.08);\n}\n\n#app nav[class*=\"horizontal-nav-bar\"] [class*=\"buttons-container\"] svg {\n    width: 1.3rem;\n    height: 1.3rem;\n    color: var(--dx-text);\n    opacity: 0.9;\n}\n\n#app nav[class*=\"horizontal-nav-bar\"] [class*=\"avatar\"] {\n    width: 2rem;\n    height: 2rem;\n    border: 0 !important;\n    border-radius: var(--dx-radius-s) !important;\n}\n\n#app nav[class*=\"horizontal-nav-bar\"] [class*=\"avatar\"] img {\n    border-radius: var(--dx-radius-s) !important;\n}\n\n/* Content starts under the header; full width (no sidebar) */\n#app [class*=\"main-nav-bars-container\"] > [class*=\"nav-content-container\"] {\n    top: var(--dx-nav-h);\n    left: 0;\n}\n\nbody[data-dx-route=\"board\"] #app [class*=\"board-container\"] [class*=\"nav-content-container\"] {\n    top: 0;\n}\n\n/* Narrower windows */\n@media (max-width: 1450px) {\n    #app [class*=\"main-nav-bars-container\"] > nav[class*=\"vertical-nav-bar\"] {\n        gap: 1.25rem;\n    }\n\n    #app [class*=\"main-nav-bars-container\"] nav[class*=\"horizontal-nav-bar\"] [class*=\"search-bar-container\"] {\n        width: 2.6rem;\n        padding: 0 0.25rem;\n        background: transparent;\n        border-color: transparent;\n    }\n\n    #app [class*=\"main-nav-bars-container\"] nav[class*=\"horizontal-nav-bar\"] [class*=\"search-bar-container\"] [class*=\"search-input\"] {\n        opacity: var(--dx-search-open, 0);\n    }\n\n    #app [class*=\"main-nav-bars-container\"] nav[class*=\"horizontal-nav-bar\"] [class*=\"search-bar-container\"]:focus-within,\n    #app [class*=\"main-nav-bars-container\"] nav[class*=\"horizontal-nav-bar\"] [class*=\"search-bar-container\"].active {\n        position: relative;\n        z-index: 7;\n        width: 18rem;\n        padding: 0 0.35rem 0 0.9rem;\n        --dx-search-open: 1;\n    }\n}\n\n@media (max-width: 1000px) {\n    #app nav[class*=\"vertical-nav-bar\"] a[class*=\"nav-tab-button\"] [class*=\"label\"] {\n        display: none;\n    }\n\n    #app nav[class*=\"vertical-nav-bar\"] a[class*=\"nav-tab-button\"] svg {\n        display: block;\n        width: 1.35rem;\n        height: 1.35rem;\n        color: var(--dx-text-2);\n    }\n\n    #app nav[class*=\"vertical-nav-bar\"] a[class*=\"nav-tab-button\"].selected svg {\n        color: #fff;\n    }\n}\n\n/* =====================================================================\n   4. BOARD — rows become carousels\n   ===================================================================== */\n\n#app [class*=\"board-content-\"]:not([class*=\"board-content-container\"]) {\n    padding: 0 0 4rem 0 !important;\n    overflow-x: hidden;\n    scroll-behavior: smooth;\n}\n\n/* No billboard (plugin off): keep rows clear of the floating header */\n#app [class*=\"board-content-\"]:not([class*=\"board-content-container\"]):not(:has(> .dx-hero)) {\n    padding-top: calc(var(--dx-nav-h) + 1rem) !important;\n}\n\n#app [class*=\"board-content-\"]:not([class*=\"board-content-container\"]) [class*=\"board-row\"],\n#app [class*=\"search-content\"] [class*=\"search-row\"] {\n    position: relative;\n    margin: 0 0 1.4rem 0 !important;\n}\n\n/* Rows that only show an addon error are noise — hide them */\n#app [class*=\"board-content-\"]:not([class*=\"board-content-container\"]) [class*=\"board-row\"]:has(> [class*=\"message-container\"]),\n#app [class*=\"search-content\"] [class*=\"search-row\"]:has(> [class*=\"message-container\"]) {\n    display: none !important;\n}\n\n#app [class*=\"meta-row\"] > [class*=\"header-container\"] {\n    padding: 0 var(--dx-gutter) !important;\n    margin: 0 0 0.1rem 0;\n    height: 2.5rem;\n}\n\n#app [class*=\"meta-row\"] > [class*=\"header-container\"] [class*=\"title-container\"] {\n    font-size: clamp(1.05rem, 1.25vw, 1.45rem) !important;\n    font-weight: 700 !important;\n    letter-spacing: -0.005em;\n    color: var(--dx-text);\n    max-height: none;\n}\n\n#app [class*=\"meta-row\"] > [class*=\"header-container\"] [class*=\"title-container\"] [class*=\"title\"] {\n    font-size: inherit !important;\n    font-weight: inherit !important;\n}\n\n#app [class*=\"meta-row\"] [class*=\"see-all-container\"] {\n    height: 2rem;\n    padding: 0 0.4rem 0 0.75rem;\n    border-radius: var(--dx-radius-s);\n    opacity: var(--dx-row-hot, 0);\n    transform: translateX(calc(6px * (var(--dx-row-hot, 0) - 1)));\n    transition: opacity 0.3s, transform 0.3s var(--dx-ease-out), background-color 0.2s;\n}\n\n#app [class*=\"meta-row\"]:hover,\n#app [class*=\"meta-row\"]:focus-visible {\n    --dx-row-hot: 1;\n}\n\n/* (set on See All alone: on the whole row it would restyle every title in it at each key press) */\n#app [class*=\"meta-row\"]:focus-within [class*=\"see-all-container\"] {\n    --dx-row-hot: 1;\n}\n\n#app [class*=\"meta-row\"] [class*=\"see-all-container\"]:hover,\n#app [class*=\"meta-row\"] [class*=\"see-all-container\"]:focus-visible {\n    background: rgba(255, 255, 255, 0.07);\n}\n\n#app [class*=\"meta-row\"] [class*=\"see-all-container\"] [class*=\"label\"] {\n    font-size: 0.82rem;\n    font-weight: 600;\n    color: var(--dx-text-2);\n}\n\n#app [class*=\"meta-row\"] [class*=\"see-all-container\"] svg {\n    height: 1rem;\n    color: var(--dx-text-2);\n}\n\n/* Rows fade softly into the screen edges: titles that slide aside for a hover card (or peek in\n   from a scrolled row) glide out of view instead of being sliced off at the edge */\n#app [class*=\"board-content-\"]:not([class*=\"board-content-container\"]) [class*=\"meta-row\"] > [class*=\"meta-items-container\"],\n#app [class*=\"search-content\"] [class*=\"meta-row\"] > [class*=\"meta-items-container\"] {\n    -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 calc(var(--dx-gutter) - 0.6rem), #000 calc(100% - var(--dx-gutter) + 0.6rem), transparent 100%);\n    mask-image: linear-gradient(90deg, transparent 0, #000 calc(var(--dx-gutter) - 0.6rem), #000 calc(100% - var(--dx-gutter) + 0.6rem), transparent 100%);\n}\n\n/* The track */\n#app [class*=\"board-content-\"]:not([class*=\"board-content-container\"]) [class*=\"meta-row\"] > [class*=\"meta-items-container\"],\n#app [class*=\"search-content\"] [class*=\"meta-row\"] > [class*=\"meta-items-container\"] {\n    display: flex !important;\n    flex-wrap: nowrap;\n    overflow-x: auto !important;\n    overflow-y: hidden !important;\n    scroll-behavior: smooth;\n    scroll-snap-type: x proximity;\n    scroll-padding-inline: var(--dx-gutter);\n    scrollbar-width: none;\n    padding: 0.9rem calc(var(--dx-gutter) - 0.35rem) 1.1rem;\n    margin: -0.65rem 0 -0.35rem;\n    overscroll-behavior-x: contain;\n}\n\n#app [class*=\"board-content-\"]:not([class*=\"board-content-container\"]) [class*=\"meta-row\"] > [class*=\"meta-items-container\"]::-webkit-scrollbar,\n#app [class*=\"search-content\"] [class*=\"meta-row\"] > [class*=\"meta-items-container\"]::-webkit-scrollbar {\n    display: none;\n}\n\n/* Show every item (stock hides some by screen width) */\n#app [class*=\"board-content-\"]:not([class*=\"board-content-container\"]) [class*=\"meta-row\"] > [class*=\"meta-items-container\"] > *,\n#app [class*=\"search-content\"] [class*=\"meta-row\"] > [class*=\"meta-items-container\"] > * {\n    display: block !important;\n    flex: 0 0 calc(100% / var(--dx-cols)) !important;\n    max-width: none !important;\n    padding: 0 0.35rem !important;\n    scroll-snap-align: start;\n}\n\n#app [class*=\"board-content-\"]:not([class*=\"board-content-container\"]) [class*=\"meta-row\"] > [class*=\"meta-items-container\"] > *:empty,\n#app [class*=\"search-content\"] [class*=\"meta-row\"] > [class*=\"meta-items-container\"] > *:empty {\n    display: none !important;\n}\n\n/* Landscape rows (and Continue Watching, made landscape by the plugin) */\n#app [class*=\"board-content-\"]:not([class*=\"board-content-container\"]) [class*=\"board-row-landscape\"] > [class*=\"meta-items-container\"] > *,\n#app [class*=\"board-content-\"]:not([class*=\"board-content-container\"]) [class*=\"continue-watching-row\"][data-dx-wide-row] > [class*=\"meta-items-container\"] > * {\n    flex-basis: calc(100% / var(--dx-wide-cols, 4)) !important;\n}\n\n/* =====================================================================\n   5. POSTER CARDS (everywhere)\n   ===================================================================== */\n\n#app [class*=\"meta-item-container\"] {\n    padding: 0.5rem 0.35rem;\n    transition: transform 0.35s var(--dx-ease-out);\n}\n\n#app [class*=\"meta-item-container\"] [class*=\"poster-container\"] {\n    border-radius: var(--dx-radius) !important;\n    background: var(--dx-surface);\n    box-shadow: none !important;\n    overflow: hidden;\n    transform: translate3d(0, calc(-4px * var(--dx-card-focus, 0)), 0) scale(calc(1 + 0.035 * var(--dx-card-focus, 0)));\n    transition: transform 0.35s var(--dx-ease-out), box-shadow 0.35s var(--dx-ease-out) !important;\n}\n\n#app [class*=\"meta-item-container\"] [class*=\"poster-container\"]::after {\n    content: \"\";\n    position: absolute;\n    inset: 0;\n    border-radius: inherit;\n    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.06);\n    pointer-events: none;\n    z-index: 5;\n    transition: box-shadow 0.3s;\n}\n\n#app [class*=\"meta-item-container\"]:is(.hovered, .active, .selected) [class*=\"poster-container\"] {\n    box-shadow: var(--dx-shadow-2) !important;\n    transform: translateY(-4px) scale(1.035);\n}\n\n/* Titles on anime artwork (plugin): the name over a soft shade at the bottom of the card */\n.dx-anime-title {\n    position: absolute;\n    z-index: 4;\n    left: 0;\n    right: 0;\n    bottom: 0;\n    padding: 2.2rem 0.6rem 0.55rem;\n    background: linear-gradient(to top, rgba(0, 0, 0, 0.88), rgba(0, 0, 0, 0.55) 55%, transparent);\n    color: #fff;\n    font-size: 0.92rem;\n    font-weight: 700;\n    line-height: 1.2;\n    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.7);\n    display: -webkit-box;\n    -webkit-line-clamp: 2;\n    -webkit-box-orient: vertical;\n    overflow: hidden;\n    pointer-events: none;\n}\n\n/* Discover selects its first title by itself (to fill its side panel): no lift or ring for that one\n   until a title is picked (the plugin sets the flag) */\nbody:not(.dx-discover-picked) #app [class*=\"discover-content\"] [class*=\"meta-item-container\"].selected:not(.hovered):not(.active) [class*=\"poster-container\"] {\n    box-shadow: none !important;\n    transform: none;\n}\n\nbody:not(.dx-discover-picked) #app [class*=\"discover-content\"] [class*=\"meta-item-container\"].selected:not(.hovered):not(.active) [class*=\"poster-container\"]::after {\n    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.06);\n}\n\n/* keyboard highlight: the poster lifts like it does under the mouse, and the hover card shows\n   what's selected: no outline or ring around the card */\n#app [class*=\"meta-item-link\"]:focus-visible {\n    --dx-card-focus: 1;\n    outline: none !important;\n}\n\n#app [class*=\"meta-item-container\"]:active:not(.active) {\n    --dx-card-press: 1;\n}\n\n#app [class*=\"meta-item-container\"] [class*=\"poster-container\"] {\n    scale: calc(1 - 0.03 * var(--dx-card-press, 0));\n}\n\n#app [class*=\"meta-item-container\"]:is(.hovered, .active, .selected) [class*=\"poster-container\"]::after {\n    box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.85);\n}\n\n#app [class*=\"meta-item-container\"] [class*=\"poster-image-layer\"] {\n    transition: transform 0.6s var(--dx-ease-out) !important;\n}\n\n#app [class*=\"meta-item-container\"].hovered [class*=\"poster-image-layer\"] {\n    transform: scale(1.04) !important;\n}\n\n#app [class*=\"meta-item-container\"] [class*=\"poster-image\"] {\n    object-fit: cover;\n}\n\n\n/* Library: no ring, lift or zoom under the mouse (a grid of posters reads calmer); the poster\n   just brightens a little */\n#app [class*=\"library-content\"] [class*=\"meta-item-container\"]:is(.hovered, .active, .selected) [class*=\"poster-container\"] {\n    box-shadow: none !important;\n    transform: none;\n}\n\n#app [class*=\"library-content\"] [class*=\"meta-item-container\"]:is(.hovered, .active, .selected) [class*=\"poster-container\"]::after {\n    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.06);\n}\n\n#app [class*=\"library-content\"] [class*=\"meta-item-container\"] [class*=\"poster-image-layer\"] {\n    transition: filter 0.25s var(--dx-ease) !important;\n}\n\n#app [class*=\"library-content\"] [class*=\"meta-item-container\"].hovered [class*=\"poster-image-layer\"] {\n    transform: none !important;\n    filter: brightness(1.12);\n}\n\n/* Titles under cards: quiet, single line */\n#app [class*=\"meta-item-container\"] [class*=\"title-bar-container\"] {\n    height: auto;\n    min-height: 0;\n    padding: 0.55rem 0.15rem 0 0.15rem;\n    justify-content: flex-start;\n}\n\n#app [class*=\"meta-item-container\"] [class*=\"title-bar-container\"] [class*=\"title-label\"] {\n    padding: 0;\n    font-size: 0.85rem;\n    font-weight: 500;\n    color: var(--dx-text-2);\n    text-align: left;\n    white-space: nowrap;\n    text-overflow: ellipsis;\n    max-height: 1.3em;\n    transition: color 0.2s;\n}\n\n#app [class*=\"meta-item-container\"].hovered [class*=\"title-bar-container\"] [class*=\"title-label\"] {\n    color: var(--dx-text);\n}\n\n/* Rows on Home/Search: artwork only, like the real thing (titles live in the preview card) */\n#app [class*=\"board-content-\"]:not([class*=\"board-content-container\"]) [class*=\"meta-row\"] [class*=\"meta-item-container\"] [class*=\"title-bar-container\"],\n#app [class*=\"search-content\"] [class*=\"meta-row\"] [class*=\"meta-item-container\"] [class*=\"title-bar-container\"] {\n    display: none;\n}\n\n/* Progress */\n#app [class*=\"meta-item-container\"] [class*=\"progress-bar-layer\"] {\n    left: 0.6rem;\n    right: 0.6rem;\n    bottom: 0.6rem;\n    height: 3px;\n    border-radius: 3px;\n    overflow: hidden;\n}\n\n#app [class*=\"progress-bar-layer\"] [class*=\"progress-bar-background\"] {\n    background: rgba(255, 255, 255, 0.28) !important;\n    opacity: 1 !important;\n}\n\n#app [class*=\"progress-bar-layer\"] [class*=\"progress-bar\"]:not([class*=\"background\"]),\n#app [class*=\"progress-bar-container\"] [class*=\"progress-bar\"]:not([class*=\"background\"]) {\n    background: var(--dx-accent) !important;\n}\n\n/* Play overlay on Continue Watching */\n#app [class*=\"meta-item-container\"] [class*=\"play-icon-layer\"] {\n    opacity: 0;\n    transition: opacity 0.25s;\n}\n\n#app [class*=\"meta-item-container\"].hovered [class*=\"play-icon-layer\"] {\n    opacity: 1;\n}\n\n#app [class*=\"meta-item-container\"] [class*=\"play-icon-background\"] {\n    background: rgba(0, 0, 0, 0.55) !important;\n    border: 2px solid rgba(255, 255, 255, 0.9);\n    opacity: 1 !important;\n    backdrop-filter: blur(6px);\n}\n\n#app [class*=\"meta-item-container\"].hovered [class*=\"play-icon-background\"] {\n    background: var(--dx-accent) !important;\n    border-color: var(--dx-accent);\n}\n\n#app [class*=\"meta-item-container\"] [class*=\"play-icon-outer\"] {\n    display: none;\n}\n\n/* Watched tick */\n#app [class*=\"meta-item-container\"] [class*=\"watched-icon-layer\"] {\n    background: rgba(0, 0, 0, 0.7);\n    border-radius: 50%;\n    backdrop-filter: blur(4px);\n}\n\n#app [class*=\"meta-item-container\"] [class*=\"watched-icon\"] {\n    color: #fff;\n}\n\n/* \"New episodes\" stack */\n#app [class*=\"meta-item-container\"] [class*=\"new-videos\"] [class*=\"layer\"]:last-child {\n    background: var(--dx-accent) !important;\n    border-radius: var(--dx-radius-s);\n}\n\n#app [class*=\"meta-item-container\"] [class*=\"new-videos\"] [class*=\"layer\"]:not(:last-child) {\n    background: color-mix(in srgb, var(--dx-accent) 55%, black) !important;\n}\n\n#app [class*=\"meta-item-container\"] [class*=\"new-videos\"] [class*=\"label\"],\n#app [class*=\"meta-item-container\"] [class*=\"new-videos\"] svg {\n    color: #fff !important;\n}\n\n/* Dismiss on Continue Watching: a slim glass tab that opens out into \"Remove\" when pointed at.\n   It takes the corner from the \"+N new episodes\" badge while the card is hovered. */\n#app [class*=\"meta-item-container\"] [class*=\"dismiss-icon-layer\"] {\n    z-index: 7 !important;\n    top: 0.6rem;\n    left: auto;\n    right: 0.6rem;\n    width: auto !important;\n    height: 1.55rem !important;\n    min-width: 1.55rem;\n    padding: 0 0.42rem;\n    display: flex;\n    align-items: center;\n    justify-content: center;\n    border-radius: 0.4rem;\n    background: rgba(12, 12, 14, 0.62);\n    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.16), 0 4px 14px rgba(0, 0, 0, 0.35);\n    backdrop-filter: blur(8px);\n    opacity: 0;\n    transform: translateY(-2px);\n    transition: opacity 0.18s ease, transform 0.18s ease, background-color 0.15s ease, box-shadow 0.15s ease;\n}\n\n#app [class*=\"meta-item-container\"].hovered [class*=\"dismiss-icon-layer\"],\n#app [class*=\"meta-item-container\"] [class*=\"dismiss-icon-layer\"]:focus-visible {\n    opacity: 1;\n    transform: none;\n}\n\n#app [class*=\"meta-item-container\"] [class*=\"dismiss-icon-backdrop\"] {\n    display: none !important;\n}\n\n#app [class*=\"meta-item-container\"] [class*=\"dismiss-icon-layer\"] svg {\n    position: static !important;\n    flex: none;\n    width: 0.62rem !important;\n    height: 0.62rem !important;\n    color: #fff !important;\n    fill: currentColor !important;\n    opacity: 1;\n}\n\n#app [class*=\"meta-item-container\"] [class*=\"dismiss-icon-layer\"]::before {\n    content: \"Remove\";\n    max-width: 0;\n    overflow: hidden;\n    white-space: nowrap;\n    color: #fff;\n    font: 600 0.72rem/1 Inter, system-ui, sans-serif;\n    letter-spacing: 0.02em;\n    transition: max-width 0.22s ease, margin 0.22s ease;\n}\n\n#app [class*=\"meta-item-container\"] [class*=\"dismiss-icon-layer\"]:hover,\n#app [class*=\"meta-item-container\"] [class*=\"dismiss-icon-layer\"]:focus-visible {\n    background: var(--dx-accent);\n    box-shadow: 0 4px 16px color-mix(in srgb, var(--dx-accent) 45%, transparent);\n}\n\n#app [class*=\"meta-item-container\"] [class*=\"dismiss-icon-layer\"]:hover::before,\n#app [class*=\"meta-item-container\"] [class*=\"dismiss-icon-layer\"]:focus-visible::before {\n    max-width: 4.5rem;\n    margin-right: 0.4rem;\n}\n\n/* the \"+N\" badge steps aside while the remove tab is showing */\n#app [class*=\"meta-item-container\"] [class*=\"new-videos\"] {\n    transition: opacity 0.18s ease;\n}\n\n#app [class*=\"continue-watching-row\"] [class*=\"meta-item-container\"].hovered [class*=\"new-videos\"] {\n    opacity: 0;\n}\n\n/* Card menu dots */\n#app [class*=\"meta-item-container\"] [class*=\"menu-label-container\"] {\n    border-radius: var(--dx-radius-s);\n}\n\n/* Placeholders while loading */\n#app [class*=\"meta-row-placeholder-container\"] [class*=\"poster-container\"],\n#app [class*=\"meta-item-placeholder\"] [class*=\"poster-container\"],\n#app [class*=\"placeholder\"] [class*=\"poster-container\"] {\n    border-radius: var(--dx-radius) !important;\n    /* static on purpose: rows from broken addons stay placeholders forever, and an endless\n       animation on dozens of them would cost CPU the whole time Home is open */\n    background: var(--dx-surface) !important;\n    animation: none !important;\n}\n\n#app [class*=\"meta-row-placeholder-container\"] [class*=\"title-bar-container\"],\n#app [class*=\"meta-row-placeholder-container\"] [class*=\"title-label\"] {\n    display: none;\n}\n\n#app [class*=\"meta-row-placeholder-container\"] [class*=\"header-container\"] [class*=\"title-container\"] {\n    width: 14rem;\n    height: 1.1rem;\n    border-radius: var(--dx-radius-s);\n    background: var(--dx-surface);\n    color: transparent !important;\n}\n\n\n/* =====================================================================\n   6. BILLBOARD (built by the plugin)\n   ===================================================================== */\n\n.dx-hero {\n    position: relative;\n    width: 100%;\n    height: min(82vh, 56.25vw);\n    min-height: 26rem;\n    margin-bottom: -6vw;\n    overflow: hidden;\n    background: var(--dx-bg);\n    isolation: isolate;\n    animation: dx-fade 0.8s var(--dx-ease) both;\n}\n\n.dx-hero-slide {\n    position: absolute;\n    inset: 0;\n    pointer-events: none;\n}\n\n.dx-hero-slide.is-active {\n    pointer-events: auto;\n}\n\n/* Only the pictures cross-fade; the text is handled separately so it never looks washed out */\n.dx-hero-backdrop {\n    position: absolute;\n    inset: 0;\n    opacity: 0;\n    background-size: cover;\n    background-position: center 20%;\n    transform: scale(1.06);\n    transform-origin: 70% 40%;\n    transition: opacity 1.2s cubic-bezier(0.4, 0, 0.2, 1);\n    will-change: transform, opacity;\n}\n\n.dx-hero-slide.is-active .dx-hero-backdrop {\n    opacity: 1;\n}\n\n/* The slow zoom keeps running on the outgoing picture until it has faded (class managed by the plugin) */\n.dx-hero-backdrop.kb {\n    animation: dx-kenburns 16s linear both;\n}\n\n@keyframes dx-kenburns {\n    from { transform: scale(1.06) translate3d(0, 0, 0); }\n    to { transform: scale(1.14) translate3d(-1.2%, -1%, 0); }\n}\n\n.dx-hero-shade {\n    position: absolute;\n    inset: 0;\n    z-index: 1;\n    pointer-events: none;\n    background:\n        linear-gradient(90deg, rgba(11, 11, 13, 0.92) 0%, rgba(11, 11, 13, 0.6) 28%, rgba(11, 11, 13, 0.08) 58%, transparent 75%),\n        linear-gradient(0deg, var(--dx-bg) 0%, rgba(11, 11, 13, 0.75) 14%, rgba(11, 11, 13, 0) 42%),\n        linear-gradient(180deg, rgba(0, 0, 0, 0.45) 0%, transparent 18%);\n}\n\n.dx-hero-content {\n    position: absolute;\n    z-index: 2;\n    left: var(--dx-gutter);\n    bottom: calc(6vw + 4.5rem);\n    /* never higher than just under the top bar: on short screens (phones on their side, small\n       windows) the logo gives way first, so nothing slides up under the bar or off the screen */\n    top: calc(var(--dx-nav-h) + 0.75rem);\n    width: min(36rem, 42vw);\n    display: flex;\n    flex-direction: column;\n    justify-content: flex-end;\n    align-items: flex-start;\n    gap: min(1rem, 1.8vh);\n}\n\n.dx-hero-content > * {\n    flex-shrink: 0;\n}\n\n.dx-hero-content > .dx-hero-logo {\n    flex: 0 1 auto;\n    min-height: 2.75rem;\n}\n\n/* Shorter screens: a two-line description, then none, so the logo keeps a sensible size */\n@media (max-height: 680px) {\n    .dx-hero-desc {\n        -webkit-line-clamp: 2;\n    }\n}\n\n@media (max-height: 540px) {\n    .dx-hero-desc {\n        display: none !important;\n    }\n}\n\n/* Old text fades out first, then the new text fades in — never both at once, never moving,\n   so it stays crisp the whole time */\n.dx-hero-slide .dx-hero-content {\n    opacity: 0;\n    visibility: hidden;\n    transition: opacity 0.3s ease, visibility 0s linear 0.3s;\n}\n\n.dx-hero-slide.is-active .dx-hero-content {\n    opacity: 1;\n    visibility: visible;\n    transition: opacity 0.6s ease 0.45s, visibility 0s linear 0.45s;\n}\n\n/* First appearance on load: no waiting */\n.dx-hero.is-first .dx-hero-slide.is-active .dx-hero-content {\n    transition-delay: 0s;\n}\n\n.dx-hero-kicker {\n    display: inline-flex;\n    align-items: center;\n    gap: 0.5rem;\n    font-size: 0.78rem;\n    font-weight: 700;\n    letter-spacing: 0.22em;\n    text-transform: uppercase;\n    color: var(--dx-text-2);\n}\n\n.dx-hero-kicker b {\n    font-family: \"Bebas Neue\", sans-serif;\n    font-size: 1.25rem;\n    font-weight: 400;\n    letter-spacing: 0.06em;\n    color: var(--dx-accent);\n}\n\n.dx-hero-logo {\n    display: block;\n    max-width: min(30rem, 100%);\n    max-height: 11rem;\n    object-fit: contain;\n    object-position: left bottom;\n    filter: drop-shadow(0 6px 24px rgba(0, 0, 0, 0.55));\n}\n\n.dx-hero-title {\n    font-size: clamp(2.2rem, 4vw, 4rem);\n    font-weight: 800;\n    line-height: 1.02;\n    letter-spacing: -0.02em;\n    color: #fff;\n    text-shadow: 0 4px 24px rgba(0, 0, 0, 0.5);\n}\n\n.dx-hero-meta {\n    display: flex;\n    flex-wrap: wrap;\n    align-items: center;\n    gap: 0.35rem 0.85rem;\n    font-size: 0.95rem;\n    font-weight: 500;\n    color: var(--dx-text-2);\n}\n\n.dx-hero-desc {\n    font-size: clamp(0.95rem, 1.05vw, 1.15rem);\n    line-height: 1.5;\n    color: rgba(255, 255, 255, 0.88);\n    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.55);\n    display: -webkit-box;\n    -webkit-line-clamp: 3;\n    -webkit-box-orient: vertical;\n    overflow: hidden;\n}\n\n.dx-hero-actions {\n    display: flex;\n    gap: 0.75rem;\n    margin-top: 0.35rem;\n}\n\n.dx-btn {\n    display: inline-flex;\n    align-items: center;\n    justify-content: center;\n    gap: 0.6rem;\n    height: 2.9rem;\n    padding: 0 1.6rem 0 1.3rem;\n    border-radius: var(--dx-radius);\n    font-size: 1.02rem;\n    font-weight: 700;\n    cursor: pointer;\n    white-space: nowrap;\n    transition: background-color 0.2s, transform 0.2s var(--dx-ease-out), box-shadow 0.2s;\n}\n\n.dx-btn:active {\n    transform: scale(0.97);\n}\n\n.dx-btn svg {\n    width: 1.35rem;\n    height: 1.35rem;\n    flex: none;\n}\n\n.dx-btn-primary {\n    background: #fff;\n    color: #000;\n}\n\n.dx-btn-primary svg {\n    fill: #000;\n}\n\n.dx-btn-primary:hover {\n    background: rgba(255, 255, 255, 0.82);\n}\n\n.dx-btn-secondary {\n    background: rgba(109, 109, 118, 0.55);\n    color: #fff;\n    backdrop-filter: blur(8px);\n}\n\n.dx-btn-secondary svg {\n    fill: none;\n    stroke: #fff;\n}\n\n.dx-btn-secondary:hover {\n    background: rgba(109, 109, 118, 0.38);\n}\n\n/* Keyboard: the selected button comes forward in white, like a TV menu (dimming it the way the\n   mouse hover does read as \"off\" when nothing points at it) */\n.dx-btn:focus-visible {\n    background: #fff;\n    color: #000;\n    transform: scale(1.06);\n    box-shadow: 0 8px 26px rgba(0, 0, 0, 0.45);\n}\n\n.dx-btn:focus-visible svg {\n    fill: #000;\n}\n\n.dx-btn-secondary:focus-visible svg {\n    fill: none;\n    stroke: #000;\n}\n\n.dx-hero-dots {\n    position: absolute;\n    z-index: 3;\n    right: var(--dx-gutter);\n    bottom: calc(6vw + 4.75rem);\n    display: flex;\n    gap: 0.4rem;\n}\n\n.dx-hero-dot {\n    position: relative;\n    width: 1.6rem;\n    height: 3px;\n    border-radius: 3px;\n    background: rgba(255, 255, 255, 0.25);\n    cursor: pointer;\n    overflow: hidden;\n    transition: width 0.4s var(--dx-ease-out), background-color 0.2s;\n}\n\n.dx-hero-dot:hover,\n.dx-hero-dot:focus-visible {\n    background: rgba(255, 255, 255, 0.45);\n}\n\n.dx-hero-dot.is-active {\n    width: 3.2rem;\n}\n\n.dx-hero-dot.is-active::after {\n    content: \"\";\n    position: absolute;\n    inset: 0;\n    background: #fff;\n    transform-origin: left;\n    animation: dx-progress var(--dx-hero-interval, 9s) linear both;\n}\n\n.dx-hero.is-static .dx-hero-dot.is-active::after {\n    animation: none;\n}\n\n@keyframes dx-progress {\n    from { transform: scaleX(0); }\n    to { transform: scaleX(1); }\n}\n\n/* LITE MODE (slower TV boxes): the billboard holds still. Its slow zoom repainted the whole screen\n   every frame — about 20 fps of work on a Fire TV Stick even with nothing pressed — which left less\n   for the remote. The active dot fills at once instead of counting down. */\nhtml[data-dx-lite] .dx-hero-backdrop.kb {\n    animation: none;\n}\n\n/* …and doesn't keep each full-screen backdrop on a GPU layer of its own: a Fire TV Stick's graphics\n   driver crashed (dx.bi closed) moving from Home to Settings with ~300 MB of memory left */\nhtml[data-dx-lite] .dx-hero-backdrop {\n    will-change: auto;\n}\n\nhtml[data-dx-lite] .dx-hero-dot.is-active::after {\n    animation: none;\n    transform: none;\n}\n\n/* Rows that follow the billboard sit above its fade */\n#app [class*=\"board-content-\"]:not([class*=\"board-content-container\"]) > .dx-hero ~ * {\n    position: relative;\n    z-index: 2;\n}\n\n/* Shared rating / meta pills */\n.dx-imdb {\n    display: inline-flex;\n    align-items: center;\n    gap: 0.35rem;\n    font-weight: 700;\n    color: #fff;\n}\n\n.dx-imdb i {\n    font-style: normal;\n    font-size: 0.68em;\n    font-weight: 900;\n    letter-spacing: -0.01em;\n    line-height: 1;\n    padding: 0.18em 0.32em;\n    border-radius: 3px;\n    background: #f5c518;\n    color: #000;\n}\n\n.dx-match {\n    font-weight: 700;\n    color: #46d369;\n}\n\n.dx-pill {\n    display: inline-flex;\n    align-items: center;\n    height: 1.35rem;\n    padding: 0 0.45rem;\n    border: 1px solid rgba(255, 255, 255, 0.4);\n    border-radius: 3px;\n    font-size: 0.75rem;\n    font-weight: 600;\n    color: var(--dx-text-2);\n}\n\n.dx-sep {\n    width: 4px;\n    height: 4px;\n    border-radius: 50%;\n    background: var(--dx-text-3);\n}\n\n/* =====================================================================\n   7. CAROUSEL ARROWS + PREVIEW CARD + RATING BADGES (plugin parts)\n   ===================================================================== */\n\n.dx-arrow {\n    position: absolute;\n    z-index: 4;\n    bottom: 0.75rem;\n    width: calc(var(--dx-gutter) - 0.35rem);\n    min-width: 2.75rem;\n    display: flex;\n    align-items: center;\n    justify-content: center;\n    color: #fff;\n    cursor: pointer;\n    opacity: 0;\n    transition: opacity 0.25s, background-color 0.25s;\n}\n\n.dx-arrow svg {\n    width: 2rem;\n    height: 2rem;\n    transform: scale(var(--dx-arrow-scale, 1));\n    transition: transform 0.25s var(--dx-ease-out);\n}\n\n.dx-arrow-prev {\n    left: 0;\n    background: linear-gradient(90deg, rgba(11, 11, 13, 0.92), rgba(11, 11, 13, 0.4));\n}\n\n.dx-arrow-next {\n    right: 0;\n    background: linear-gradient(270deg, rgba(11, 11, 13, 0.92), rgba(11, 11, 13, 0.4));\n}\n\n[class*=\"meta-row\"]:hover > .dx-arrow:not(.is-hidden) {\n    opacity: 1;\n}\n\n.dx-arrow:hover,\n.dx-arrow:focus-visible {\n    --dx-arrow-scale: 1.25;\n}\n\n.dx-arrow.is-hidden {\n    pointer-events: none;\n}\n\n/* Row page indicator */\n.dx-row-pages {\n    position: absolute;\n    top: 0.95rem;\n    right: var(--dx-gutter);\n    display: flex;\n    gap: 3px;\n    opacity: 0;\n    transition: opacity 0.3s;\n}\n\n[class*=\"meta-row\"]:hover > .dx-row-pages,\n[class*=\"meta-row\"]:focus-visible > .dx-row-pages {\n    opacity: 1;\n}\n\n.dx-row-pages span {\n    width: 0.8rem;\n    height: 2px;\n    background: rgba(255, 255, 255, 0.25);\n}\n\n.dx-row-pages span.is-active {\n    background: rgba(255, 255, 255, 0.85);\n}\n\n/* Header pushes \"See all\" left of the page dots */\n#app [class*=\"meta-row\"]:has(> .dx-row-pages) > [class*=\"header-container\"] {\n    padding-right: calc(var(--dx-gutter) + 6rem) !important;\n}\n\n/* IMDb badge on posters */\n.dx-badge {\n    position: absolute;\n    z-index: 4;\n    top: 0.45rem;\n    left: 0.45rem;\n    display: inline-flex;\n    align-items: center;\n    gap: 0.3rem;\n    height: 1.35rem;\n    padding: 0 0.4rem 0 0.25rem;\n    border-radius: 4px;\n    background: rgba(0, 0, 0, 0.72);\n    backdrop-filter: blur(6px);\n    font-size: 0.72rem;\n    font-weight: 700;\n    color: #fff;\n    pointer-events: none;\n    animation: dx-fade 0.4s both;\n}\n\n.dx-badge i {\n    font-style: normal;\n    font-size: 0.6rem;\n    font-weight: 900;\n    padding: 0.12rem 0.22rem;\n    border-radius: 2px;\n    background: #f5c518;\n    color: #000;\n    line-height: 1;\n}\n\n/* Anime scores (Kitsu / AniList) get their own colour so they never read as IMDb */\n.dx-badge.is-anime i {\n    background: #3db4f2;\n    color: #fff;\n}\n\n/* Continue Watching as wide cards */\n.dx-wide-art {\n    position: absolute;\n    inset: 0;\n    z-index: 1;\n    background-size: cover;\n    background-position: center;\n    pointer-events: none;\n}\n\n.dx-wide-art::after {\n    content: \"\";\n    position: absolute;\n    inset: 0;\n    background: linear-gradient(0deg, rgba(0, 0, 0, 0.75) 0%, rgba(0, 0, 0, 0.1) 45%, transparent 70%);\n}\n\n.dx-wide-logo {\n    position: absolute;\n    z-index: 2;\n    left: 0.85rem;\n    bottom: 1.15rem;\n    max-width: 55%;\n    max-height: 32%;\n    object-fit: contain;\n    object-position: left bottom;\n    filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.7));\n}\n\n.dx-wide-name {\n    position: absolute;\n    z-index: 2;\n    left: 0.85rem;\n    right: 0.85rem;\n    bottom: 1.1rem;\n    font-size: 1rem;\n    font-weight: 700;\n    color: #fff;\n    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.7);\n    white-space: nowrap;\n    overflow: hidden;\n    text-overflow: ellipsis;\n}\n\n#app [class*=\"continue-watching-row\"][data-dx-wide-row] [class*=\"poster-container\"] {\n    padding-top: 56.25% !important;\n}\n\n#app [class*=\"continue-watching-row\"][data-dx-wide-row] [class*=\"poster-image-layer\"] {\n    opacity: 0;\n}\n\n#app [class*=\"continue-watching-row\"][data-dx-wide-row] [class*=\"progress-bar-layer\"],\n#app [class*=\"continue-watching-row\"][data-dx-wide-row] [class*=\"play-icon-layer\"],\n#app [class*=\"continue-watching-row\"][data-dx-wide-row] [class*=\"new-videos\"],\n#app [class*=\"continue-watching-row\"][data-dx-wide-row] [class*=\"watched-icon-layer\"] {\n    z-index: 3;\n}\n\n/* Hover preview — unfolds out of the card like Netflix's mini-modal. The outer box carries the\n   shadow (it follows the clipped shape), the inner layer is revealed from the card's outline. */\n/* The title under an open hover card: hidden once the card has grown over it, back at once as it closes */\n#app [data-dx-covered] [class*=\"poster-container\"] {\n    opacity: 0;\n    transition: opacity 0.15s 0.2s;\n}\n\n.dx-preview {\n    position: fixed;\n    z-index: 900;\n    opacity: 0;\n    visibility: hidden;\n    pointer-events: none;\n    will-change: transform, opacity;\n    transition:\n        transform 0.2s ease,\n        opacity 0.2s ease,\n        visibility 0s linear 0.2s;\n}\n\n.dx-preview.is-open {\n    opacity: 1;\n    visibility: visible;\n    pointer-events: auto;\n    transition: opacity 0.1s ease, visibility 0s;\n}\n\n.dx-preview.is-closing {\n    visibility: visible;\n    opacity: 0;\n    transform: scale(0.97) !important;\n    transition: transform 0.2s ease, opacity 0.2s ease;\n}\n\n.dx-preview-inner {\n    position: relative;\n    min-height: inherit;\n    display: flex;\n    flex-direction: column;\n    border-radius: 8px;\n    background: #181818;\n    overflow: hidden;\n    transition: clip-path 0.48s cubic-bezier(0.2, 0.85, 0.25, 1);\n    will-change: clip-path;\n}\n\n/* fine hairline so the panel's edge reads crisp against the page */\n.dx-preview-inner::after {\n    content: \"\";\n    position: absolute;\n    inset: 0;\n    z-index: 6;\n    border-radius: inherit;\n    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08);\n    pointer-events: none;\n}\n\n/* Aura: the title's own colours glowing softly around the panel once it has opened,\n   with a deep shadow underneath for lift */\n.dx-preview-aura {\n    position: absolute;\n    z-index: -1;\n    inset: -14px -18px -22px;\n    border-radius: 22px;\n    background: #181818 center / cover no-repeat;\n    filter: blur(30px) saturate(1.5) brightness(0.9);\n    opacity: 0;\n    transform: scale(0.92);\n    transition: opacity 0.55s ease 0.16s, transform 0.6s cubic-bezier(0.2, 0.85, 0.25, 1) 0.1s;\n    pointer-events: none;\n    will-change: opacity, transform;\n}\n\n.dx-preview::before {\n    content: \"\";\n    position: absolute;\n    z-index: -2;\n    inset: 10% 6% -4%;\n    border-radius: 18px;\n    background: rgba(0, 0, 0, 0.85);\n    filter: blur(28px);\n    opacity: 0;\n    transition: opacity 0.4s ease 0.12s;\n    pointer-events: none;\n}\n\n.dx-preview.is-open .dx-preview-aura {\n    opacity: 0.55;\n    transform: none;\n}\n\n.dx-preview.is-open::before {\n    opacity: 1;\n}\n\n.dx-preview.is-closing .dx-preview-aura,\n.dx-preview.is-closing::before {\n    transition-delay: 0s;\n}\n\n/* the card's own artwork, fading into the panel as it unfolds */\n.dx-preview-ghost {\n    position: absolute;\n    z-index: 5;\n    /* the same corners as the poster it grows out of */\n    border-radius: var(--dx-radius);\n    background: #222 center / cover no-repeat;\n    pointer-events: none;\n    opacity: 1;\n    /* fades only once the panel's artwork is showing around it: no see-through moment */\n    transition: opacity 0.3s ease 0.16s;\n    will-change: opacity;\n}\n\n.dx-preview.is-open .dx-preview-ghost {\n    opacity: 0;\n}\n\n/* details settle in just after the panel has opened */\n.dx-preview .dx-preview-body {\n    opacity: 0;\n    transform: translateY(8px);\n    transition: opacity 0.3s ease 0.16s, transform 0.4s cubic-bezier(0.2, 0.85, 0.25, 1) 0.14s;\n}\n\n.dx-preview.is-open .dx-preview-body {\n    opacity: 1;\n    transform: none;\n}\n\n.dx-preview-media {\n    position: relative;\n    aspect-ratio: 16 / 9;\n    background: #2a2a2a center / cover no-repeat;\n    cursor: pointer;\n}\n\n/* its own rounded top as well: the zooming artwork and the trailer are layers of their own, and\n   the panel's rounded clip alone can let their corners show square while the card unfolds */\n.dx-preview-media {\n    overflow: hidden;\n    border-radius: var(--dx-radius) var(--dx-radius) 0 0;\n}\n\n.dx-preview-media::before {\n    content: \"\";\n    position: absolute;\n    inset: 0;\n    background: inherit;\n    transform-origin: 60% 40%;\n}\n\n.dx-preview.is-open .dx-preview-media::before {\n    animation: dx-preview-zoom 6s ease-out both;\n}\n\n@keyframes dx-preview-zoom {\n    from { transform: scale(1); }\n    to { transform: scale(1.08); }\n}\n\n.dx-preview-media::after {\n    content: \"\";\n    position: absolute;\n    inset: 0;\n    background: linear-gradient(0deg, #181818 0%, rgba(24, 24, 24, 0.35) 22%, transparent 45%);\n}\n\n.dx-preview-media img {\n    position: absolute;\n    z-index: 1;\n    left: 0.9rem;\n    bottom: 0.7rem;\n    max-width: 58%;\n    max-height: 40%;\n    object-fit: contain;\n    object-position: left bottom;\n    filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.8));\n}\n\n.dx-preview-name {\n    position: absolute;\n    z-index: 1;\n    left: 0.9rem;\n    right: 0.9rem;\n    bottom: 0.7rem;\n    font-size: 1.2rem;\n    font-weight: 800;\n    line-height: 1.15;\n    color: #fff;\n    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.85);\n}\n\n.dx-preview-media.has-logo .dx-preview-name {\n    display: none;\n}\n\n\n.dx-preview-body {\n    flex: 1;\n    padding: 0.85rem 1rem 1.1rem;\n    display: flex;\n    flex-direction: column;\n    gap: 0.75rem;\n}\n\n.dx-preview-actions {\n    display: flex;\n    align-items: center;\n    gap: 0.5rem;\n}\n\n.dx-round {\n    position: relative;\n    width: 2.5rem;\n    height: 2.5rem;\n    flex: none;\n    display: inline-flex;\n    align-items: center;\n    justify-content: center;\n    border-radius: 50%;\n    border: 2px solid rgba(255, 255, 255, 0.5);\n    background: rgba(42, 42, 42, 0.6);\n    color: #fff;\n    cursor: pointer;\n    transition: border-color 0.15s, background-color 0.15s;\n}\n\n.dx-round:hover,\n.dx-round:focus-visible {\n    border-color: #fff;\n    background: rgba(255, 255, 255, 0.1);\n}\n\n.dx-round svg {\n    width: 1.2rem;\n    height: 1.2rem;\n}\n\n.dx-round.is-primary {\n    background: #fff;\n    border-color: #fff;\n    color: #000;\n}\n\n.dx-round.is-primary:hover,\n.dx-round.is-primary:focus-visible {\n    background: rgba(255, 255, 255, 0.8);\n}\n\n.dx-round.is-primary svg {\n    margin-left: 2px;\n}\n\n.dx-round.is-end {\n    margin-left: auto;\n}\n\n/* Remove from Continue Watching: quieter than the others until pointed at */\n.dx-round.dx-remove {\n    border-color: rgba(255, 255, 255, 0.28);\n    color: rgba(255, 255, 255, 0.8);\n}\n\n.dx-round.dx-remove:hover,\n.dx-round.dx-remove:focus-visible {\n    border-color: var(--dx-accent);\n    background: color-mix(in srgb, var(--dx-accent) 22%, transparent);\n    color: #fff;\n}\n\n.dx-round.dx-remove + .dx-round {\n    margin-left: 0.5rem;\n}\n\n/* the last button's tooltip opens leftwards so the card's edge never cuts it off */\n.dx-preview-actions .dx-round:last-child[data-tip]::after {\n    left: auto;\n    right: 0;\n    transform: translate(0, 4px);\n}\n\n.dx-preview-actions .dx-round:last-child[data-tip]:hover::after,\n.dx-preview-actions .dx-round:last-child[data-tip]:focus-visible::after {\n    transform: none;\n}\n\n.dx-round.is-pop {\n    animation: dx-pop-btn 0.35s var(--dx-ease-out);\n}\n\n@keyframes dx-pop-btn {\n    40% { transform: scale(1.2); }\n}\n\n/* Small tooltip above the round buttons */\n.dx-round[data-tip]::after {\n    content: attr(data-tip);\n    position: absolute;\n    bottom: calc(100% + 0.6rem);\n    left: 50%;\n    transform: translate(-50%, 4px);\n    padding: 0.35rem 0.6rem;\n    border-radius: 4px;\n    background: #e6e6e6;\n    color: #111;\n    font-size: 0.78rem;\n    font-weight: 700;\n    white-space: nowrap;\n    opacity: 0;\n    pointer-events: none;\n    transition: opacity 0.15s, transform 0.15s;\n}\n\n.dx-round[data-tip]:hover::after,\n.dx-round[data-tip]:focus-visible::after {\n    opacity: 1;\n    transform: translate(-50%, 0);\n}\n\n.dx-round.is-end[data-tip]::after {\n    left: auto;\n    right: 0;\n    transform: translate(0, 4px);\n}\n\n.dx-round.is-end[data-tip]:hover::after,\n.dx-round.is-end[data-tip]:focus-visible::after {\n    transform: none;\n}\n\n.dx-preview-facts {\n    display: flex;\n    flex-wrap: wrap;\n    align-items: center;\n    gap: 0.3rem 0.55rem;\n    font-size: 0.88rem;\n    font-weight: 500;\n    color: #bcbcbc;\n}\n\n.dx-preview-facts .dx-match {\n    color: #46d369;\n    font-weight: 700;\n}\n\n.dx-hd {\n    padding: 0 0.3rem;\n    border: 1px solid rgba(255, 255, 255, 0.4);\n    border-radius: 3px;\n    font-size: 0.68rem;\n    font-weight: 700;\n    line-height: 1.3;\n    color: rgba(255, 255, 255, 0.85);\n}\n\n.dx-preview-genres {\n    display: flex;\n    flex-wrap: wrap;\n    align-items: center;\n    gap: 0.25rem 0.45rem;\n    font-size: 0.88rem;\n    color: #fff;\n}\n\n.dx-preview-genres span + span::before {\n    content: \"•\";\n    margin-right: 0.45rem;\n    color: #646464;\n}\n\n/* ---------- Intro (pre-rendered film, see plugin) ---------- */\n.dx-splash {\n    position: fixed;\n    inset: 0;\n    z-index: 100000;\n    background: #000;\n    cursor: pointer;\n    transition: opacity 0.6s ease, visibility 0.6s;\n}\n\n.dx-splash.is-done {\n    opacity: 0;\n    visibility: hidden;\n}\n\n.dx-splash-video {\n    position: absolute;\n    inset: 0;\n    width: 100%;\n    height: 100%;\n    object-fit: cover;\n    background: #000;\n}\n\n/* Fallback when video can't play: opacity/transform only, so it stays on the compositor */\n.dx-splash-mark {\n    position: absolute;\n    left: 50%;\n    top: 50%;\n    font-family: \"Bebas Neue\", \"Inter\", sans-serif;\n    font-size: clamp(5rem, 16vw, 18rem);\n    line-height: 1;\n    color: var(--dx-accent);\n    transform: translate(-50%, -50%);\n    animation: dx-intro-fallback 1.6s cubic-bezier(0.2, 0.8, 0.2, 1) both;\n    will-change: transform, opacity;\n}\n\n@keyframes dx-intro-fallback {\n    0% { opacity: 0; transform: translate(-50%, -50%) scale(0.92); }\n    30% { opacity: 1; transform: translate(-50%, -50%) scale(1); }\n    75% { opacity: 1; transform: translate(-50%, -50%) scale(1.04); }\n    100% { opacity: 0; transform: translate(-50%, -50%) scale(1.2); }\n}\n\n/* =====================================================================\n   8. DETAIL PAGE\n   ===================================================================== */\n\n#app [class*=\"metadetails-container\"] > [class*=\"background-image-layer\"] {\n    opacity: 1;\n}\n\n#app [class*=\"metadetails-container\"] > [class*=\"background-image-layer\"] img {\n    opacity: 1 !important;\n    filter: none !important;\n    object-fit: cover;\n    object-position: center 20%;\n    animation: dx-fade 0.9s var(--dx-ease) both;\n}\n\n#app [class*=\"metadetails-container\"] > [class*=\"background-image-layer\"]::after {\n    content: \"\";\n    position: absolute;\n    inset: 0;\n    background:\n        linear-gradient(90deg, rgba(11, 11, 13, 0.94) 0%, rgba(11, 11, 13, 0.7) 32%, rgba(11, 11, 13, 0.12) 60%, rgba(11, 11, 13, 0.35) 100%),\n        linear-gradient(0deg, rgba(11, 11, 13, 0.9) 0%, transparent 38%),\n        linear-gradient(180deg, rgba(0, 0, 0, 0.5) 0%, transparent 18%);\n}\n\n#app [class*=\"metadetails-container\"] > nav[class*=\"horizontal-nav-bar\"] {\n    height: var(--dx-nav-h);\n    padding: 0 var(--dx-gutter) 0 calc(var(--dx-gutter) - 0.6rem);\n    background: transparent;\n}\n\n#app [class*=\"metadetails-container\"] > nav [class*=\"back-button-container\"],\n#app [class*=\"player-container\"] nav [class*=\"back-button-container\"] {\n    height: 2.5rem;\n    width: 2.5rem;\n    margin: 0;\n    border-radius: 50%;\n    background: rgba(0, 0, 0, 0.45);\n    backdrop-filter: blur(8px);\n    transition: background-color 0.2s, transform 0.2s;\n}\n\n#app [class*=\"metadetails-container\"] > nav [class*=\"back-button-container\"]:hover,\n#app [class*=\"player-container\"] nav [class*=\"back-button-container\"]:hover,\n#app [class*=\"metadetails-container\"] > nav [class*=\"back-button-container\"]:focus-visible,\n#app [class*=\"player-container\"] nav [class*=\"back-button-container\"]:focus-visible {\n    background: rgba(255, 255, 255, 0.16);\n    transform: translateX(-2px);\n}\n\n#app [class*=\"metadetails-content\"] {\n    padding-left: var(--dx-gutter);\n}\n\n#app [class*=\"metadetails-content\"] > [class*=\"meta-preview-container\"] {\n    padding-top: 1rem;\n    padding-bottom: 8vh;\n    justify-content: flex-end;\n}\n\n#app [class*=\"metadetails-content\"] > [class*=\"meta-preview-container\"] > [class*=\"meta-info-container\"] {\n    flex: 0 1 auto;\n}\n\n#app [class*=\"metadetails-content\"] > [class*=\"meta-preview-container\"] > [class*=\"action-buttons-container\"] {\n    margin-top: 1.75rem;\n}\n\n/* Meta preview (detail + discover side panel) */\n#app [class*=\"meta-preview-container\"] [class*=\"meta-info-container\"] {\n    padding-right: 1rem;\n}\n\n#app [class*=\"meta-preview-container\"] [class*=\"logo\"] {\n    filter: drop-shadow(0 6px 24px rgba(0, 0, 0, 0.6));\n    animation: dx-rise 0.6s var(--dx-ease-out) both;\n}\n\n#app [class*=\"meta-preview-container\"] [class*=\"logo-placeholder\"] {\n    font-size: clamp(2rem, 3.4vw, 3.4rem);\n    font-weight: 800;\n    letter-spacing: -0.02em;\n    line-height: 1.05;\n}\n\n#app [class*=\"meta-preview-container\"] [class*=\"runtime-release-info-container\"] {\n    gap: 1.1rem;\n    flex-wrap: wrap;\n}\n\n#app [class*=\"meta-preview-container\"] [class*=\"runtime-label\"],\n#app [class*=\"meta-preview-container\"] [class*=\"release-info-label\"] {\n    font-size: 1rem;\n    font-weight: 600;\n    color: var(--dx-text-2);\n    margin: 0;\n}\n\n#app [class*=\"meta-preview-container\"] [class*=\"imdb-button-container\"] {\n    height: 1.9rem;\n    padding: 0 0.6rem;\n    gap: 0.45rem;\n    border-radius: var(--dx-radius-s);\n    background: rgba(245, 197, 24, 0.12);\n    border: 1px solid rgba(245, 197, 24, 0.35);\n    transition: background-color 0.2s;\n}\n\n#app [class*=\"meta-preview-container\"] [class*=\"imdb-button-container\"]:hover,\n#app [class*=\"meta-preview-container\"] [class*=\"imdb-button-container\"]:focus-visible {\n    background: rgba(245, 197, 24, 0.22);\n}\n\n#app [class*=\"meta-preview-container\"] [class*=\"imdb-button-container\"] [class*=\"label\"] {\n    font-weight: 800;\n    color: #fff;\n}\n\n#app [class*=\"meta-preview-container\"] [class*=\"imdb-button-container\"] svg {\n    color: #f5c518;\n}\n\n#app [class*=\"meta-preview-container\"] [class*=\"meta-links-container\"] [class*=\"label-container\"] {\n    font-size: 0.72rem;\n    font-weight: 700;\n    letter-spacing: 0.14em;\n    text-transform: uppercase;\n    color: var(--dx-text-3);\n    opacity: 1;\n}\n\n#app [class*=\"meta-preview-container\"] [class*=\"link-container\"] {\n    display: inline-flex !important;\n    align-items: center;\n    justify-content: center;\n    height: 2rem;\n    /* optical centring: the font reserves descender space below, so nudge capitals down */\n    padding: 0.15em 0.85rem 0 !important;\n    line-height: 1 !important;\n    vertical-align: middle;\n    border-radius: 999px;\n    background: rgba(255, 255, 255, 0.07);\n    border: 1px solid var(--dx-line);\n    font-size: 0.85rem;\n    font-weight: 500;\n    color: var(--dx-text);\n    transition: background-color 0.2s, border-color 0.2s;\n}\n\n#app [class*=\"meta-preview-container\"] [class*=\"link-container\"]:hover,\n#app [class*=\"meta-preview-container\"] [class*=\"link-container\"]:focus-visible {\n    background: rgba(255, 255, 255, 0.14);\n    border-color: var(--dx-line-strong);\n}\n\n#app [class*=\"meta-preview-container\"] [class*=\"description-container\"] {\n    font-size: 1.02rem;\n    line-height: 1.6;\n    color: rgba(255, 255, 255, 0.86);\n    max-width: 48rem;\n}\n\n#app [class*=\"meta-preview-container\"] [class*=\"description-container\"] [class*=\"label-container\"] {\n    display: none;\n}\n\n/* Action buttons: first (Play/Trailer) is a solid button, the rest are round */\n#app [class*=\"meta-preview-container\"] [class*=\"action-buttons-container\"] {\n    gap: 0.6rem;\n    align-items: center;\n}\n\n#app [class*=\"meta-preview-container\"] [class*=\"action-button-container\"],\n#app [class*=\"meta-preview-container\"] [class*=\"group-container\"] {\n    height: 3rem;\n    min-width: 3rem;\n    border-radius: 999px;\n    background: rgba(42, 42, 48, 0.65);\n    border: 1.5px solid rgba(255, 255, 255, 0.28);\n    backdrop-filter: blur(10px);\n    transition: background-color 0.2s, border-color 0.2s, transform 0.2s var(--dx-ease-out);\n}\n\n#app [class*=\"meta-preview-container\"] [class*=\"action-button-container\"]:hover,\n#app [class*=\"meta-preview-container\"] [class*=\"action-button-container\"]:focus-visible {\n    border-color: #fff;\n    background: rgba(255, 255, 255, 0.12);\n    transform: translateY(-1px);\n}\n\n#app [class*=\"meta-preview-container\"] [class*=\"group-container\"] [class*=\"icon-container\"] {\n    border-radius: 999px;\n    transition: background-color 0.2s;\n}\n\n#app [class*=\"meta-preview-container\"] [class*=\"group-container\"] [class*=\"icon-container\"]:hover,\n#app [class*=\"meta-preview-container\"] [class*=\"group-container\"] [class*=\"icon-container\"]:focus-visible {\n    background: rgba(255, 255, 255, 0.12);\n}\n\n#app [class*=\"meta-preview-container\"] [class*=\"action-button-container\"][class*=\"wide\"] {\n    padding: 0 1.5rem 0 1.15rem;\n    border-radius: var(--dx-radius);\n    background: #fff;\n    border-color: #fff;\n    color: #000;\n}\n\n#app [class*=\"meta-preview-container\"] [class*=\"action-button-container\"][class*=\"wide\"] * {\n    color: #000 !important;\n}\n\n#app [class*=\"meta-preview-container\"] [class*=\"action-button-container\"][class*=\"wide\"] [class*=\"label\"] {\n    font-weight: 700;\n    font-size: 1rem;\n}\n\n#app [class*=\"meta-preview-container\"] [class*=\"action-button-container\"][class*=\"wide\"]:hover,\n#app [class*=\"meta-preview-container\"] [class*=\"action-button-container\"][class*=\"wide\"]:focus-visible {\n    background: rgba(255, 255, 255, 0.84);\n}\n\n/* Episodes / streams panel */\n#app [class*=\"metadetails-content\"] [class*=\"videos-list-container\"],\n#app [class*=\"metadetails-content\"] [class*=\"streams-list-container\"] {\n    flex: 0 0 clamp(28rem, 31vw, 42rem) !important;\n    width: clamp(28rem, 31vw, 42rem);\n    margin: 0.75rem var(--dx-gutter) 1.5rem 0;\n    border-radius: var(--dx-radius-l);\n    background: rgba(19, 19, 23, 0.82);\n    border: 1px solid var(--dx-line);\n    backdrop-filter: blur(24px) saturate(140%);\n    box-shadow: var(--dx-shadow-2);\n    animation: dx-slide-in 0.5s var(--dx-ease-out) both;\n}\n\n@keyframes dx-slide-in {\n    from { opacity: 0; transform: translateX(24px); }\n    to { opacity: 1; transform: none; }\n}\n\n#app [class*=\"seasons-bar-container\"] {\n    padding: 0.5rem 0.75rem;\n    border-bottom: 1px solid var(--dx-line);\n}\n\n#app [class*=\"seasons-bar-container\"] [class*=\"button-container\"] {\n    border-radius: var(--dx-radius);\n}\n\n#app [class*=\"seasons-bar-container\"] [class*=\"button-container\"]:hover,\n#app [class*=\"seasons-bar-container\"] [class*=\"button-container\"]:focus-visible {\n    background: rgba(255, 255, 255, 0.07);\n}\n\n#app [class*=\"seasons-popup-label-container\"] [class*=\"button-container\"] {\n    background: rgba(255, 255, 255, 0.07);\n    border: 1px solid var(--dx-line);\n    font-weight: 700;\n}\n\n#app [class*=\"videos-list-container\"] [class*=\"search-bar-container\"] {\n    margin: 0.75rem;\n    border-radius: var(--dx-radius);\n    background: rgba(255, 255, 255, 0.05);\n    border: 1px solid var(--dx-line);\n}\n\n#app [class*=\"video-container\"] {\n    margin: 0 0.5rem;\n    border-radius: var(--dx-radius);\n    transition: background-color 0.2s;\n}\n\n#app [class*=\"video-container\"]:hover,\n#app [class*=\"video-container\"]:focus-visible {\n    background: rgba(255, 255, 255, 0.06);\n}\n\n#app [class*=\"video-container\"][class*=\"selected\"] {\n    background: rgba(255, 255, 255, 0.09);\n    box-shadow: inset 3px 0 0 var(--dx-accent);\n}\n\n#app [class*=\"video-container\"] [class*=\"thumbnail-container\"] {\n    border-radius: var(--dx-radius-s);\n    overflow: hidden;\n}\n\n#app [class*=\"video-container\"] [class*=\"title-container\"] {\n    font-weight: 600;\n    color: var(--dx-text);\n}\n\n#app [class*=\"video-container\"] [class*=\"released-container\"] {\n    color: var(--dx-text-3);\n}\n\n#app [class*=\"video-container\"] [class*=\"upcoming-watched-container\"] > * {\n    border-radius: var(--dx-radius-s);\n}\n\n#app [class*=\"video-container\"] [class*=\"watched-container\"] {\n    background: rgba(70, 211, 105, 0.15);\n    color: #46d369;\n}\n\n#app [class*=\"streams-list-container\"] [class*=\"select-choices-wrapper\"] {\n    padding: 0.5rem 0.75rem;\n    border-bottom: 1px solid var(--dx-line);\n}\n\n#app [class*=\"streams-list-container\"] [class*=\"stream-container\"] {\n    margin: 0.2rem 0.5rem;\n    border-radius: var(--dx-radius);\n    transition: background-color 0.2s, transform 0.2s var(--dx-ease-out);\n}\n\n#app [class*=\"streams-list-container\"] [class*=\"stream-container\"]:hover,\n#app [class*=\"streams-list-container\"] [class*=\"stream-container\"]:focus-visible {\n    background: rgba(255, 255, 255, 0.07);\n    transform: translateX(3px);\n}\n\n/* A stream's right-click menu lives inside its card: lift that card above the ones after it,\n   otherwise they paint over the menu */\n#app [class*=\"streams-list-container\"] [class*=\"stream-container\"]:has([class*=\"menu-container\"]) {\n    position: relative;\n    z-index: 40;\n    transform: none;\n}\n\n#app [class*=\"streams-list-container\"] [class*=\"stream-container\"] [class*=\"menu-container\"] {\n    z-index: 41;\n}\n\n#app [class*=\"streams-list-container\"] [class*=\"streams-container\"] > [class*=\"stream-container\"] {\n    align-self: stretch;\n    width: auto !important;\n    padding: 0.8rem 1rem;\n}\n\n#app [class*=\"streams-list-container\"] [class*=\"stream-container\"] [class*=\"info-container\"] {\n    width: 8.5rem;\n}\n\n#app [class*=\"streams-list-container\"] [class*=\"stream-container\"] [class*=\"description-container\"] {\n    max-width: none !important;\n    flex: 1 1 0 !important;\n    white-space: pre-wrap !important;\n    overflow-wrap: anywhere;\n    max-height: none !important;\n    font-size: 0.85rem;\n    line-height: 1.45;\n}\n\n#app [class*=\"streams-list-container\"] [class*=\"addon-name\"] {\n    font-weight: 700;\n    color: var(--dx-text);\n}\n\n#app [class*=\"streams-list-container\"] [class*=\"description-container\"] {\n    color: var(--dx-text-2);\n}\n\n/* =====================================================================\n   9. DISCOVER / LIBRARY / SEARCH / CALENDAR\n   ===================================================================== */\n\n#app [class*=\"discover-content\"],\n#app [class*=\"library-content\"],\n#app [class*=\"search-content\"] {\n    padding-top: 0.75rem;\n}\n\n#app [class*=\"search-content\"] {\n    padding-left: 0 !important;\n    padding-right: 0 !important;\n}\n\n#app [class*=\"discover-content\"] [class*=\"catalog-container\"] {\n    padding-left: calc(var(--dx-gutter) - 0.35rem);\n}\n\n#app [class*=\"library-content\"] {\n    padding-left: calc(var(--dx-gutter) - 0.35rem);\n    padding-right: calc(var(--dx-gutter) - 0.35rem);\n}\n\n#app [class*=\"selectable-inputs-container\"] {\n    gap: 0.6rem;\n    padding: 0 0.35rem 0.75rem;\n}\n\n/* Dropdowns / filters / chips */\n#app [class*=\"multiselect-menu\"] > [class*=\"button-container\"],\n#app [class*=\"select-input\"] > [class*=\"button-container\"],\n#app [class*=\"filter-button\"],\n#app [class*=\"selectable-inputs\"] [class*=\"button-container\"] {\n    height: 2.5rem;\n    border-radius: var(--dx-radius);\n    background: var(--dx-surface);\n    border: 1px solid var(--dx-line);\n    transition: background-color 0.2s, border-color 0.2s;\n}\n\n#app [class*=\"multiselect-menu\"] > [class*=\"button-container\"]:hover,\n#app [class*=\"filter-button\"]:hover,\n#app [class*=\"multiselect-menu\"] > [class*=\"button-container\"]:focus-visible,\n#app [class*=\"filter-button\"]:focus-visible {\n    background: var(--dx-surface-2);\n    border-color: var(--dx-line-strong);\n}\n\n#app [class*=\"multiselect-menu\"] [class*=\"text\"] {\n    font-size: 0.9rem;\n    font-weight: 600;\n}\n\n#app [class*=\"chips\"] [class*=\"chip\"] {\n    height: 2.2rem;\n    padding: 0 1rem;\n    border-radius: 999px;\n    background: var(--dx-surface);\n    border: 1px solid var(--dx-line);\n    font-size: 0.85rem;\n    font-weight: 600;\n    color: var(--dx-text-2);\n    transition: background-color 0.2s, color 0.2s, border-color 0.2s;\n}\n\n#app [class*=\"chips\"] [class*=\"chip\"]:hover,\n#app [class*=\"chips\"] [class*=\"chip\"]:focus-visible {\n    color: var(--dx-text);\n    border-color: var(--dx-line-strong);\n}\n\n#app [class*=\"chips\"] [class*=\"chip\"][class*=\"active\"] {\n    background: #fff;\n    border-color: #fff;\n    color: #000;\n}\n\n/* Grids */\n#app [class*=\"discover-content\"] [class*=\"meta-items-container\"],\n#app [class*=\"library-content\"] [class*=\"meta-items-container\"] {\n    grid-template-columns: repeat(auto-fill, minmax(clamp(9.5rem, 11vw, 13rem), 1fr)) !important;\n    gap: 0.35rem 0;\n    padding-bottom: 3rem;\n}\n\n/* Discover side preview */\n#app [class*=\"discover-content\"] > [class*=\"meta-preview-container\"] {\n    margin: 0 var(--dx-gutter) 1.25rem 0.75rem;\n    border-radius: var(--dx-radius-l);\n    background: var(--dx-bg-raised);\n    border: 1px solid var(--dx-line);\n    overflow: hidden;\n    box-shadow: var(--dx-shadow-2);\n}\n\n#app [class*=\"discover-content\"] > [class*=\"meta-preview-container\"] [class*=\"background-image-layer\"] img {\n    opacity: 0.55;\n    filter: none;\n}\n\n#app [class*=\"discover-content\"] > [class*=\"meta-preview-container\"] [class*=\"background-image-layer\"]::after {\n    content: \"\";\n    position: absolute;\n    inset: 0;\n    background: linear-gradient(0deg, var(--dx-bg-raised) 20%, rgba(19, 19, 23, 0.55) 60%, rgba(19, 19, 23, 0.3) 100%);\n}\n\n/* Empty / message states */\n#app [class*=\"message-container\"],\n#app [class*=\"placeholder-label\"] {\n    color: var(--dx-text-3);\n}\n\n/* Calendar */\n#app [class*=\"calendar\"] [class*=\"selector\"] {\n    gap: 1rem;\n}\n\n#app [class*=\"calendar\"] [class*=\"selector\"] [class*=\"button-container\"] {\n    border-radius: var(--dx-radius);\n    background: var(--dx-surface);\n    border: 1px solid var(--dx-line);\n}\n\n#app [class*=\"calendar\"] [class*=\"cell\"] {\n    border-radius: var(--dx-radius);\n    background: var(--dx-bg-raised);\n    border: 1px solid var(--dx-line);\n    transition: background-color 0.2s, border-color 0.2s;\n}\n\n#app [class*=\"calendar\"] [class*=\"cell\"]:hover,\n#app [class*=\"calendar\"] [class*=\"cell\"]:focus-visible {\n    background: var(--dx-surface);\n    border-color: var(--dx-line-strong);\n}\n\n#app [class*=\"calendar\"] [class*=\"cell\"][class*=\"today\"] {\n    border-color: var(--dx-accent);\n    box-shadow: inset 0 0 0 1px var(--dx-accent);\n}\n\n#app [class*=\"calendar\"] [class*=\"cell\"][class*=\"today\"] [class*=\"day\"] {\n    color: #fff;\n    font-weight: 800;\n}\n\n#app [class*=\"calendar\"] [class*=\"list-\"] [class*=\"item-\"] {\n    border-radius: var(--dx-radius);\n}\n\n#app [class*=\"calendar\"] [class*=\"episode-\"] {\n    border-radius: var(--dx-radius);\n    transition: background-color 0.2s;\n}\n\n#app [class*=\"calendar\"] [class*=\"episode-\"]:hover,\n#app [class*=\"calendar\"] [class*=\"episode-\"]:focus-visible {\n    background: rgba(255, 255, 255, 0.06);\n}\n\n#app [class*=\"calendar\"] [class*=\"artwork-container\"] {\n    border-radius: var(--dx-radius-s);\n    overflow: hidden;\n}\n\n/* =====================================================================\n   10. ADDONS + SETTINGS\n   ===================================================================== */\n\n#app [class*=\"addons-content\"] {\n    padding: 0.75rem calc(var(--dx-gutter) - 0.35rem) 0;\n}\n\n#app [class*=\"addons-content\"] [class*=\"add-button-container\"] {\n    height: 2.5rem;\n    padding: 0 1.1rem;\n    border-radius: var(--dx-radius);\n    background: var(--dx-accent);\n    transition: background-color 0.2s;\n}\n\n#app [class*=\"addons-content\"] [class*=\"add-button-container\"]:hover,\n#app [class*=\"addons-content\"] [class*=\"add-button-container\"]:focus-visible {\n    background: var(--dx-accent-hover);\n}\n\n#app [class*=\"addons-content\"] [class*=\"add-button-container\"] * {\n    color: #fff !important;\n    font-weight: 700;\n}\n\n#app [class*=\"addons-content\"] label[class*=\"search-bar-container\"] {\n    height: 2.5rem;\n    border-radius: var(--dx-radius);\n    background: var(--dx-surface);\n    border: 1px solid var(--dx-line);\n}\n\n#app [class*=\"addons-list-container\"] {\n    gap: 0.75rem;\n    padding-bottom: 2rem;\n}\n\n#app [class*=\"addons-list-container\"] [class*=\"addon-container\"] {\n    margin: 0 0 0.75rem 0;\n    padding: 1.1rem 1.25rem;\n    border-radius: var(--dx-radius-l);\n    background: var(--dx-bg-raised);\n    border: 1px solid var(--dx-line);\n    transition: background-color 0.25s, border-color 0.25s, transform 0.25s var(--dx-ease-out);\n}\n\n#app [class*=\"addons-list-container\"] [class*=\"addon-container\"]:hover,\n#app [class*=\"addons-list-container\"] [class*=\"addon-container\"]:focus-visible {\n    background: var(--dx-surface);\n    border-color: var(--dx-line-strong);\n}\n\n#app [class*=\"addon-container\"] [class*=\"logo-container\"] {\n    border-radius: var(--dx-radius);\n    background: var(--dx-surface-2);\n    overflow: hidden;\n}\n\n#app [class*=\"addon-container\"] [class*=\"name-container\"] {\n    font-weight: 700;\n}\n\n#app [class*=\"addon-container\"] [class*=\"version-container\"],\n#app [class*=\"addon-container\"] [class*=\"types-container\"] {\n    color: var(--dx-text-3);\n}\n\n#app [class*=\"addon-container\"] [class*=\"description-container\"] {\n    color: var(--dx-text-2);\n}\n\n/* Install / uninstall / configure / share */\n#app [class*=\"install-button-container\"],\n#app [class*=\"configure-button-container\"] {\n    border-radius: var(--dx-radius) !important;\n    background: var(--dx-accent) !important;\n    border: 0 !important;\n    transition: background-color 0.2s, opacity 0.2s;\n}\n\n#app [class*=\"install-button-container\"]:hover,\n#app [class*=\"configure-button-container\"]:hover,\n#app [class*=\"install-button-container\"]:focus-visible,\n#app [class*=\"configure-button-container\"]:focus-visible {\n    background: var(--dx-accent-hover) !important;\n}\n\n#app [class*=\"install-button-container\"] *,\n#app [class*=\"configure-button-container\"] * {\n    color: #fff !important;\n}\n\n#app [class*=\"uninstall-button-container\"],\n#app [class*=\"share-button-container\"] {\n    border-radius: var(--dx-radius) !important;\n    background: var(--dx-surface-2) !important;\n    border: 1px solid var(--dx-line) !important;\n    outline: none !important;\n}\n\n#app [class*=\"uninstall-button-container\"]:hover,\n#app [class*=\"share-button-container\"]:hover,\n#app [class*=\"uninstall-button-container\"]:focus-visible,\n#app [class*=\"share-button-container\"]:focus-visible {\n    background: var(--dx-surface-3) !important;\n}\n\n#app [class*=\"uninstall-button-container\"] *,\n#app [class*=\"share-button-container\"] * {\n    color: var(--dx-text) !important;\n}\n\n/* Settings */\n#app [class*=\"settings-content\"] {\n    padding: 0.75rem var(--dx-gutter) 0;\n    gap: 2rem;\n}\n\n#app [class*=\"settings-content\"] > [class*=\"menu-\"] {\n    padding: 0.5rem;\n    border-radius: var(--dx-radius-l);\n    background: var(--dx-bg-raised);\n    border: 1px solid var(--dx-line);\n    height: fit-content;\n    max-height: 100%;\n}\n\n#app [class*=\"settings-content\"] > [class*=\"menu-\"] > [class*=\"button\"],\n#app [class*=\"settings-content\"] > [class*=\"menu-\"] > div > [class*=\"button\"] {\n    height: 2.75rem;\n    margin: 0.1rem 0;\n    padding: 0 1rem;\n    border-radius: var(--dx-radius);\n    font-weight: 600;\n    color: var(--dx-text-2);\n    opacity: 1;\n    transition: background-color 0.2s, color 0.2s;\n}\n\n#app [class*=\"settings-content\"] > [class*=\"menu-\"] [class*=\"button\"]:hover,\n#app [class*=\"settings-content\"] > [class*=\"menu-\"] [class*=\"button\"]:focus-visible {\n    background: rgba(255, 255, 255, 0.06);\n    color: var(--dx-text);\n}\n\n#app [class*=\"settings-content\"] > [class*=\"menu-\"] [class*=\"button\"][class*=\"selected\"] {\n    background: rgba(255, 255, 255, 0.1);\n    color: #fff;\n    box-shadow: inset 3px 0 0 var(--dx-accent);\n}\n\n#app [class*=\"settings-content\"] [class*=\"section-\"] {\n    border-bottom: 1px solid var(--dx-line);\n}\n\n#app [class*=\"settings-content\"] [class*=\"heading-\"] {\n    font-weight: 700;\n}\n\n/* Sections use the room there is (Stremio caps them at ~490px, which left half the page empty),\n   and every control sits on the right edge: toggles used to float in the middle of a centred box,\n   out of line with the dropdowns and buttons above and below them */\n#app [class*=\"settings-content\"] [class*=\"sections-container\"] > [class*=\"section-\"] {\n    max-width: 46rem;\n}\n\n#app [class*=\"settings-content\"] [class*=\"option-\"] > [class*=\"content-\"] {\n    justify-content: flex-end;\n}\n\n/* Each section's title, set like the rest of dx.bi's headings (it was a thin, light weight) */\n#app [class*=\"settings-content\"] [class*=\"sections-container\"] > [class*=\"section-\"] > [class*=\"label-\"] {\n    font-size: 1.6rem;\n    font-weight: 700;\n    letter-spacing: -0.01em;\n    color: var(--dx-text);\n}\n\n/* The app's notes under its own options */\n#app [class*=\"settings-content\"] .dxbi-note {\n    margin: -0.2rem 0 1rem;\n    font-size: 0.85rem;\n    line-height: 1.55;\n    color: var(--dx-text-3);\n}\n\n#app [class*=\"settings-content\"] .dxbi-note b {\n    color: var(--dx-text-2);\n    font-weight: 600;\n}\n\n/* App, build and server versions under the menu: small print, not menu-sized text */\n#app [class*=\"settings-content\"] > [class*=\"menu-\"] [class*=\"version-label\"] {\n    padding: 0.15rem 1rem;\n    font-size: 0.75rem;\n    line-height: 1.4;\n    color: var(--dx-text-3);\n}\n\n#app [class*=\"settings-content\"] > [class*=\"menu-\"] [class*=\"spacing\"] {\n    margin-top: 0.5rem;\n    border-top: 1px solid var(--dx-line);\n}\n\n#app [class*=\"settings-content\"] [class*=\"option-\"] [class*=\"content-\"] [class*=\"button-container\"],\n#app [class*=\"settings-content\"] [class*=\"multiselect-menu\"] > [class*=\"button-container\"] {\n    border-radius: var(--dx-radius);\n}\n\n#app [class*=\"settings-content\"] [class*=\"user-info-content\"] [class*=\"avatar\"],\n#app [class*=\"settings-content\"] [class*=\"user-info-content\"] img {\n    border-radius: var(--dx-radius) !important;\n}\n\n/* Toggles and checkboxes */\n#app [class*=\"toggle-container\"] [class*=\"toggle\"] {\n    background: var(--dx-surface-3);\n}\n\n#app [class*=\"toggle-container\"].checked [class*=\"toggle\"],\n#app .checked > [class*=\"toggle\"] {\n    background: var(--dx-accent) !important;\n}\n\n#app [class*=\"checkbox-container\"].checked [class*=\"checkbox\"],\n#app [class*=\"checkbox\"].checked {\n    background: var(--dx-accent) !important;\n    border-color: var(--dx-accent) !important;\n}\n\n/* Keyboard: a selected switch or choice glows softly and grows a touch (they have no hover look\n   to borrow) */\n#app [class*=\"toggle-container\"]:focus-visible,\n#app [class*=\"radio-container\"]:focus-visible,\n#app [class*=\"checkbox-container\"]:focus-visible {\n    filter: drop-shadow(0 0 8px rgba(255, 255, 255, 0.5));\n    transform: scale(1.08);\n    transition: transform 0.2s var(--dx-ease-out), filter 0.2s;\n}\n\n/* Text inputs */\n#app input[class*=\"text-input\"],\n#app [class*=\"text-input\"] input {\n    border-radius: var(--dx-radius);\n}\n\n/* =====================================================================\n   11. POPUPS, MENUS, MODALS, TOASTS, TOOLTIPS\n   ===================================================================== */\n\n#app [class*=\"menu-container\"][class*=\"menu-direction\"]:not([class*=\"context-menu\"]),\n#app [class*=\"nav-menu-container\"] {\n    border-radius: var(--dx-radius-l) !important;\n    background: rgba(22, 22, 27, 0.97) !important;\n    border: 1px solid var(--dx-line-strong) !important;\n    box-shadow: var(--dx-shadow-2) !important;\n    backdrop-filter: blur(20px);\n    overflow: hidden;\n}\n\n/* Animate the menu's content, never the container: other plugins hide containers with inline opacity */\n#app [class*=\"menu-container\"][class*=\"menu-direction\"] > * {\n    animation: dx-pop 0.18s var(--dx-ease-out) both;\n}\n\n@keyframes dx-pop {\n    from { opacity: 0; transform: translateY(-4px) scale(0.98); }\n    to { opacity: 1; transform: none; }\n}\n\n#app [class*=\"nav-menu-container\"] [class*=\"nav-menu-option-container\"],\n#app [class*=\"menu-container\"] [class*=\"option-container\"] {\n    border-radius: var(--dx-radius);\n    transition: background-color 0.15s;\n}\n\n#app [class*=\"nav-menu-container\"] [class*=\"nav-menu-option-container\"]:hover,\n#app [class*=\"menu-container\"] [class*=\"option-container\"]:hover,\n#app [class*=\"nav-menu-container\"] [class*=\"nav-menu-option-container\"]:focus-visible,\n#app [class*=\"menu-container\"] [class*=\"option-container\"]:focus-visible {\n    background: rgba(255, 255, 255, 0.08) !important;\n}\n\n#app [class*=\"menu-container\"] [class*=\"option-container\"][class*=\"selected\"] {\n    background: rgba(255, 255, 255, 0.1) !important;\n}\n\n#app [class*=\"nav-menu-container\"] [class*=\"nav-menu-section\"] {\n    border-color: var(--dx-line) !important;\n}\n\n#app [class*=\"modal-container\"] {\n    background: rgba(0, 0, 0, 0.7);\n    backdrop-filter: blur(6px);\n    animation: dx-fade 0.2s both;\n}\n\n#app [class*=\"modal-dialog-container\"] {\n    border-radius: var(--dx-radius-l) !important;\n    background: var(--dx-surface) !important;\n    border: 1px solid var(--dx-line) !important;\n    box-shadow: var(--dx-shadow-2) !important;\n}\n\n/* The content sits inside the dialog: one card only, not a second inset one */\n#app [class*=\"modal-dialog-container\"] [class*=\"modal-dialog-content\"] {\n    border-radius: 0 !important;\n    background: transparent !important;\n    border: 0 !important;\n    box-shadow: none !important;\n}\n\n#app [class*=\"modal-dialog-container\"] {\n    animation: dx-pop 0.25s var(--dx-ease-out) both;\n}\n\n#app [class*=\"modal-dialog-container\"] [class*=\"action-button\"],\n#app [class*=\"modal-dialog-container\"] [class*=\"button-container\"][class*=\"action\"] {\n    border-radius: var(--dx-radius) !important;\n}\n\n#app [class*=\"toasts-container\"] [class*=\"toast-item-container\"] {\n    border-radius: var(--dx-radius) !important;\n    background: var(--dx-surface-2) !important;\n    border: 1px solid var(--dx-line) !important;\n    border-left: 3px solid var(--dx-accent) !important;\n    box-shadow: var(--dx-shadow-2) !important;\n    animation: dx-slide-in 0.35s var(--dx-ease-out) both;\n}\n\n#app [class*=\"toasts-container\"] [class*=\"toast-item-container\"][class*=\"success\"] {\n    border-left-color: #46d369 !important;\n}\n\n#app [class*=\"toasts-container\"] [class*=\"toast-item-container\"][class*=\"error\"] {\n    border-left-color: #ff5a5f !important;\n}\n\n#app [class*=\"tooltip-container\"] {\n    border-radius: var(--dx-radius-s) !important;\n    background: #fff !important;\n    color: #000 !important;\n    font-weight: 600;\n    font-size: 0.8rem;\n}\n\n/* =====================================================================\n   12. PLAYER — Netflix-style controls and panels\n   ===================================================================== */\n\n/* Top bar: just a large back arrow (title moves to the bottom when the plugin is on) */\n/* Stremio 6.2 has its own player clock (Settings, Player, \"Show clock\"): with dx.bi's clock on too,\n   two clocks stacked in the corner. dx.bi's also says when the video ends, so Stremio's steps aside */\n#app [class*=\"player-container\"]:has(.dx-clock) [class*=\"player-clock-\"] {\n    display: none !important;\n}\n\n#app [class*=\"player-container\"] [class*=\"nav-bar-layer\"] {\n    background: linear-gradient(180deg, rgba(0, 0, 0, 0.7) 0%, transparent 100%) !important;\n    height: 7rem;\n}\n\n#app [class*=\"player-container\"] [class*=\"player-nav\"] {\n    padding: 1.5rem var(--dx-gutter) 0 calc(var(--dx-gutter) - 0.75rem) !important;\n    align-items: center;\n}\n\n#app [class*=\"player-container\"] [class*=\"player-nav\"] [class*=\"player-button\"] {\n    width: 3.25rem;\n    height: 3.25rem;\n    border-radius: 50%;\n    background: transparent !important;\n    transition: transform 0.2s var(--dx-ease-out);\n}\n\n#app [class*=\"player-container\"] [class*=\"player-nav\"] [class*=\"player-button\"]:hover,\n#app [class*=\"player-container\"] [class*=\"player-nav\"] [class*=\"player-button\"]:focus-visible {\n    transform: scale(1.15);\n}\n\n/* Some Windows installs drew the back arrow unsized: a black chevron across the whole video that\n   sent every click back to the streams list. Keep top-bar icons small and click-through always. */\n#app [class*=\"player-container\"] [class*=\"nav-bar-layer\"] svg {\n    max-width: 3rem !important;\n    max-height: 3rem !important;\n    pointer-events: none !important;\n}\n\n#app [class*=\"player-container\"] [class*=\"player-nav\"] [class*=\"player-button\"] svg {\n    width: 2.1rem;\n    height: 2.1rem;\n    color: #fff;\n}\n\n#app [class*=\"player-container\"] [class*=\"player-title\"] {\n    font-size: 1.15rem;\n    font-weight: 600;\n    color: var(--dx-text-2);\n}\n\nbody[data-dx-ptitle] #app [class*=\"player-container\"] [class*=\"player-title-container\"],\nbody[data-dx-ptitle] #app [class*=\"player-container\"] [class*=\"nav-bar-layer\"] > [class^=\"title-\"] {\n    visibility: hidden;\n}\n\n/* Bottom bar */\n#app [class*=\"player-container\"] [class*=\"control-bar-layer\"] {\n    padding: 5rem var(--dx-gutter) 1.4rem !important;\n    background: linear-gradient(0deg, rgba(0, 0, 0, 0.85) 0%, rgba(0, 0, 0, 0.5) 45%, transparent 100%) !important;\n}\n\n#app [class*=\"player-container\"] [class*=\"control-bar-layer\"] [class*=\"seek-bar-container\"] {\n    height: 2.25rem;\n    gap: 1rem;\n}\n\n#app [class*=\"player-container\"] [class*=\"seek-bar-container\"] [class*=\"label\"] {\n    font-size: 0.95rem;\n    font-weight: 600;\n    font-variant-numeric: tabular-nums;\n    color: var(--dx-text);\n    opacity: 1;\n}\n\n#app [class*=\"player-container\"] [class*=\"seek-bar-container\"] > [class*=\"button-container\"] {\n    background: transparent !important;\n    padding: 0 0.25rem;\n}\n\n#app [class*=\"slider-container\"] [class*=\"track\"] {\n    border-radius: 999px;\n    background: rgba(255, 255, 255, 0.25) !important;\n}\n\n#app [class*=\"slider-container\"] [class*=\"track-before\"] {\n    background: rgba(255, 255, 255, 0.45) !important;\n}\n\n#app [class*=\"slider-container\"] [class*=\"track-after\"] {\n    background: var(--dx-accent) !important;\n}\n\n#app [class*=\"slider-container\"] [class*=\"thumb\"] {\n    background: var(--dx-accent) !important;\n    box-shadow: none !important;\n    transition: transform 0.15s var(--dx-ease-out);\n    transform-origin: center;\n}\n\n#app [class*=\"player-container\"] [class*=\"seek-bar-container\"] [class*=\"slider-container\"] {\n    --track-size: calc(4px + 3px * var(--dx-seek-hot, 0));\n    --thumb-size: 16px;\n}\n\n#app [class*=\"player-container\"] [class*=\"seek-bar-container\"]:hover,\n#app [class*=\"player-container\"] [class*=\"seek-bar-container\"]:focus-visible {\n    --dx-seek-hot: 1;\n}\n\n/* Stremio centres the knob with translateX(-50%) — keep that, only add the scale */\n#app [class*=\"player-container\"] [class*=\"seek-bar-container\"] [class*=\"thumb\"] {\n    transform: translateX(-50%) scale(calc(1.15 * var(--dx-seek-hot, 0)));\n}\n\nhtml[class*=\"active-slider-within\"] #app [class*=\"player-container\"] [class*=\"seek-bar-container\"] [class*=\"thumb\"] {\n    transform: translateX(-50%) scale(1.15);\n}\n\n/* Button row */\n#app [class*=\"player-container\"] [class*=\"control-bar-buttons-container\"] {\n    position: relative;\n    gap: 0.35rem;\n    margin-top: 0.35rem;\n    border-radius: 0 !important;\n    background: transparent !important;\n    transform: none !important;\n}\n\n#app [class*=\"player-container\"] [class*=\"control-bar-buttons-container\"] > * {\n    order: 3;\n}\n\n#app [class*=\"player-container\"] [class*=\"control-bar-buttons-container\"] > [class*=\"control-bar-button-\"]:first-child {\n    order: 0;\n}\n\n#app [class*=\"player-container\"] [class*=\"control-bar-buttons-container\"] > .dx-seek-back {\n    order: 1;\n}\n\n#app [class*=\"player-container\"] [class*=\"control-bar-buttons-container\"] > .dx-seek-fwd {\n    order: 2;\n}\n\n#app [class*=\"player-container\"] [class*=\"control-bar-buttons-menu-container\"] {\n    gap: 0.35rem;\n    border-radius: 0 !important;\n    background: transparent !important;\n}\n\n/* Narrow windows: Stremio folds these buttons into a pop-up behind \"⋯\", which needs its panel */\n@media only screen and (max-width: 640px) {\n    #app [class*=\"player-container\"] [class*=\"control-bar-buttons-menu-container\"] {\n        background: rgb(22, 22, 27) !important;\n        border-radius: 12px !important;\n    }\n}\n\n#app [class*=\"player-container\"] [class*=\"control-bar-button-\"],\n#app [class*=\"player-container\"] [class*=\"control-bar-buttons-menu-button\"],\n#app [class*=\"player-container\"] .dxp-player-btn,\n.dx-seek {\n    width: 3.5rem !important;\n    height: 3.5rem !important;\n    border-radius: 50% !important;\n    background: transparent !important;\n    transform: none !important;\n}\n\n#app [class*=\"player-container\"] [class*=\"control-bar-button-\"] svg,\n#app [class*=\"player-container\"] [class*=\"control-bar-buttons-menu-button\"] svg,\n#app [class*=\"player-container\"] .dxp-player-btn svg,\n.dx-seek svg {\n    width: 2.15rem !important;\n    height: 2.15rem !important;\n    color: #fff;\n    opacity: 1 !important;\n    transform: scale(var(--dx-btn-scale, 1));\n    transition: transform 0.18s var(--dx-ease-out);\n}\n\n#app [class*=\"player-container\"] [class*=\"control-bar-button-\"]:hover:not(.disabled),\n#app [class*=\"player-container\"] [class*=\"control-bar-buttons-menu-button\"]:hover,\n.dx-seek:hover,\n#app [class*=\"player-container\"] [class*=\"control-bar-button-\"]:focus-visible,\n#app [class*=\"player-container\"] [class*=\"control-bar-buttons-menu-button\"]:focus-visible,\n#app [class*=\"player-container\"] .dxp-player-btn:hover,\n#app [class*=\"player-container\"] .dxp-player-btn:focus-visible,\n.dx-seek:focus-visible {\n    --dx-btn-scale: 1.22;\n}\n\n#app [class*=\"player-container\"] [class*=\"control-bar-button-\"].disabled svg {\n    opacity: 0.3 !important;\n}\n\n#app [class*=\"player-container\"] [class*=\"control-bar-button-\"].active svg,\n#app [class*=\"player-container\"] [class*=\"control-bar-button-\"][class*=\"active\"] svg {\n    color: #fff;\n    filter: drop-shadow(0 0 6px rgba(255, 255, 255, 0.5));\n}\n\n.dx-seek {\n    position: relative;\n    display: inline-flex;\n    align-items: center;\n    justify-content: center;\n    color: #fff;\n    cursor: pointer;\n}\n\n/* Volume: slider slides out when you point at the speaker */\n#app [class*=\"player-container\"] [class*=\"control-bar-buttons-container\"] > [class*=\"volume-slider\"] {\n    flex: 0 0 0 !important;\n    width: 0;\n    margin: 0 !important;\n    opacity: 0;\n    --track-size: 4px;\n    --thumb-size: 14px;\n    transition: flex-basis 0.3s var(--dx-ease-out), opacity 0.2s, margin 0.3s;\n}\n\n#app [class*=\"player-container\"] [class*=\"control-bar-button-\"]:hover + [class*=\"volume-slider\"],\n#app [class*=\"player-container\"] [class*=\"control-bar-buttons-container\"] > [class*=\"volume-slider\"]:hover,\nhtml[class*=\"active-slider-within\"] #app [class*=\"player-container\"] [class*=\"control-bar-buttons-container\"] > [class*=\"volume-slider\"],\n#app [class*=\"player-container\"] [class*=\"control-bar-button-\"]:focus-visible + [class*=\"volume-slider\"],\n#app [class*=\"player-container\"] [class*=\"control-bar-buttons-container\"] > [class*=\"volume-slider\"]:focus-visible {\n    flex-basis: 8rem !important;\n    margin: 0 0.75rem 0 0.25rem !important;\n    opacity: 1;\n}\n\n/* Title in the bar (plugin): in the free space between the left and right buttons. It shortens\n   with \"…\" as the space shrinks (episode name first) and steps aside when there's no room left. */\n#app [class*=\"player-container\"] [class*=\"control-bar-buttons-container\"] > [class*=\"spacing\"] {\n    min-width: 0;\n    display: flex;\n    align-items: center;\n    justify-content: center;\n    overflow: hidden;\n    container-type: inline-size;\n}\n\n.dx-player-title {\n    display: flex;\n    align-items: baseline;\n    justify-content: center;\n    gap: 0.6rem;\n    min-width: 0;\n    max-width: 100%;\n    padding: 0 1rem;\n    box-sizing: border-box;\n    white-space: nowrap;\n    pointer-events: none;\n}\n\n.dx-player-title b {\n    flex: 0 1 auto;\n    min-width: 0;\n    font-size: 1.2rem;\n    font-weight: 700;\n    color: #fff;\n    overflow: hidden;\n    text-overflow: ellipsis;\n}\n\n.dx-player-title span {\n    flex: 0 1000 auto;\n    min-width: 0;\n    font-size: 1.05rem;\n    font-weight: 500;\n    color: var(--dx-text-2);\n    overflow: hidden;\n    text-overflow: ellipsis;\n}\n\n@container (max-width: 180px) {\n    .dx-player-title {\n        display: none;\n    }\n}\n\n/* Play / pause / seek feedback in the centre */\n.dx-player-flash {\n    position: absolute;\n    z-index: 5;\n    left: 50%;\n    top: 50%;\n    width: 6rem;\n    height: 6rem;\n    margin: -3rem 0 0 -3rem;\n    display: flex;\n    align-items: center;\n    justify-content: center;\n    border-radius: 50%;\n    background: rgba(0, 0, 0, 0.45);\n    color: #fff;\n    pointer-events: none;\n    opacity: 0;\n}\n\n.dx-player-flash svg {\n    width: 2.8rem;\n    height: 2.8rem;\n}\n\n.dx-player-flash b {\n    position: absolute;\n    bottom: -2rem;\n    font-size: 1rem;\n    font-weight: 700;\n    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.7);\n}\n\n.dx-player-flash.is-on {\n    animation: dx-flash 0.65s var(--dx-ease-out) both;\n}\n\n@keyframes dx-flash {\n    0% { opacity: 0; transform: scale(0.6); }\n    25% { opacity: 1; transform: scale(1); }\n    100% { opacity: 0; transform: scale(1.35); }\n}\n\n/* ---------- Panels (subtitles, audio, speed, info, more) ---------- */\n\n#app [class*=\"player-container\"] [class*=\"menu-layer\"] {\n    bottom: 7.5rem !important;\n    right: var(--dx-gutter) !important;\n    border-radius: 6px !important;\n    background: rgba(38, 38, 38, 0.97) !important;\n    border: 0 !important;\n    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.6) !important;\n    backdrop-filter: none !important;\n    overflow: hidden;\n    /* Must stay a transition: Stremio unmounts menus on transitionend */\n    transition: opacity 0.18s ease, transform 0.24s var(--dx-ease-out) !important;\n}\n\n#app [class*=\"player-container\"] [class*=\"menu-layer\"].fade-enter {\n    transform: translateY(10px);\n}\n\n#app [class*=\"player-container\"] [class*=\"menu-layer\"].fade-enter.fade-active {\n    transform: none;\n}\n\n#app [class*=\"player-container\"] [class*=\"menu-layer\"].fade-exit.fade-active {\n    transform: translateY(6px);\n}\n\n@keyframes dx-panel {\n    from { opacity: 0; transform: translateY(8px); }\n    to { opacity: 1; transform: none; }\n}\n\n/* Headings */\n#app [class*=\"player-container\"] [class*=\"menu-layer\"] [class*=\"languages-header\"],\n#app [class*=\"player-container\"] [class*=\"menu-layer\"] [class*=\"variants-header\"],\n#app [class*=\"player-container\"] [class*=\"menu-layer\"] [class*=\"settings-header\"],\n#app [class*=\"player-container\"] [class*=\"menu-layer\"] > [class^=\"title-\"],\n#app [class*=\"player-container\"] [class*=\"menu-layer\"] [class*=\"speed-title\"] {\n    padding: 1.35rem 1.5rem 0.75rem !important;\n    font-size: 1.3rem !important;\n    font-weight: 700 !important;\n    color: #fff !important;\n    opacity: 1 !important;\n    text-align: left !important;\n}\n\n/* Subtitles: three columns separated by hairlines */\n#app [class*=\"subtitles-menu-container\"] {\n    min-width: 0;\n}\n\n#app [class*=\"subtitles-menu-container\"] [class*=\"languages-container\"] {\n    width: 15rem;\n}\n\n#app [class*=\"subtitles-menu-container\"] [class*=\"variants-container\"] {\n    width: 17rem;\n}\n\n#app [class*=\"subtitles-menu-container\"] [class*=\"subtitles-settings-container\"] {\n    width: 15rem;\n    padding: 0 !important;\n}\n\n/* Short, Netflix-style column titles */\n#app [class*=\"player-container\"] [class*=\"menu-layer\"][class*=\"subtitles-menu-container\"] [class*=\"languages-header\"],\n#app [class*=\"player-container\"] [class*=\"menu-layer\"][class*=\"subtitles-menu-container\"] [class*=\"variants-header\"],\n#app [class*=\"player-container\"] [class*=\"menu-layer\"][class*=\"subtitles-menu-container\"] [class*=\"settings-header\"],\n#app [class*=\"player-container\"] [class*=\"menu-layer\"][class*=\"audio-menu-container\"] [class*=\"languages-header\"] {\n    font-size: 0 !important;\n}\n\n#app [class*=\"player-container\"] [class*=\"menu-layer\"][class*=\"subtitles-menu-container\"] [class*=\"languages-header\"]::after,\n#app [class*=\"player-container\"] [class*=\"menu-layer\"][class*=\"subtitles-menu-container\"] [class*=\"variants-header\"]::after,\n#app [class*=\"player-container\"] [class*=\"menu-layer\"][class*=\"subtitles-menu-container\"] [class*=\"settings-header\"]::after,\n#app [class*=\"player-container\"] [class*=\"menu-layer\"][class*=\"audio-menu-container\"] [class*=\"languages-header\"]::after {\n    font-size: 1.3rem;\n    font-weight: 700;\n}\n\n#app [class*=\"player-container\"] [class*=\"menu-layer\"][class*=\"subtitles-menu-container\"] [class*=\"languages-header\"]::after { content: \"Subtitles\"; }\n#app [class*=\"player-container\"] [class*=\"menu-layer\"][class*=\"subtitles-menu-container\"] [class*=\"variants-header\"]::after { content: \"Source\"; }\n#app [class*=\"player-container\"] [class*=\"menu-layer\"][class*=\"subtitles-menu-container\"] [class*=\"settings-header\"]::after { content: \"Adjust\"; }\n#app [class*=\"player-container\"] [class*=\"menu-layer\"][class*=\"audio-menu-container\"] [class*=\"languages-header\"]::after { content: \"Audio\"; }\n\n#app [class*=\"player-container\"] [class*=\"menu-layer\"] [class*=\"languages-header\"],\n#app [class*=\"player-container\"] [class*=\"menu-layer\"] [class*=\"variants-header\"],\n#app [class*=\"player-container\"] [class*=\"menu-layer\"] [class*=\"settings-header\"] {\n    white-space: nowrap;\n    overflow: hidden;\n    text-overflow: ellipsis;\n}\n\n#app [class*=\"subtitles-settings-container\"] [class*=\"stepper\"] {\n    width: 100%;\n    padding: 0 !important;\n}\n\n#app [class*=\"subtitles-settings-container\"] [class*=\"stepper\"] [class*=\"content\"] {\n    width: 100%;\n    justify-content: space-between;\n}\n\n#app [class*=\"subtitles-settings-container\"] [class*=\"stepper\"] [class*=\"value\"] {\n    white-space: nowrap;\n}\n\n#app [class*=\"subtitles-menu-container\"] > * {\n    border-right: 1px solid rgba(255, 255, 255, 0.08);\n}\n\n#app [class*=\"subtitles-menu-container\"] > *:last-child {\n    border-right: 0;\n}\n\n/* Option rows with a tick on the selected one */\n#app [class*=\"player-container\"] [class*=\"language-option\"],\n#app [class*=\"player-container\"] [class*=\"variant-option\"],\n#app [class*=\"player-container\"] [class*=\"menu-layer\"] [class*=\"option-container\"] {\n    position: relative;\n    min-height: 3rem;\n    margin: 0 !important;\n    padding: 0.55rem 1.5rem 0.55rem 3rem !important;\n    border-radius: 0 !important;\n    background: transparent !important;\n    box-shadow: none !important;\n    transition: background-color 0.15s;\n}\n\n#app [class*=\"player-container\"] [class*=\"language-option\"]:hover,\n#app [class*=\"player-container\"] [class*=\"variant-option\"]:hover,\n#app [class*=\"player-container\"] [class*=\"menu-layer\"] [class*=\"option-container\"]:hover,\n#app [class*=\"player-container\"] [class*=\"language-option\"]:focus-visible,\n#app [class*=\"player-container\"] [class*=\"variant-option\"]:focus-visible,\n#app [class*=\"player-container\"] [class*=\"menu-layer\"] [class*=\"option-container\"]:focus-visible {\n    background: rgba(255, 255, 255, 0.06) !important;\n}\n\n#app [class*=\"player-container\"] [class*=\"language-label\"],\n#app [class*=\"player-container\"] [class*=\"variant-label\"],\n#app [class*=\"player-container\"] [class*=\"menu-layer\"] [class*=\"option-container\"] [class*=\"label\"] {\n    font-size: 1.08rem !important;\n    font-weight: 500 !important;\n    color: var(--dx-text-2) !important;\n}\n\n#app [class*=\"player-container\"] [class*=\"variant-origin\"] {\n    font-size: 0.82rem;\n    color: var(--dx-text-3) !important;\n}\n\n#app [class*=\"player-container\"] [class*=\"language-option\"].selected [class*=\"language-label\"],\n#app [class*=\"player-container\"] [class*=\"variant-option\"].selected [class*=\"variant-label\"],\n#app [class*=\"player-container\"] [class*=\"menu-layer\"] [class*=\"option-container\"].selected [class*=\"label\"] {\n    color: #fff !important;\n    font-weight: 700 !important;\n}\n\n#app [class*=\"player-container\"] [class*=\"language-option\"].selected::before,\n#app [class*=\"player-container\"] [class*=\"variant-option\"].selected::before {\n    content: \"\";\n    position: absolute;\n    left: 1.2rem;\n    top: 50%;\n    width: 1.1rem;\n    height: 1.1rem;\n    margin-top: -0.55rem;\n    background: #fff;\n    -webkit-mask: url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M4 12.5l5 5L20 6.5' fill='none' stroke='black' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E\") center / contain no-repeat;\n    mask: url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M4 12.5l5 5L20 6.5' fill='none' stroke='black' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E\") center / contain no-repeat;\n}\n\n/* Stock \"selected\" dot is replaced by the tick */\n#app [class*=\"player-container\"] [class*=\"language-option\"] > [class*=\"icon\"],\n#app [class*=\"player-container\"] [class*=\"variant-option\"] > [class*=\"icon\"] {\n    display: none !important;\n}\n\n#app [class*=\"player-container\"] [class*=\"languages-list\"],\n#app [class*=\"player-container\"] [class*=\"variants-list\"] {\n    padding-bottom: 0.75rem;\n}\n\n/* Delay / size / position steppers */\n#app [class*=\"subtitles-settings-container\"] [class*=\"settings-list\"] {\n    padding: 0 1.5rem 1.25rem;\n    gap: 0.9rem;\n}\n\n#app [class*=\"player-container\"] [class*=\"stepper\"] [class*=\"header\"] {\n    font-size: 0.85rem;\n    font-weight: 600;\n    color: var(--dx-text-3);\n    text-transform: uppercase;\n    letter-spacing: 0.08em;\n}\n\n#app [class*=\"player-container\"] [class*=\"stepper\"] [class*=\"content\"] {\n    height: 2.75rem;\n    border-radius: var(--dx-radius);\n    background: rgba(255, 255, 255, 0.07);\n}\n\n#app [class*=\"player-container\"] [class*=\"stepper\"] [class*=\"button\"] {\n    width: 2.75rem;\n    height: 2.75rem;\n    border-radius: var(--dx-radius);\n    background: transparent !important;\n}\n\n#app [class*=\"player-container\"] [class*=\"stepper\"] [class*=\"button\"]:hover,\n#app [class*=\"player-container\"] [class*=\"stepper\"] [class*=\"button\"]:focus-visible {\n    background: rgba(255, 255, 255, 0.1) !important;\n}\n\n#app [class*=\"player-container\"] [class*=\"stepper\"] [class*=\"value\"] {\n    font-size: 1rem;\n    font-weight: 700;\n    font-variant-numeric: tabular-nums;\n}\n\n/* Playback speed: one line, dots, current speed highlighted */\n#app [class*=\"speed-menu-container\"] {\n    width: 36rem;\n}\n\n#app [class*=\"speed-menu-container\"] [class*=\"top-container\"] {\n    display: none !important;\n}\n\n#app [class*=\"speed-menu-container\"] [class*=\"options-container\"] {\n    position: relative;\n    display: flex !important;\n    justify-content: space-between;\n    padding: 1.25rem 1.5rem 1.6rem !important;\n    gap: 0 !important;\n}\n\n#app [class*=\"speed-menu-container\"] [class*=\"options-container\"]::before {\n    content: \"\";\n    position: absolute;\n    left: 2.75rem;\n    right: 2.75rem;\n    top: 2.05rem;\n    height: 2px;\n    background: rgba(255, 255, 255, 0.3);\n}\n\n#app [class*=\"speed-menu-container\"] [class*=\"speed-button\"] {\n    position: relative;\n    flex: 1 1 0;\n    display: flex;\n    flex-direction: column;\n    align-items: center;\n    gap: 0.9rem;\n    height: auto !important;\n    padding: 0 !important;\n    background: transparent !important;\n    border-radius: 0 !important;\n    font-size: 1rem;\n    font-weight: 500;\n    color: var(--dx-text-2);\n}\n\n#app [class*=\"speed-menu-container\"] [class*=\"speed-button\"]::before {\n    content: \"\";\n    order: -1;\n    width: 0.9rem;\n    height: 0.9rem;\n    margin: 0.35rem 0;\n    border-radius: 50%;\n    background: rgba(255, 255, 255, 0.55);\n    transition: transform 0.2s var(--dx-ease-out), background-color 0.2s;\n}\n\n#app [class*=\"speed-menu-container\"] [class*=\"speed-button\"]:hover::before,\n#app [class*=\"speed-menu-container\"] [class*=\"speed-button\"]:focus-visible::before {\n    transform: scale(1.3);\n    background: #fff;\n}\n\n#app [class*=\"speed-menu-container\"] [class*=\"speed-button\"][class*=\"active\"] {\n    color: #fff;\n    font-weight: 700;\n}\n\n#app [class*=\"speed-menu-container\"] [class*=\"speed-button\"][class*=\"active\"]::before {\n    transform: scale(1.75);\n    background: #fff;\n    box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.25);\n}\n\n/* Stream info */\n#app [class*=\"statistics-menu-container\"] {\n    min-width: 24rem;\n    padding-bottom: 1rem;\n}\n\n#app [class*=\"statistics-menu-container\"] [class*=\"stats\"] {\n    padding: 0 1.5rem;\n    gap: 1.5rem;\n}\n\n#app [class*=\"statistics-menu-container\"] [class*=\"stat-\"] [class*=\"label\"],\n#app [class*=\"statistics-menu-container\"] [class*=\"detail\"] [class*=\"label\"] {\n    font-size: 0.78rem;\n    font-weight: 700;\n    letter-spacing: 0.08em;\n    text-transform: uppercase;\n    color: var(--dx-text-3);\n}\n\n#app [class*=\"statistics-menu-container\"] [class*=\"value\"] {\n    font-size: 1.15rem;\n    font-weight: 700;\n    color: #fff;\n}\n\n#app [class*=\"statistics-menu-container\"] [class*=\"detail\"] {\n    padding: 1rem 1.5rem 0;\n}\n\n#app [class*=\"statistics-menu-container\"] [class*=\"copyable-value\"] {\n    border-radius: var(--dx-radius);\n    background: rgba(255, 255, 255, 0.07) !important;\n}\n\n/* \"More\" options */\n#app [class*=\"options-menu-container\"] {\n    min-width: 17rem;\n    padding: 0.5rem 0;\n}\n\n#app [class*=\"options-menu-container\"] [class*=\"option-container\"] {\n    padding-left: 1.25rem !important;\n    gap: 0.9rem;\n}\n\n#app [class*=\"options-menu-container\"] [class*=\"option-container\"] svg {\n    width: 1.3rem;\n    height: 1.3rem;\n    color: var(--dx-text-2);\n}\n\n/* Episodes side drawer + its handle */\n#app [class*=\"player-container\"] [class*=\"side-drawer-button-layer\"] {\n    width: 2.5rem !important;\n    height: 6rem !important;\n    padding: 0 !important;\n    border-radius: 6px 0 0 6px !important;\n    background: rgba(38, 38, 38, 0.85) !important;\n    border: 0 !important;\n    box-shadow: none !important;\n    backdrop-filter: none !important;\n    transition: background-color 0.2s, width 0.2s;\n}\n\n#app [class*=\"player-container\"] [class*=\"side-drawer-button-layer\"]:hover,\n#app [class*=\"player-container\"] [class*=\"side-drawer-button-layer\"]:focus-visible {\n    width: 3rem !important;\n    background: rgba(60, 60, 60, 0.95) !important;\n}\n\n#app [class*=\"player-container\"] [class*=\"side-drawer-layer\"] {\n    background: rgba(24, 24, 24, 0.97) !important;\n    border-left: 1px solid rgba(255, 255, 255, 0.06) !important;\n    border-radius: 0 !important;\n    box-shadow: -20px 0 60px rgba(0, 0, 0, 0.5) !important;\n    backdrop-filter: none !important;\n}\n\n/* Buffering: a spinner instead of Stremio's title logo (the layer only exists while buffering) */\n#app [class*=\"player-container\"] [class*=\"buffering-layer\"] img,\n#app [class*=\"player-container\"] [class*=\"buffering-layer\"] [class*=\"image\"] {\n    display: none !important;\n}\n\n#app [class*=\"player-container\"] [class*=\"buffering-layer\"] {\n    display: flex !important;\n    align-items: center;\n    justify-content: center;\n    pointer-events: none;\n}\n\n#app [class*=\"player-container\"] [class*=\"buffering-layer\"]::before {\n    content: \"\";\n    width: 4.2rem;\n    height: 4.2rem;\n    border-radius: 50%;\n    border: 3px solid rgba(255, 255, 255, 0.14);\n    border-top-color: var(--dx-accent);\n    filter: drop-shadow(0 2px 10px rgba(0, 0, 0, 0.6));\n    animation: dx-spin 0.85s linear infinite;\n}\n\n@keyframes dx-spin {\n    to { transform: rotate(360deg); }\n}\n\n/* Up next */\n#app [class*=\"next-video-popup-container\"] {\n    right: var(--dx-gutter) !important;\n    bottom: 8rem !important;\n    border-radius: 6px !important;\n    background: rgba(38, 38, 38, 0.97) !important;\n    border: 0;\n    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.6);\n    overflow: hidden;\n    animation: dx-panel 0.3s var(--dx-ease-out) both;\n}\n\n#app [class*=\"next-video-popup-container\"] [class*=\"play-button\"] {\n    background: #fff !important;\n    border-radius: var(--dx-radius) !important;\n}\n\n#app [class*=\"next-video-popup-container\"] [class*=\"play-button\"] * {\n    color: #000 !important;\n}\n\n/* =====================================================================\n   13. STREMIO ENHANCED'S OWN UI (themes/plugins list, alerts)\n   ===================================================================== */\n\n#enhanced [class*=\"option-\"] {\n    border-radius: var(--dx-radius);\n}\n\n#enhanced .install-button-container-yfcq5,\n#enhanced .uninstall-button-container-oV4Yo,\n#enhanced [id$=\".theme.css\"],\n#enhanced [id=\"Default\"] {\n    border-radius: var(--dx-radius) !important;\n}\n\n.toast-container,\n#enhanced-alert-container,\n[class*=\"enhanced-alert\"] {\n    border-radius: var(--dx-radius-l) !important;\n}\n\n/* =====================================================================\n   14. ACCESSIBILITY\n   ===================================================================== */\n\n/* Keyboard focus looks the same as pointing with the mouse (every hover style above also answers\n   to :focus-visible), never a square outline drawn around things */\n:focus-visible {\n    outline: none !important;\n}\n\n@media (prefers-reduced-motion: reduce) {\n    *,\n    *::before,\n    *::after {\n        animation-duration: 0.01ms !important;\n        animation-iteration-count: 1 !important;\n        transition-duration: 0.01ms !important;\n    }\n}\n\n/* =====================================================================\n   15. REFINEMENTS\n   ===================================================================== */\n\n/* Stock hover tooltips sit in the middle of posters — the preview card replaces them.\n   The plugin flags the tooltip box itself while a poster is pointed at: a body:has(...:hover) rule\n   (or any class on <html>/<body>) made the browser restyle the whole page on every hover. */\n.tooltips-items-container[data-dx-hide] {\n    display: none !important;\n}\n\n\n/* Wide card when no backdrop exists: blurred poster + sharp poster */\n.dx-wide-art.is-fallback {\n    background: var(--dx-surface-2) !important;\n}\n\n.dx-wide-blur {\n    position: absolute;\n    inset: -20px;\n    background-size: cover;\n    background-position: center;\n    filter: blur(22px) brightness(0.55) saturate(1.2);\n}\n\n.dx-wide-thumb {\n    position: absolute;\n    top: 0;\n    right: 0;\n    height: 100%;\n    aspect-ratio: 2 / 3;\n    object-fit: cover;\n    -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 35%);\n    mask-image: linear-gradient(90deg, transparent 0%, #000 35%);\n}\n\n.dx-wide-art.is-fallback .dx-wide-name {\n    right: 40%;\n    white-space: normal;\n    display: -webkit-box;\n    -webkit-line-clamp: 2;\n    -webkit-box-orient: vertical;\n}\n\n/* Addons: actions readable; disabled stays dim */\n#app [class*=\"addon-container\"] [class*=\"uninstall-button-container\"] {\n    opacity: 1 !important;\n}\n\n#app [class*=\"addon-container\"] [class*=\"uninstall-button-container\"].disabled {\n    opacity: 0.35 !important;\n}\n\n#app [class*=\"addon-container\"] [class*=\"configure-button-container\"] {\n    background: var(--dx-surface-2) !important;\n    border: 1px solid var(--dx-line) !important;\n}\n\n#app [class*=\"addon-container\"] [class*=\"configure-button-container\"]:hover,\n#app [class*=\"addon-container\"] [class*=\"configure-button-container\"]:focus-visible {\n    background: var(--dx-surface-3) !important;\n}\n\n#app [class*=\"addon-container\"] [class*=\"configure-button-container\"] * {\n    color: var(--dx-text) !important;\n}\n\n/* Settings: links in white, not accent */\n#app [class*=\"settings-content\"] [class*=\"link-\"],\n#app [class*=\"settings-content\"] a {\n    color: var(--dx-text-2) !important;\n    transition: color 0.2s;\n}\n\n#app [class*=\"settings-content\"] [class*=\"link-\"]:hover,\n#app [class*=\"settings-content\"] a:hover,\n#app [class*=\"settings-content\"] [class*=\"link-\"]:focus-visible,\n#app [class*=\"settings-content\"] a:focus-visible {\n    color: #fff !important;\n    text-decoration: underline;\n    text-underline-offset: 3px;\n}\n\n#app [class*=\"settings-content\"] [class*=\"user-info-content\"] [class*=\"avatar\"] {\n    border: 0 !important;\n    box-shadow: 0 0 0 1px var(--dx-line-strong);\n}\n\n/* =====================================================================\n   16. COMMUNITY PLUGINS (Addon Manager, TheIntroDB, Enhanced Player)\n   ===================================================================== */\n\nhtml:root {\n    --am-accent: var(--dx-accent);\n    --am-bg: var(--dx-bg-raised);\n    --am-border-radius: var(--dx-radius-l);\n}\n\nbody .am-header-btn {\n    height: 2.5rem;\n    border-radius: var(--dx-radius);\n    border: 1px solid var(--dx-line-strong);\n    background: var(--dx-surface);\n    color: var(--dx-text);\n    font-size: 0.9rem;\n}\n\nbody .am-header-btn:hover,\nbody .am-header-btn:focus-visible {\n    background: var(--dx-surface-2);\n    transform: none;\n}\n\nbody .am-header-btn.active {\n    background: var(--dx-accent);\n    border-color: var(--dx-accent);\n    color: #fff;\n}\n\nbody .am-modal {\n    background: var(--dx-surface);\n    border: 1px solid var(--dx-line);\n    border-radius: var(--dx-radius-l);\n}\n\n/* Skip intro / recap button from TheIntroDB */\nbody #tidb-active-btn,\nbody #skiprange-active-btn,\nbody #skiprange-upgrade-btn {\n    padding: 0.85rem 1.5rem 0.85rem 1.25rem !important;\n    border-radius: var(--dx-radius) !important;\n    border: 1.5px solid rgba(255, 255, 255, 0.75) !important;\n    background: rgba(18, 18, 22, 0.72) !important;\n    backdrop-filter: blur(10px) !important;\n    font-family: \"Inter\", sans-serif !important;\n    font-size: 1rem !important;\n    font-weight: 700 !important;\n    letter-spacing: 0.01em;\n    box-shadow: var(--dx-shadow-2);\n}\n\nbody #tidb-active-btn:hover,\nbody #skiprange-active-btn:hover,\nbody #skiprange-upgrade-btn:hover,\nbody #tidb-active-btn:focus-visible,\nbody #skiprange-active-btn:focus-visible,\nbody #skiprange-upgrade-btn:focus-visible {\n    background: #fff !important;\n    color: #000 !important;\n    border-color: #fff !important;\n}\n\n\n/* Enhanced Player title above the seek bar */\n#app .custom-series-name {\n    font-size: 0.8rem;\n    font-weight: 700;\n    letter-spacing: 0.08em;\n    text-transform: uppercase;\n    color: var(--dx-text-2);\n}\n\n#app .custom-episode-title {\n    font-size: 1.05rem;\n    font-weight: 700;\n    color: #fff;\n}\n\n/* Plugin settings dialogs: label above its description, not squeezed beside it */\n[class*=\"modal-dialog-container\"] [class*=\"option-\"] > [class*=\"heading-\"] {\n    display: flex !important;\n    flex-direction: column !important;\n    align-items: flex-start !important;\n    justify-content: center;\n    gap: 0.2rem;\n}\n\n[class*=\"modal-dialog-container\"] [class*=\"option-\"] > [class*=\"heading-\"] > [class*=\"label-\"] {\n    font-weight: 600;\n    color: var(--dx-text);\n}\n\n[class*=\"modal-dialog-container\"] [class*=\"option-\"] > [class*=\"heading-\"] > div:not([class]) {\n    color: var(--dx-text-3) !important;\n    margin-top: 0 !important;\n}\n\n[class*=\"modal-dialog-container\"] select {\n    border-radius: var(--dx-radius) !important;\n    background-color: var(--dx-surface-2) !important;\n    border: 1px solid var(--dx-line) !important;\n}\n\n[class*=\"modal-dialog-container\"] [class*=\"buttons-container\"] [class*=\"action-button\"] {\n    border-radius: var(--dx-radius) !important;\n}\n\n[class*=\"modal-dialog-container\"] [class*=\"option-\"] > [class*=\"heading-\"] {\n    flex: 1 1 auto !important;\n    max-width: none !important;\n    width: auto !important;\n}\n\n[class*=\"modal-dialog-container\"] [class*=\"option-\"] > [class*=\"content-\"]:has([class*=\"toggle-container\"]) {\n    flex: 0 0 auto !important;\n    width: auto !important;\n    max-width: none !important;\n}\n\n#app [class*=\"subtitles-settings-container\"] [class*=\"stepper\"] + [class*=\"stepper\"] {\n    margin-top: 1rem !important;\n}\n\n#app [class*=\"subtitles-settings-container\"] [class*=\"stepper\"] [class*=\"header\"] {\n    margin-bottom: 0.45rem !important;\n}\n\n::-webkit-scrollbar-button {\n    display: none;\n    width: 0;\n    height: 0;\n}\n\n/* =====================================================================\n   17. CONTEXT MENU FIX compatibility\n   That plugin clones the account button (and other menus) into\n   .context-menu-portal outside #app, so give the clones the same look.\n   ===================================================================== */\n\n.context-menu-portal [class*=\"menu-button-container\"] {\n    display: flex !important;\n    align-items: center;\n    gap: 0.4rem;\n    height: 2.5rem !important;\n    padding: 0 0.4rem !important;\n    border-radius: var(--dx-radius) !important;\n    background: rgba(255, 255, 255, 0.08) !important;\n    overflow: visible !important;\n}\n\n.context-menu-portal [class*=\"menu-button-container\"] > [class*=\"avatar\"] {\n    flex: none;\n    width: 2rem !important;\n    height: 2rem !important;\n    border: 0 !important;\n    border-radius: var(--dx-radius-s) !important;\n    overflow: hidden;\n}\n\n.context-menu-portal [class*=\"menu-button-container\"] > [class*=\"avatar\"] img {\n    width: 100% !important;\n    height: 100% !important;\n    object-fit: cover;\n}\n\n.context-menu-portal [class*=\"menu-button-container\"] > svg {\n    flex: none;\n    width: 1.1rem !important;\n    height: 1.1rem !important;\n    color: var(--dx-text);\n}\n\n.context-menu-portal [class*=\"menu-container\"][class*=\"menu-direction\"],\n.context-menu-portal [class*=\"nav-menu-container\"] {\n    border-radius: var(--dx-radius-l) !important;\n    background: rgba(22, 22, 27, 0.97) !important;\n    border: 1px solid var(--dx-line-strong) !important;\n    box-shadow: var(--dx-shadow-2) !important;\n    overflow: hidden;\n}\n\n.context-menu-portal [class*=\"menu-container\"][class*=\"menu-direction\"] [class*=\"nav-menu-container\"] {\n    border: 0 !important;\n    box-shadow: none !important;\n}\n\n/* Account menu (both in-app and cloned) */\n[class*=\"nav-menu-container\"] [class*=\"user-info-container\"] [class*=\"avatar\"],\n[class*=\"nav-menu-container\"] [class*=\"avatar\"] {\n    border: 0 !important;\n    border-radius: var(--dx-radius) !important;\n    box-shadow: 0 0 0 1px var(--dx-line-strong);\n}\n\n[class*=\"nav-menu-container\"] [class*=\"nav-menu-option-container\"] {\n    border-radius: var(--dx-radius);\n    transition: background-color 0.15s;\n}\n\n[class*=\"nav-menu-container\"] [class*=\"nav-menu-option-container\"]:hover,\n[class*=\"nav-menu-container\"] [class*=\"nav-menu-option-container\"]:focus-visible {\n    background: rgba(255, 255, 255, 0.08) !important;\n}\n\n[class*=\"nav-menu-container\"] [class*=\"nav-menu-option-container\"] svg {\n    color: var(--dx-text-2);\n}\n\n\n/* =====================================================================\n   18. ENHANCED VIDEO PLAYER compatibility (subtitle style panel + title)\n   ===================================================================== */\n\n/* dx.bi shows the title in the control bar; hide the duplicate */\nbody[data-dx-ptitle] #app .custom-series-name,\nbody[data-dx-ptitle] #app .custom-episode-title {\n    display: none !important;\n}\n\n#app [class*=\"subtitles-menu-container\"] .enhanced-subtitle-customize-section {\n    width: 22rem;\n    max-height: 100%;\n    padding: 0 1.5rem 1.25rem;\n    overflow-y: auto;\n    border-left: 1px solid rgba(255, 255, 255, 0.08);\n    font-size: 0.9rem;\n    color: var(--dx-text-2);\n}\n\n#app .enhanced-subtitle-customize-header {\n    display: flex;\n    align-items: center;\n    padding: 1.35rem 0 0.75rem;\n    font-size: 0 !important;\n}\n\n#app .enhanced-subtitle-customize-header > * {\n    display: none !important;\n}\n\n#app .enhanced-subtitle-customize-header::after {\n    content: \"Style\";\n    font-size: 1.3rem;\n    font-weight: 700;\n    color: #fff;\n}\n\n#app .enhanced-subtitle-presets-bar {\n    display: flex;\n    flex-wrap: wrap;\n    gap: 0.4rem;\n    margin-bottom: 1rem;\n}\n\n#app .enhanced-subtitle-preset-btn {\n    height: 2rem;\n    padding: 0 0.85rem;\n    border-radius: 999px;\n    background: rgba(255, 255, 255, 0.07);\n    border: 1px solid transparent;\n    font-size: 0.82rem;\n    font-weight: 600;\n    color: var(--dx-text-2);\n    cursor: pointer;\n    transition: background-color 0.15s, color 0.15s;\n}\n\n#app .enhanced-subtitle-preset-btn:hover,\n#app .enhanced-subtitle-preset-btn:focus-visible {\n    background: rgba(255, 255, 255, 0.12);\n    color: #fff;\n}\n\n#app .enhanced-subtitle-preset-btn.selected {\n    background: #fff;\n    color: #000;\n}\n\n#app .enhanced-subtitle-preview-section {\n    margin-bottom: 1rem;\n}\n\n#app .enhanced-subtitle-preview-label,\n#app .enhanced-stepper-header,\n#app .enhanced-select-header,\n#app .enhanced-color-header,\n#app .enhanced-text-header {\n    margin-bottom: 0.4rem;\n    font-size: 0.72rem;\n    font-weight: 700;\n    letter-spacing: 0.08em;\n    text-transform: uppercase;\n    color: var(--dx-text-3);\n}\n\n#app .enhanced-subtitle-preview-box {\n    display: flex;\n    align-items: flex-end;\n    justify-content: center;\n    height: 5.5rem;\n    padding: 0.75rem;\n    border-radius: var(--dx-radius);\n    background:\n        linear-gradient(180deg, transparent, rgba(0, 0, 0, 0.35)),\n        url(\"https://images.metahub.space/background/medium/tt1375666/img\") center / cover,\n        #333;\n    overflow: hidden;\n}\n\n#app .enhanced-subtitle-preview-text {\n    max-width: 100%;\n    text-align: center;\n    white-space: normal;\n}\n\n#app .enhanced-settings-grid {\n    display: grid;\n    grid-template-columns: 1fr 1fr;\n    gap: 0.85rem 0.75rem;\n}\n\n#app .enhanced-stepper-content {\n    display: flex;\n    align-items: center;\n    justify-content: space-between;\n    height: 2.5rem;\n    border-radius: var(--dx-radius);\n    background: rgba(255, 255, 255, 0.07);\n}\n\n#app .enhanced-stepper-button {\n    width: 2.5rem;\n    height: 2.5rem;\n    display: inline-flex;\n    align-items: center;\n    justify-content: center;\n    border-radius: var(--dx-radius);\n    background: transparent;\n    color: #fff;\n    cursor: pointer;\n}\n\n#app .enhanced-stepper-button:hover,\n#app .enhanced-stepper-button:focus-visible {\n    background: rgba(255, 255, 255, 0.1);\n}\n\n#app .enhanced-stepper-button svg {\n    width: 0.9rem;\n    height: 0.9rem;\n}\n\n#app .enhanced-stepper-value {\n    font-weight: 700;\n    font-variant-numeric: tabular-nums;\n    color: #fff;\n}\n\n#app .enhanced-select,\n#app .enhanced-text-input {\n    width: 100%;\n    height: 2.5rem;\n    padding: 0 0.75rem;\n    border-radius: var(--dx-radius);\n    background: rgba(255, 255, 255, 0.07);\n    border: 1px solid transparent;\n    color: #fff;\n    font-size: 0.85rem;\n    appearance: auto;\n}\n\n#app .enhanced-select:focus,\n#app .enhanced-text-input:focus {\n    border-color: rgba(255, 255, 255, 0.5);\n}\n\n#app .enhanced-select option {\n    background: #262626;\n    color: #fff;\n}\n\n#app .enhanced-color-content {\n    display: flex;\n    align-items: center;\n    gap: 0.6rem;\n    height: 2.5rem;\n    padding: 0 0.5rem;\n    border-radius: var(--dx-radius);\n    background: rgba(255, 255, 255, 0.07);\n}\n\n#app .enhanced-color-input {\n    width: 1.6rem;\n    height: 1.6rem;\n    padding: 0;\n    border: 0;\n    border-radius: 50%;\n    overflow: hidden;\n    cursor: pointer;\n    appearance: none;\n}\n\n#app .enhanced-color-input::-webkit-color-swatch-wrapper {\n    padding: 0;\n}\n\n#app .enhanced-color-input::-webkit-color-swatch {\n    border: 2px solid rgba(255, 255, 255, 0.5);\n    border-radius: 50%;\n}\n\n#app .enhanced-color-value {\n    font-size: 0.8rem;\n    font-variant-numeric: tabular-nums;\n    color: var(--dx-text-2);\n}\n\n/* =====================================================================\n   19. STREAM PLUGINS compatibility (Stream Keyword Filter, Stream Finder,\n   FilterStreams, Stream Quality Picker…). Anything a plugin inserts next to\n   the streams/episodes panel is stacked on top of it as one column.\n   ===================================================================== */\n\n#app [class*=\"metadetails-content\"]:has(> :not([class*=\"meta-preview\"]):not([class*=\"spacing\"]):not([class*=\"streams-list\"]):not([class*=\"videos-list\"])) {\n    display: grid !important;\n    grid-template-columns: minmax(0, 1fr) clamp(28rem, 31vw, 42rem);\n    grid-template-rows: auto auto auto minmax(0, 1fr);\n    column-gap: 1.5rem;\n    padding-right: var(--dx-gutter) !important;\n}\n\n#app [class*=\"metadetails-content\"]:has(> :not([class*=\"meta-preview\"]):not([class*=\"spacing\"]):not([class*=\"streams-list\"]):not([class*=\"videos-list\"])) > [class*=\"meta-preview\"] {\n    grid-column: 1;\n    grid-row: 1 / -1;\n    min-height: 0;\n}\n\n#app [class*=\"metadetails-content\"]:has(> :not([class*=\"meta-preview\"]):not([class*=\"spacing\"]):not([class*=\"streams-list\"]):not([class*=\"videos-list\"])) > [class*=\"spacing\"] {\n    display: none !important;\n}\n\n#app [class*=\"metadetails-content\"] > :not([class*=\"meta-preview\"]):not([class*=\"spacing\"]):not([class*=\"streams-list\"]):not([class*=\"videos-list\"]) {\n    grid-column: 2;\n    width: auto !important;\n    max-width: none !important;\n    margin: 0 !important;\n    padding: 0.85rem 1rem !important;\n    background: rgba(19, 19, 23, 0.86) !important;\n    border: 1px solid var(--dx-line);\n    border-bottom: 0;\n    backdrop-filter: blur(24px) saturate(140%);\n    z-index: 2;\n}\n\n#app [class*=\"metadetails-content\"] > :not([class*=\"meta-preview\"]):not([class*=\"spacing\"]):not([class*=\"streams-list\"]):not([class*=\"videos-list\"]):first-of-type,\n#app [class*=\"metadetails-content\"] > [class*=\"spacing\"] + :not([class*=\"streams-list\"]):not([class*=\"videos-list\"]) {\n    margin-top: 0.75rem !important;\n    border-radius: var(--dx-radius-l) var(--dx-radius-l) 0 0;\n}\n\n#app [class*=\"metadetails-content\"]:has(> :not([class*=\"meta-preview\"]):not([class*=\"spacing\"]):not([class*=\"streams-list\"]):not([class*=\"videos-list\"])) > [class*=\"streams-list\"],\n#app [class*=\"metadetails-content\"]:has(> :not([class*=\"meta-preview\"]):not([class*=\"spacing\"]):not([class*=\"streams-list\"]):not([class*=\"videos-list\"])) > [class*=\"videos-list\"] {\n    grid-column: 2;\n    grid-row: 4;\n    width: auto !important;\n    flex: none !important;\n    min-height: 0;\n    margin: 0 0 1.5rem 0 !important;\n    border-top-left-radius: 0 !important;\n    border-top-right-radius: 0 !important;\n    animation: none;\n}\n\n/* Chips / inputs that stream plugins add: match dx.bi */\n#app [class*=\"metadetails-content\"] [class*=\"chip\"]:not([class*=\"chips\"]) {\n    border-radius: 999px;\n}\n\n/* AniSkip shows its buttons inside Stremio's \"up next\" popup */\n#app [id^=\"skip-\"][id$=\"-button\"] {\n    border-radius: var(--dx-radius) !important;\n    background: #fff !important;\n}\n\n#app [id^=\"skip-\"][id$=\"-button\"] * {\n    color: #000 !important;\n}\n\n/* =====================================================================\n   19b. CLEAN STREAM LIST (plugin): one Netflix-style row per stream\n   ===================================================================== */\n\n#app [class*=\"streams-list-container\"] [class*=\"streams-container\"] > [data-dxv] {\n    position: relative;\n    margin: 0;\n    padding: 0.9rem 1.1rem !important;\n    display: flex !important;\n    align-items: center;\n    flex: none !important;\n    height: auto !important;\n    min-height: 5.5rem;\n    border-radius: 0;\n    border-bottom: 1px solid var(--dx-line);\n    --dxv-tile: rgba(255, 255, 255, 0.09);\n}\n\n#app [class*=\"streams-list-container\"] [class*=\"streams-container\"] > [data-dxv]:hover,\n#app [class*=\"streams-list-container\"] [class*=\"streams-container\"] > [data-dxv]:focus-visible {\n    background: rgba(255, 255, 255, 0.08);\n    transform: none;\n    --dxv-tile: var(--dx-accent);\n}\n\n/* Not drawn until dx.bi's row is ready, and loading rows match the finished ones */\nhtml[data-dx-rows] [class*=\"streams-container\"] > [class*=\"stream-container\"]:not([data-dxv]) {\n    visibility: hidden;\n}\n\nhtml[data-dx-rows] [class*=\"streams-list-container\"] [class*=\"stream-placeholder-container\"] {\n    min-height: 5.5rem;\n    margin: 0;\n    border-radius: 0;\n    border-bottom: 1px solid var(--dx-line);\n    background: none;\n}\n\nhtml[data-dx-rows] [class*=\"streams-list-container\"] [class*=\"stream-placeholder-container\"] > * {\n    visibility: hidden;\n}\n\n/* A title can have 500 streams but only a handful are on screen: off-screen rows skip style and\n   layout until they scroll into view (this cut the title page's longest freeze by most of a second).\n   A hovered or focused row renders fully, so its menu is never clipped. */\n[data-dxv] {\n    content-visibility: auto;\n    contain-intrinsic-size: auto 96px;\n}\n\n[data-dxv]:hover,\n[data-dxv]:focus-within {\n    content-visibility: visible;\n}\n\n[data-dxv] > :not(.dxv-row):not([class*=\"menu-container\"]):not(.dxd-stream) {\n    position: absolute !important;\n    width: 1px !important;\n    height: 1px !important;\n    overflow: hidden !important;\n    opacity: 0 !important;\n    pointer-events: none !important;\n}\n\n.dxv-row {\n    display: flex;\n    align-items: center;\n    gap: 1rem;\n    width: 100%;\n    min-width: 0;\n    pointer-events: none;\n}\n\n.dxv-q {\n    flex: none;\n    display: flex;\n    flex-direction: column;\n    align-items: center;\n    justify-content: center;\n    gap: 0.2rem;\n    width: 6.25rem;\n    height: 3.55rem;\n    border-radius: var(--dx-radius-s);\n    background: var(--dxv-tile);\n    transition: background-color 0.18s;\n}\n\n.dxv-q b {\n    font: 800 1.15rem/1 Inter, system-ui, sans-serif !important;\n    color: #fff;\n}\n\n.dxv-q i {\n    font: 600 0.66rem/1 Inter, system-ui, sans-serif !important;\n    color: rgba(255, 255, 255, 0.82);\n    white-space: nowrap;\n}\n\n.dxv-main {\n    flex: 1 1 0;\n    display: flex;\n    flex-direction: column;\n    gap: 0.22rem;\n    min-width: 0;\n}\n\n.dxv-main strong {\n    font: 700 1rem/1.25 Inter, system-ui, sans-serif !important;\n    color: var(--dx-text);\n}\n\n.dxv-top {\n    display: flex;\n    align-items: baseline;\n    justify-content: space-between;\n    gap: 0.75rem;\n    min-width: 0;\n}\n\n/* Seeds, provider and size are never cut off: they wrap instead */\n.dxv-main small {\n    font: 500 0.82rem/1.3 Inter, system-ui, sans-serif !important;\n    color: var(--dx-text-2);\n    overflow-wrap: anywhere;\n}\n\n.dxv-main u {\n    font: 400 0.72rem/1.3 Inter, system-ui, sans-serif !important;\n    color: var(--dx-text-3);\n    text-decoration: none;\n    overflow: hidden;\n    text-overflow: ellipsis;\n    white-space: nowrap;\n}\n\n.dxv-best {\n    display: none;\n    font: 800 0.68rem/1 Inter, system-ui, sans-serif !important;\n    letter-spacing: 0.04em;\n    text-transform: uppercase;\n    color: var(--dx-accent);\n}\n\n[data-dx-best] .dxv-best {\n    display: block;\n}\n\n.dxv-state {\n    flex: none;\n    font: 600 0.74rem/1 Inter, system-ui, sans-serif !important;\n    color: var(--dx-text-3);\n    white-space: nowrap;\n}\n\n.dxv-state.is-ready {\n    color: #46d369;\n}\n\n.dxq-play:not([data-dx-native]) {\n    display: inline-flex;\n    align-items: center;\n    gap: 0.5rem;\n    height: 3rem;\n    margin: 0 0.75rem 1rem 0;\n    padding: 0 1.75rem 0 1.25rem;\n    border: 0;\n    border-radius: var(--dx-radius);\n    background: #fff;\n    color: #000;\n    cursor: pointer;\n    transition: background-color 0.15s;\n}\n\n.dxq-play:not([data-dx-native]):hover,\n.dxq-play:not([data-dx-native]):focus-visible {\n    background: rgba(255, 255, 255, 0.78);\n}\n\n.dxq-play:not([data-dx-native]) svg {\n    width: 1.4rem;\n    height: 1.4rem;\n}\n\n.dxq-play:not([data-dx-native]) span {\n    font: 700 1rem/1 Inter, system-ui, sans-serif !important;\n}\n\n.dxq-status {\n    flex: none;\n    display: flex;\n    align-items: center;\n    justify-content: space-between;\n    gap: 1rem;\n    padding: 0.8rem 1.1rem;\n    border-bottom: 1px solid var(--dx-line);\n    font: 600 0.9rem/1.2 Inter, system-ui, sans-serif;\n    color: var(--dx-text);\n}\n\n.dxq-status button,\n.dxq-pill button {\n    border: 0;\n    background: none;\n    color: var(--dx-text-2);\n    font: 700 0.85rem/1 Inter, system-ui, sans-serif;\n    cursor: pointer;\n}\n\n.dxq-pill {\n    position: absolute;\n    left: 2rem;\n    top: 5rem;\n    z-index: 30;\n    display: flex;\n    align-items: center;\n    gap: 1rem;\n    padding: 0.7rem 1rem;\n    border-radius: var(--dx-radius);\n    background: rgba(0, 0, 0, 0.72);\n    color: #fff;\n    font: 600 0.9rem/1 Inter, system-ui, sans-serif;\n}\n\n.dxq-pill button {\n    color: #fff;\n    text-decoration: underline;\n}\n\n/* =====================================================================\n   20. STREAM SORT & FILTER BAR (plugin)\n   ===================================================================== */\n\n/* Sorting uses CSS order, so the list must be a flex column */\n#app [class*=\"streams-container\"].dx-sortable {\n    display: flex !important;\n    flex-direction: column;\n}\n\n/* Stremio's Install addons button stays after every stream, however they're sorted */\n#app [class*=\"streams-container\"].dx-sortable > :not([class*=\"stream-container\"]) {\n    order: 99999;\n}\n\n#app [class*=\"streams-container\"].dx-sortable > [data-dx-hide] {\n    display: none !important;\n}\n\n/* Stremio's title page from November 2026: streams sit in addon groups inside a panel. The same\n   clean rows, and while sorted the groups run as one list (their headings hidden).\n   Filtered rows must keep the group's display: none even after clean rows are added. */\n#app section[class*=\"streams-\"] [class*=\"group-\"] > [data-dxv]:not([data-dx-hide]) {\n    position: relative;\n    margin: 0;\n    padding: 0.9rem 1.1rem !important;\n    display: flex !important;\n    align-items: center;\n    height: auto !important;\n    min-height: 5.5rem;\n    border-radius: 0;\n    border-bottom: 1px solid var(--dx-line);\n    background: none;\n    --dxv-tile: rgba(255, 255, 255, 0.09);\n}\n\n#app section[class*=\"streams-\"] [class*=\"group-\"] > [data-dxv]:hover,\n#app section[class*=\"streams-\"] [class*=\"group-\"] > [data-dxv]:focus-visible {\n    background: rgba(255, 255, 255, 0.08);\n    transform: none;\n    --dxv-tile: var(--dx-accent);\n}\n\nhtml[data-dx-rows] section[class*=\"streams-\"] [class*=\"group-\"] > a[class*=\"stream-\"]:not([data-dxv]) {\n    visibility: hidden;\n}\n\n#app [class*=\"groups-\"].dx-sortable {\n    display: flex !important;\n    flex-direction: column;\n}\n\n#app [class*=\"groups-\"].dx-sortable > [class*=\"group-\"] {\n    display: contents;\n}\n\n#app [class*=\"groups-\"].dx-sortable.dx-sorted [class*=\"group-label\"] {\n    display: none;\n}\n\n#app [class*=\"groups-\"].dx-sortable > :not([class*=\"group-\"]) {\n    order: 99999;\n}\n\n#app [class*=\"groups-\"].dx-sortable [data-dx-hide] {\n    display: none !important;\n}\n\n/* the new panel's addon tabs and episode rows in dx.bi's accent */\n#app section[class*=\"panel-\"] [role=\"tab\"][class*=\"selected-\"] [class*=\"label-\"],\n#app section[class*=\"panel-\"] [role=\"tab\"][class*=\"selected-\"] [class*=\"count-\"] {\n    color: #fff;\n}\n\n#app section[class*=\"panel-\"] [role=\"tablist\"] [class*=\"indicator-\"] {\n    background: var(--dx-accent) !important;\n}\n\n.dx-tv #app section[class*=\"streams-\"] [class*=\"group-\"] > [data-dxv] {\n    content-visibility: auto;\n    contain-intrinsic-size: auto 5.5rem;\n}\n\n.dx-streambar {\n    flex: none;\n    padding: 0.85rem 0.85rem 0.75rem;\n    border-bottom: 1px solid var(--dx-line);\n    overflow: visible !important;\n}\n\n.dx-streambar[hidden] {\n    display: none;\n}\n\n.dx-sb-row {\n    display: flex;\n    flex-wrap: wrap;\n    align-items: center;\n    gap: 0.4rem;\n    overflow: visible !important;\n}\n\n.dx-sb-btn {\n    display: inline-flex;\n    align-items: center;\n    gap: 0.35rem;\n    height: 2rem;\n    padding: 0.12em 0.7rem 0 0.8rem;\n    border-radius: 999px;\n    background: rgba(255, 255, 255, 0.07);\n    border: 1px solid var(--dx-line);\n    color: var(--dx-text-2);\n    font-size: 0.82rem;\n    font-weight: 600;\n    line-height: 1;\n    white-space: nowrap;\n    cursor: pointer;\n    transition: background-color 0.15s, color 0.15s, border-color 0.15s;\n}\n\n.dx-sb-btn:hover,\n.dx-sb-btn:focus-visible {\n    background: rgba(255, 255, 255, 0.12);\n    color: #fff;\n}\n\n.dx-sb-btn svg {\n    width: 0.85rem;\n    height: 0.85rem;\n    flex: none;\n    margin-top: -0.12em;\n    transition: transform 0.2s var(--dx-ease-out);\n}\n\n.dx-sb-btn.is-open svg:last-child {\n    transform: rotate(180deg);\n}\n\n.dx-sb-btn.is-on {\n    background: #fff;\n    border-color: #fff;\n    color: #000;\n}\n\n.dx-sb-sort {\n    padding-left: 0.7rem;\n    color: #fff;\n}\n\n.dx-sb-sort svg:first-child {\n    width: 0.95rem;\n    height: 0.95rem;\n}\n\n.dx-sb-toggle {\n    padding-right: 0.8rem;\n}\n\n.dx-sb-div {\n    width: 1px;\n    height: 1.2rem;\n    margin: 0 0.15rem;\n    background: var(--dx-line-strong);\n}\n\n.dx-sb-count {\n    margin-left: auto;\n    padding-left: 0.5rem;\n    font-size: 0.78rem;\n    font-weight: 600;\n    font-variant-numeric: tabular-nums;\n    color: var(--dx-text-3);\n    white-space: nowrap;\n}\n\n.dx-sb-reset {\n    padding: 0.2rem 0.1rem;\n    background: none;\n    border: 0;\n    color: var(--dx-text-2);\n    font-size: 0.78rem;\n    font-weight: 700;\n    cursor: pointer;\n    text-decoration: underline;\n    text-underline-offset: 3px;\n}\n\n.dx-sb-reset:hover,\n.dx-sb-reset:focus-visible {\n    color: #fff;\n}\n\n/* The open menu unfolds in place (no clipping inside the panel) */\n.dx-sb-menu {\n    display: flex;\n    flex-wrap: wrap;\n    gap: 0.35rem;\n    margin-top: 0.65rem;\n    padding: 0.6rem;\n    border-radius: var(--dx-radius);\n    background: rgba(255, 255, 255, 0.04);\n    border: 1px solid var(--dx-line);\n    animation: dx-fade 0.18s ease both;\n}\n\n.dx-sb-opt {\n    display: inline-flex;\n    align-items: center;\n    gap: 0.4rem;\n    height: 2rem;\n    padding: 0.12em 0.75rem 0 0.55rem;\n    border-radius: var(--dx-radius-s);\n    background: transparent;\n    border: 1px solid transparent;\n    color: var(--dx-text-2);\n    font-size: 0.84rem;\n    font-weight: 500;\n    line-height: 1;\n    cursor: pointer;\n    transition: background-color 0.15s, color 0.15s;\n}\n\n.dx-sb-opt:hover,\n.dx-sb-opt:focus-visible {\n    background: rgba(255, 255, 255, 0.08);\n    color: #fff;\n}\n\n.dx-sb-opt.is-on {\n    background: rgba(255, 255, 255, 0.12);\n    border-color: rgba(255, 255, 255, 0.25);\n    color: #fff;\n    font-weight: 700;\n}\n\n/* the newer title page sets its own size on spans in its panel: keep the menu's */\n.dx-sb-menu .dx-sb-label,\n.dx-sb-menu .dx-sb-n {\n    font-size: inherit !important;\n}\n\n.dx-sb-menu .dx-sb-n {\n    font-size: 0.72rem !important;\n}\n\n.dx-sb-check {\n    display: inline-flex;\n    width: 0.95rem;\n    height: 0.95rem;\n    flex: none;\n    border-radius: 3px;\n    box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, 0.35);\n    margin-top: -0.12em;\n}\n\n.dx-sb-opt.is-on .dx-sb-check {\n    background: var(--dx-accent);\n    box-shadow: none;\n    color: #fff;\n}\n\n.dx-sb-check svg {\n    width: 100%;\n    height: 100%;\n    padding: 1px;\n}\n\n.dx-sb-n {\n    font-size: 0.72rem;\n    font-weight: 700;\n    font-variant-numeric: tabular-nums;\n    color: var(--dx-text-3);\n}\n\n.dx-stream-empty {\n    display: flex;\n    flex-direction: column;\n    align-items: center;\n    gap: 0.75rem;\n    padding: 2.5rem 1rem;\n    color: var(--dx-text-2);\n    font-size: 0.95rem;\n    text-align: center;\n}\n\n.dx-stream-empty button {\n    height: 2.2rem;\n    padding: 0 1rem;\n    border-radius: var(--dx-radius);\n    background: #fff;\n    color: #000;\n    font-weight: 700;\n    cursor: pointer;\n}\n\n/* =====================================================================\n   21. SEEK BAR PREVIEW + NEXT EPISODE (plugin)\n   ===================================================================== */\n\n.dx-scrub {\n    position: absolute;\n    inset: 0;\n    z-index: 2;\n    pointer-events: none;\n    overflow: visible !important;\n}\n\n/* lighter fill from the playhead to the cursor */\n.dx-scrub-fill {\n    position: absolute;\n    top: 50%;\n    height: var(--track-size, 4px);\n    transform: translateY(-50%);\n    border-radius: 999px;\n    background: rgba(255, 255, 255, 0.35);\n    opacity: 0;\n    transition: opacity 0.15s;\n}\n\n.dx-scrub.is-on .dx-scrub-fill {\n    opacity: 1;\n}\n\n.dx-scrub-tip {\n    position: absolute;\n    bottom: calc(100% + 1.1rem);\n    display: flex;\n    flex-direction: column;\n    align-items: center;\n    gap: 0.45rem;\n    transform: translateX(-50%) translateY(6px);\n    opacity: 0;\n    transition: opacity 0.15s ease, transform 0.15s ease;\n}\n\n.dx-scrub.is-on .dx-scrub-tip {\n    opacity: 1;\n    transform: translateX(-50%);\n}\n\n.dx-scrub-frame {\n    display: none;\n    width: 16rem;\n    border: 2px solid rgba(255, 255, 255, 0.9);\n    border-radius: 6px;\n    background: #000;\n    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.7);\n    overflow: hidden !important;\n}\n\n.dx-scrub.has-frame .dx-scrub-frame,\n.dx-scrub.is-loading .dx-scrub-frame {\n    display: block;\n}\n\n/* loading: a 16:9 dark box with a soft moving sheen until the frame arrives */\n.dx-scrub.is-loading:not(.has-frame) .dx-scrub-frame {\n    position: relative;\n    aspect-ratio: 16 / 9;\n    background: #141414;\n}\n\n.dx-scrub.is-loading:not(.has-frame) .dx-scrub-frame canvas {\n    visibility: hidden;\n}\n\n.dx-scrub.is-loading:not(.has-frame) .dx-scrub-frame::after {\n    content: \"\";\n    position: absolute;\n    inset: 0;\n    background: linear-gradient(100deg, transparent 30%, rgba(255, 255, 255, 0.08) 50%, transparent 70%);\n    animation: dx-scrub-sheen 1.1s linear infinite;\n}\n\n@keyframes dx-scrub-sheen {\n    from { transform: translateX(-100%); }\n    to { transform: translateX(100%); }\n}\n\n.dx-scrub-frame canvas {\n    display: block;\n    width: 100%;\n    height: auto;\n}\n\n.dx-scrub-time {\n    padding: 0.3rem 0.6rem;\n    border-radius: 4px;\n    background: rgba(0, 0, 0, 0.75);\n    font-size: 0.95rem;\n    font-weight: 700;\n    font-variant-numeric: tabular-nums;\n    color: #fff;\n    white-space: nowrap;\n}\n\n/* Next Episode sits at the start of the right-hand group, like Netflix */\n#app [class*=\"player-container\"] [class*=\"control-bar-buttons-container\"] > [class*=\"spacing\"] {\n    order: 3;\n}\n\n#app [class*=\"player-container\"] [class*=\"control-bar-buttons-container\"] > .dx-next,\n#app [class*=\"player-container\"] [class*=\"control-bar-buttons-container\"] > .dx-pip,\n#app [class*=\"player-container\"] [class*=\"control-bar-buttons-container\"] > .dx-external {\n    order: 4;\n}\n\n#app [class*=\"player-container\"] [class*=\"control-bar-buttons-container\"] > [class*=\"control-bar-buttons-menu-container\"],\n#app [class*=\"player-container\"] [class*=\"control-bar-buttons-container\"] > [class*=\"control-bar-buttons-menu-button\"] {\n    order: 5;\n}\n\n/* Let the preview card rise above the bar (Stremio clips overflow on these) */\n#app [class*=\"player-container\"] [class*=\"control-bar-layer\"],\n#app [class*=\"player-container\"] [class*=\"control-bar-container\"],\n#app [class*=\"player-container\"] [class*=\"seek-bar-container\"],\n#app [class*=\"player-container\"] [class*=\"seek-bar-container\"] [class*=\"slider-wrapper\"],\n#app [class*=\"player-container\"] [class*=\"seek-bar-container\"] [class*=\"slider-container\"] {\n    overflow: visible !important;\n}\n\n/* dx.bi's card already shows the time — hide Stremio's small tooltip while it's there */\nbody[data-dx-route=\"player\"] > [class*=\"seek-tooltip\"] {\n    display: none !important;\n}\n\n/* =====================================================================\n   22. PICTURE ENHANCEMENT (plugin): upscaled canvas over the video\n   ===================================================================== */\n\n.dx-enhance {\n    position: absolute;\n    z-index: 0;\n    pointer-events: none;\n    image-rendering: auto;\n}\n\n/* The video's own subtitle lines would sit under the canvas — dx.bi redraws them on top */\n#app [class*=\"player-container\"] video[data-dx-enhanced]::cue {\n    visibility: hidden !important;\n}\n\n.dx-enhance-subs {\n    position: absolute;\n    z-index: 2;\n    display: flex;\n    flex-direction: column;\n    align-items: center;\n    gap: 0.15em;\n    pointer-events: none;\n    text-align: center;\n}\n\n.dx-enhance-cue {\n    display: inline-block;\n    max-width: 90%;\n    padding: 0.05em 0.35em;\n    line-height: 1.3;\n    white-space: pre-line;\n}\n\n.dx-enh-btn.is-on svg {\n    color: var(--dx-accent) !important;\n    filter: drop-shadow(0 0 6px color-mix(in srgb, var(--dx-accent) 60%, transparent));\n}\n\n.dx-player-toast {\n    position: absolute;\n    z-index: 6;\n    top: 6rem;\n    left: 50%;\n    padding: 0.6rem 1.1rem;\n    border-radius: 999px;\n    background: rgba(20, 20, 20, 0.85);\n    color: #fff;\n    font-size: 0.95rem;\n    font-weight: 600;\n    pointer-events: none;\n    opacity: 0;\n    transform: translate(-50%, -6px);\n    transition: opacity 0.2s ease, transform 0.2s ease;\n}\n\n.dx-player-toast.is-on {\n    opacity: 1;\n    transform: translate(-50%, 0);\n}\n\n/* =====================================================================\n   WINDOWS AND TV: no blurred glass behind scrolling panels\n   ===================================================================== */\n\n/* Chromium on Windows can leave stale copies of a scrolled panel on screen when it has a blurred\n   (backdrop-filter) background: the streams list then looks like rows drawn over each other.\n   Solid backgrounds instead (dx.bi's plugin adds .dx-win on Windows). TVs (.dx-tv, dx.bi TV) get the\n   same, since their graphics are far weaker than a computer's. */\n/* (keep this rule whole: in 2.24 another rule was dropped into the middle of its selector list, and\n   Windows and TVs got their blurs back, 39 TV badges each became a GPU layer of its own) */\n.dx-win #app *,\n.dx-win body > *,\n.dx-tv #app *,\n.dx-tv body > * {\n    backdrop-filter: none !important;\n}\n\n/* No big soft shadows on a TV: each is a blur painted again whenever what it surrounds changes, the\n   selected poster's at every press of the remote. A fine line instead (from Nathflix, by Lavagnou) */\nhtml.dx-tv {\n    --dx-shadow-1: 0 0 0 1px rgba(255, 255, 255, 0.06);\n    --dx-shadow-2: 0 0 0 1px rgba(255, 255, 255, 0.08);\n}\n\n.dx-tv body #app [class*=\"main-nav-bars-container\"] > nav[class*=\"horizontal-nav-bar\"][data-dx-scrolled] {\n    box-shadow: 0 1px 0 var(--dx-line);\n}\n\n.dx-tv .dx-btn:focus-visible,\n.dx-tv #app [class*=\"meta-item-container\"] [class*=\"dismiss-icon-layer\"] {\n    box-shadow: none;\n}\n\n.dx-tv .dx-hero-title,\n.dx-tv .dx-hero-desc {\n    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.6);\n}\n\n.dx-win #app [class*=\"metadetails-content\"] [class*=\"streams-list-container\"],\n.dx-tv #app [class*=\"metadetails-content\"] [class*=\"streams-list-container\"] {\n    background: rgb(19, 19, 23) !important;\n}\n\n.dx-win #app [class*=\"menu-container\"]:not([class*=\"buttons-menu-container\"]),\n.dx-win .context-menu-portal [class*=\"menu-container\"],\n.dx-tv #app [class*=\"menu-container\"]:not([class*=\"buttons-menu-container\"]) {\n    background: rgb(22, 22, 27) !important;\n}\n\n/* THE DX.BI APP: the top bar's fullscreen button repeats the window's own buttons (F11 still\n   toggles full screen, and the player keeps its fullscreen button) */\n.dx-app #app [class*=\"horizontal-nav-bar\"] [title*=\"ullscreen\"] {\n    display: none !important;\n}\n\n/* TV: what the remote is on must be plain to see from the sofa. A white ring on everything but\n   titles (they lift and open their card). See All always shows: it's at the end of each row. */\n.dx-tv #app :is(a, button, input, [tabindex]):not([class*=\"meta-item-link\"]):focus-visible {\n    outline: 3px solid var(--dx-focus, #fff) !important;\n    outline-offset: 3px;\n    /* the ring follows each control's own shape (pills stay pills) and shows at once: the controls'\n       own transitions faded it in, and a forced corner radius squared off the pills */\n    transition: none !important;\n    /* above its neighbours, so none of them paints over the ring (z-index needs no position here:\n       the controls are flex items) */\n    z-index: 2;\n}\n\n/* A dark band between the ring and the control: the white ring stays plain to see on white\n   buttons and on bright artwork */\n.dx-tv #app :is(a, button, input, [tabindex]):not([class*=\"meta-item-link\"]):focus-visible {\n    box-shadow: 0 0 0 3px rgba(0, 0, 0, 0.85) !important;\n}\n\n/* Where a box around it would cut the ring off (the plugin's ringRoom marks those), the ring is\n   drawn just inside the control, with the dark band inside it */\n.dx-tv #app [data-dx-ring-in]:focus-visible {\n    outline-offset: -3px !important;\n    box-shadow: inset 0 0 0 6px rgba(0, 0, 0, 0.7) !important;\n}\n\n/* controls drawn square get softened corners, so their ring isn't boxy */\n.dx-tv #app :is([class*=\"nav-tab-button\"], [class*=\"horizontal-nav-bar\"] [class*=\"button-container\"], [class*=\"horizontal-nav-bar\"] [class*=\"submit-button-container\"], [class*=\"label-container\"]):focus-visible {\n    border-radius: var(--dx-radius-s);\n}\n\n/* the sort chips sit in a scroll box, which cut their ring off: room for it inside the box */\n.dx-tv #app [class*=\"selectable-inputs-container\"] [class*=\"horizontal-scroll\"] {\n    padding: 7px !important;\n    margin: -7px !important;\n}\n\n/* the billboard clips its text and buttons to its box: the ring may reach a little past it */\n.dx-tv .dx-hero-content,\n.dx-tv .dx-hero-actions {\n    overflow: clip !important;\n    overflow-clip-margin: 8px;\n}\n\n.dx-tv #app .dxl-tools {\n    padding-top: 7px !important;\n    margin-top: -7px !important;\n}\n\n.dx-tv #app [class*=\"meta-row\"] [class*=\"see-all-container\"] {\n    --dx-row-hot: 1;\n}\n\n/* TV titles: the selection moves at once, with a ring in the highlight colour. Lifts and zooms\n   that faded in and out left the last title looking selected for a moment on slower sticks. */\n.dx-tv #app [class*=\"meta-item-container\"],\n.dx-tv #app [class*=\"meta-item-container\"] [class*=\"poster-container\"],\n.dx-tv #app [class*=\"meta-item-container\"] [class*=\"poster-container\"]::after,\n.dx-tv #app [class*=\"meta-item-container\"] [class*=\"poster-image-layer\"] {\n    transition: none !important;\n}\n\n.dx-tv #app [class*=\"meta-item-container\"] [class*=\"poster-image-layer\"] {\n    transform: none !important;\n}\n\n/* the ring in the highlight colour with a dark band inside it, so it still shows on white or very\n   bright artwork */\n.dx-tv #app [class*=\"meta-item-container\"]:focus-within [class*=\"poster-container\"]::after,\n.dx-tv body #app [class*=\"discover-content\"] [class*=\"meta-item-container\"].selected:focus-within:not(.hovered):not(.active) [class*=\"poster-container\"]::after {\n    box-shadow: inset 0 0 0 3px var(--dx-focus, #fff), inset 0 0 0 6px rgba(0, 0, 0, 0.8);\n}\n\n/* TV title page: the genre and cast names, the IMDb score and the like / library buttons sit in\n   boxes that clip what spills out, which cut their rings off. Those boxes still clip, a ring's\n   width further out; the round buttons get a round ring just inside their own space. */\n.dx-tv #app [class*=\"metadetails-container\"] :is([class*=\"links-container\"], [class*=\"runtime-release-info-container\"]),\n.dx-tv #app [class*=\"meta-row\"] [class*=\"header-container\"],\n.dx-tv #app [class*=\"user-info-content\"],\n.dx-tv #app [class*=\"user-info-content\"] [class*=\"email-logout-container\"],\n.dx-tv #app [class*=\"user-info-content\"] [class*=\"buttons-container\"],\n.dx-tv #app [class*=\"session-actions\"] {\n    overflow: clip !important;\n    overflow-clip-margin: 8px;\n}\n\n.dx-tv #app [class*=\"metadetails-container\"] [class*=\"meta-info-container\"] {\n    padding-left: 8px !important;\n    margin-left: -8px !important;\n}\n\n.dx-tv #app [class*=\"metadetails-container\"] [class*=\"action-buttons-container\"] [class*=\"group-container\"] {\n    overflow: visible !important;\n}\n\n.dx-tv #app [class*=\"metadetails-container\"] [class*=\"group-container\"] > [class*=\"icon-container\"]:focus-visible {\n    border-radius: 50% !important;\n    outline-offset: -5px !important;\n    box-shadow: inset 0 0 0 8px rgba(0, 0, 0, 0.55) !important;\n}\n\n.dx-tv #app [class*=\"streams-list-container\"] [class*=\"streams-container\"] {\n    padding-top: 7px !important;\n}\n\n/* TV: the row the remote moves into settles just under the top bar (60px), heading and all (the\n   plugin's keyNav scrolls the row to its start) */\n.dx-tv #app :is([class*=\"board-row\"], [class*=\"search-row\"], [class*=\"meta-row-container\"]),\n.dx-tv .dxe-airing {\n    scroll-margin-top: 72px;\n}\n\n/* TV: a stick's graphics chip redraws whatever moves or is blurred, every frame, and the remote\n   waits behind it. The billboard's slow zoom, the rows' faded edges (each row drawn twice) and the\n   blurred Continue Watching backdrops are left out. */\n.dx-tv .dx-hero-backdrop {\n    animation: none !important;\n}\n\n/* TV: only the billboard picture on show (and one fading out) is kept on the graphics chip: each of\n   the others was a full-screen layer held in memory. The top bar turns solid at once, as its fade\n   was redrawn in full on every frame of the jump down into the rows. */\n.dx-tv .dx-hero-backdrop {\n    will-change: auto;\n}\n\n.dx-tv #app nav[class*=\"horizontal-nav-bar\"] {\n    transition: none !important;\n}\n\n/* TV: Home rows well out of view aren't drawn at all until you get near them. Every frame that\n   changed anything reworked all twenty-odd rows, which held the jump from row to row back. */\n.dx-tv #app [class*=\"board-content-\"]:not([class*=\"board-content-container\"]) > [class*=\"board-row\"] {\n    content-visibility: auto;\n    contain-intrinsic-size: auto 380px;\n}\n\n/* TV: the stream list. Stremio's own text in each row stays in the page under dx.bi's row (the\n   plugin reads it), but squeezed into a 1px box its long file names wrapped a letter to a line:\n   thousands of lines laid out again whenever the list changed, the freeze while streams arrive.\n   On a TV it isn't laid out at all, and rows out of view aren't drawn until they're near. */\n.dx-tv [data-dxv] > :not(.dxv-row):not([class*=\"menu-container\"]):not(.dxd-stream) {\n    display: none !important;\n}\n\n.dx-tv #app [class*=\"streams-list-container\"] [class*=\"streams-container\"] > [data-dxv] {\n    content-visibility: auto;\n    contain-intrinsic-size: auto 5.5rem;\n}\n\n.dx-tv #app [class*=\"meta-row\"] > [class*=\"meta-items-container\"] {\n    -webkit-mask-image: none !important;\n    mask-image: none !important;\n}\n\n/* TV: a title's lift (a 3D move) and the rows' rise kept every poster and row on a layer of its\n   own, well over 200 on Home, all reworked with each press: flat cards and rows instead (the\n   selected title keeps its ring) */\n.dx-tv #app .animation-fade-in {\n    animation: none !important;\n}\n\n.dx-tv #app [class*=\"meta-item-container\"] [class*=\"poster-container\"] {\n    transform: none !important;\n    scale: none !important;\n}\n\n/* TV: badges appear as they are, rather than fading in together (a row's worth at a time) */\n.dx-tv .dx-badge {\n    animation: none;\n}\n\n.dx-tv .dx-wide-blur {\n    filter: brightness(0.45);\n}\n\n/* TV: the page jumps instead of gliding, so the selection never waits off screen for a slow scroll\n   (rows still glide sideways: the plugin asks for that itself) */\n.dx-tv #app * {\n    scroll-behavior: auto !important;\n}\n\n/* TV: the hover card's glow and soft shadow are big blurred layers redrawn as it opens */\n.dx-tv .dx-preview-aura,\n.dx-tv .dx-preview::before {\n    display: none;\n}\n\n/* TV: the card fades and grows in place rather than unfolding from the poster's outline (a moving\n   clip the stick redrew in full on every frame), and its artwork holds still */\n.dx-tv .dx-preview {\n    scale: 0.94;\n    transition: scale 0.18s ease, opacity 0.18s ease, visibility 0s linear 0.18s;\n}\n\n.dx-tv .dx-preview.is-open {\n    scale: 1;\n    transition: scale 0.18s ease, opacity 0.18s ease, visibility 0s;\n}\n\n.dx-tv .dx-preview-inner {\n    clip-path: none !important;\n    transition: none;\n    will-change: auto;\n}\n\n.dx-tv .dx-preview-ghost {\n    display: none;\n}\n\n.dx-tv .dx-preview.is-open .dx-preview-media::before {\n    animation: none;\n}\n\n/* Kids profiles and hidden titles (plugin): titles that mustn't show, and rows left with none, are\n   out; titles still being checked keep their place but stay unseen. A kids profile has no Addons or\n   Settings tabs (the parental PIN opens them). */\n#app [data-dx-off] {\n    display: none !important;\n}\n\n#app [data-dx-pending] {\n    visibility: hidden !important;\n}\n\nbody[data-dx-kids] #app [class*=\"horizontal-nav-bar\"] a[href=\"#/addons\"],\nbody[data-dx-kids] #app [class*=\"horizontal-nav-bar\"] a[href=\"#/settings\"],\nbody[data-dx-kids] #app [class*=\"vertical-nav-bar\"] a[href=\"#/addons\"],\nbody[data-dx-kids] #app [class*=\"vertical-nav-bar\"] a[href=\"#/settings\"] {\n    display: none !important;\n}\n\n/* Phones held upright: laid out at the phone's own width, with the tabs in a bar under the thumb */\n.dx-upright #app [class*=\"main-nav-bars-container\"] > nav[class*=\"vertical-nav-bar\"],\n.dx-upright #app nav[class*=\"vertical-nav-bar\"] {\n    position: fixed !important;\n    inset: auto 0 0 0 !important;\n    z-index: 50 !important;\n    display: flex !important;\n    flex-direction: row !important;\n    justify-content: space-around !important;\n    align-items: stretch !important;\n    width: 100% !important;\n    max-width: none !important;\n    height: 3.75rem !important;\n    padding: 0 !important;\n    transform: none !important;\n    background: rgb(16, 16, 20) !important;\n    border-top: 1px solid rgba(255, 255, 255, 0.08) !important;\n}\n\n.dx-upright #app nav[class*=\"vertical-nav-bar\"] > * {\n    flex: 1 1 0 !important;\n    width: auto !important;\n    height: 100% !important;\n    margin: 0 !important;\n    min-width: 0 !important;\n}\n\n.dx-upright #app nav[class*=\"horizontal-nav-bar\"] {\n    padding: 0 0.75rem !important;\n}\n\n/* The billboard: a tall picture, with everything centred over the bottom of it */\n.dx-upright .dx-hero {\n    height: min(128vw, 68vh);\n    min-height: 0;\n    margin-bottom: 0.5rem;\n}\n\n.dx-upright .dx-hero-content {\n    position: absolute;\n    inset: auto 0 1.75rem 0 !important;\n    top: auto !important;\n    width: 100% !important;\n    max-width: none !important;\n    padding: 0 1.25rem !important;\n    align-items: center !important;\n    text-align: center;\n}\n\n.dx-upright .dx-hero-kicker,\n.dx-upright .dx-hero-desc {\n    display: none !important;\n}\n\n.dx-upright .dx-hero-content > .dx-hero-logo {\n    max-width: 70% !important;\n    max-height: 7rem !important;\n    margin: 0 auto 0.6rem !important;\n    object-position: center bottom !important;\n}\n\n.dx-upright .dx-hero-meta {\n    justify-content: center !important;\n    flex-wrap: wrap;\n}\n\n.dx-upright .dx-hero-actions {\n    width: 100% !important;\n    justify-content: center !important;\n    flex-wrap: nowrap !important;\n    gap: 0.6rem !important;\n    overflow: visible !important;\n}\n\n.dx-upright .dx-hero-actions > * {\n    flex: 1 1 0 !important;\n    min-width: 0 !important;\n    justify-content: center !important;\n    padding-left: 0.5rem !important;\n    padding-right: 0.5rem !important;\n    white-space: nowrap;\n}\n\n.dx-upright .dx-hero-dots {\n    left: 0 !important;\n    right: 0 !important;\n    bottom: 0.6rem !important;\n    justify-content: center !important;\n}\n\n.dx-upright #app [class*=\"board-content-\"]:not([class*=\"board-content-container\"]) {\n    scrollbar-width: none;\n}\n\n.dx-upright #app [class*=\"board-content-\"]:not([class*=\"board-content-container\"])::-webkit-scrollbar {\n    display: none;\n}\n\n/* Three titles across, as Android streaming apps have them */\n.dx-upright #app [class*=\"discover-content\"] [class*=\"meta-items-container\"],\n.dx-upright #app [class*=\"library-content\"] [class*=\"meta-items-container\"] {\n    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;\n    gap: 0.75rem 0.6rem !important;\n    padding: 0 0.75rem 1.5rem !important;\n}\n\n.dx-upright #app [class*=\"metadetails-container\"] [class*=\"runtime-release-info-container\"] {\n    flex-wrap: wrap !important;\n    justify-content: flex-start !important;\n    gap: 0.5rem 1rem !important;\n}\n\n/* Text sits on the picture: keep it readable over bright ones */\n.dx-upright #app [class*=\"metadetails-container\"] [class*=\"meta-preview-container\"]::before {\n    content: \"\";\n    position: fixed;\n    inset: 0;\n    z-index: 0;\n    background: rgba(0, 0, 0, 0.45);\n    pointer-events: none;\n}\n\n.dx-upright #app [class*=\"metadetails-container\"] [class*=\"meta-preview-container\"] > * {\n    position: relative;\n    z-index: 1;\n}\n\n/* A phone is touched, not steered: no remote rings */\n.dx-phone #app :is(a, button, input, [tabindex]):not([class*=\"meta-item-link\"]):focus-visible {\n    outline: none !important;\n}\n\n.dx-phone #app [class*=\"meta-item-container\"]:focus-within [class*=\"poster-container\"]::after {\n    box-shadow: none !important;\n}\n\n/* Phones on their side: the profile menu scrolls when it's taller than the screen */\n.dx-phone #app [class*=\"nav-menu-container\"] {\n    max-height: calc(100vh - 4.5rem) !important;\n    overflow-y: auto !important;\n}\n\n/* Addons page on a phone on its side: the search box gives way to the Order & backup button */\n.dx-phone .dxe-addon-btn {\n    flex: none;\n    white-space: nowrap;\n}\n\n/* =====================================================================\n   Phones held upright: the layout is one column, so what it needs is less\n   desktop spacing, a top bar that stays readable and the list closer to hand\n   ===================================================================== */\n@media only screen and (max-width: 640px) and (orientation: portrait) {\n    /* Stremio leaves room for its taller bottom bar: a band of nothing above this one */\n    :root {\n        --vertical-nav-bar-size: 3.7rem !important;\n    }\n\n    /* \"See All\" sits at the screen's edge and is always there: phones have no hover */\n    html body #app [class*=\"board-row\"] > [class*=\"header-container\"],\n    html body #app [class*=\"meta-row\"] > [class*=\"header-container\"],\n    html body #app [class*=\"meta-row\"]:has(> .dx-row-pages) > [class*=\"header-container\"] {\n        padding-right: 0.8rem !important;\n    }\n    #app .dx-row-pages {\n        display: none !important;\n    }\n    #app [class*=\"board-row\"] [class*=\"see-all-container\"],\n    #app [class*=\"meta-row\"] [class*=\"see-all-container\"] {\n        margin-left: auto !important;\n        opacity: 1 !important;\n        transform: none !important;\n    }\n\n    /* Movie and series pages: the bar stays readable over what scrolls under it */\n    #app [class*=\"metadetails-container\"] > nav[class*=\"nav-bar\"] {\n        background: linear-gradient(to bottom, rgba(10, 10, 12, 0.95) 55%, rgba(10, 10, 12, 0)) !important;\n        z-index: 3;\n    }\n    #app [class*=\"metadetails-content\"] {\n        padding-left: 0 !important;\n    }\n    #app [class*=\"metadetails-content\"] > [class*=\"meta-preview-container\"] {\n        width: 100% !important;\n        padding-top: 0 !important;\n        padding-bottom: 0.75rem !important;\n    }\n    #app [class*=\"metadetails-content\"] [class*=\"meta-info-container\"] {\n        padding: 0 1rem !important;\n    }\n    #app [class*=\"metadetails-content\"] [class*=\"meta-info-container\"] [class*=\"logo\"] {\n        max-height: 5.5rem !important;\n        margin: 0 auto 0.75rem 0 !important;\n        object-position: left center;\n    }\n    /* Genres and cast: one line each that slides, so the page isn't mostly labels */\n    #app [class*=\"metadetails-content\"] [class*=\"meta-links\"] {\n        margin-top: 0.75rem !important;\n    }\n    #app [class*=\"metadetails-content\"] [class*=\"meta-links\"] [class*=\"links-container\"] {\n        flex-wrap: nowrap !important;\n        max-height: none !important;\n        overflow-x: auto;\n        scrollbar-width: none;\n    }\n    #app [class*=\"metadetails-content\"] [class*=\"meta-links\"] [class*=\"links-container\"]::-webkit-scrollbar {\n        display: none;\n    }\n    #app [class*=\"metadetails-content\"] [class*=\"meta-links\"] [class*=\"link-container\"] {\n        flex: none !important;\n    }\n    #app [class*=\"metadetails-content\"] [class*=\"description-container\"] {\n        margin-top: 0.75rem !important;\n    }\n    #app [class*=\"metadetails-content\"] > [class*=\"meta-preview-container\"] > [class*=\"action-buttons-container\"] {\n        gap: 0.6rem !important;\n        margin-top: 0.9rem !important;\n        padding: 0 1rem !important;\n    }\n    #app [class*=\"metadetails-content\"] [class*=\"action-buttons-container\"] > * {\n        margin: 0 !important;\n    }\n    #app [class*=\"metadetails-content\"] [class*=\"videos-list\"],\n    #app [class*=\"metadetails-content\"] [class*=\"streams-list\"] {\n        width: auto !important;\n        margin: 0 0.5rem 1rem !important;\n    }\n\n    /* Search: the box gives way so the profile stays on screen */\n    #app nav[class*=\"horizontal-nav-bar\"] [class*=\"search-bar\"] {\n        flex: 1 1 auto !important;\n        width: auto !important;\n        min-width: 0 !important;\n        max-width: none !important;\n        margin: 0 !important;\n    }\n    #app nav[class*=\"horizontal-nav-bar\"] [class*=\"buttons-container\"] {\n        flex: none !important;\n    }\n\n    /* Discover: Filters clear of the edge */\n    #app [class*=\"discover-content\"] {\n        padding-right: 0.5rem !important;\n    }\n}\n";
+    return /*@bundled-theme*/"/* dx.bi — Copyright (C) 2026 dx.bi. Free software under the GNU General Public License, version 3\n   or later (see LICENSE and NOTICE.md at github.com/notdxbi/dxbi-stremio). Versions up to 2.15.9: MIT. */\n\n@import url(\"https://fonts.googleapis.com/css2?family=Inter:wght@300..800&family=Bebas+Neue&display=swap\");\n\n/* Country flags drawn the same on every OS: Windows has no flag emoji and shows letters (\"GB\")\n   instead. A flag-only font (Twemoji Country Flags, 78 KB), downloaded only when a flag is on screen. */\n@font-face {\n    font-family: \"Twemoji Country Flags\";\n    unicode-range: U+1F1E6-1F1FF, U+1F3F4, U+E0062-E0063, U+E0065, U+E0067, U+E006C, U+E006E, U+E0073-E0074, U+E0077, U+E007F;\n    src: url(\"https://cdn.jsdelivr.net/npm/country-flag-emoji-polyfill@0.1.8/dist/TwemojiCountryFlags.woff2\") format(\"woff2\");\n    font-display: swap;\n}\n\n/* =====================================================================\n   1. TOKENS\n   ===================================================================== */\n\n:root {\n    /* Accent is overridable by the plugin (Settings → dx.bi) */\n    --dx-accent: #e50914;\n    --dx-accent-hover: color-mix(in srgb, var(--dx-accent) 85%, white);\n    --dx-accent-soft: color-mix(in srgb, var(--dx-accent) 18%, transparent);\n\n    --dx-bg: #0a0a0c;\n    --dx-bg-raised: #121216;\n    --dx-surface: #17171b;\n    --dx-surface-2: #1f1f24;\n    --dx-surface-3: #29292f;\n\n    /* CastOre brand gradients */\n    --castore-grad: linear-gradient(135deg, #e50914 0%, #b20710 100%);\n    --castore-grad-hover: linear-gradient(135deg, #f01a24 0%, #c70812 100%);\n    --castore-dark-grad: linear-gradient(135deg, #232329 0%, #17171b 55%, #0a0a0c 100%);\n    --castore-dark-grad-hover: linear-gradient(135deg, #2e2e35 0%, #1f1f24 55%, #121216 100%);\n    --dx-line: rgba(255, 255, 255, 0.08);\n    --dx-line-strong: rgba(255, 255, 255, 0.16);\n\n    --dx-text: #f4f4f5;\n    --dx-text-2: #c4c4cc;\n    --dx-text-3: #8a8a96;\n\n    --dx-radius-s: 4px;\n    --dx-radius: 8px;\n    --dx-radius-l: 14px;\n\n    --dx-gutter: clamp(1.25rem, 4vw, 4.5rem);\n    --dx-nav-h: 4.25rem;\n    --dx-cols: 7;\n\n    --dx-ease: cubic-bezier(0.22, 0.61, 0.36, 1);\n    --dx-ease-out: cubic-bezier(0.16, 1, 0.3, 1);\n    --dx-shadow-1: 0 2px 10px rgba(0, 0, 0, 0.35);\n    --dx-shadow-2: 0 18px 50px rgba(0, 0, 0, 0.6);\n\n    /* Stremio's own variables — recolours every stock component at once */\n    --primary-background-color: var(--dx-bg);\n    --secondary-background-color: var(--dx-bg);\n    --primary-foreground-color: var(--dx-text);\n    --secondary-foreground-color: var(--dx-bg);\n    --primary-accent-color: var(--dx-accent);\n    --secondary-accent-color: var(--dx-accent);\n    --tertiary-accent-color: #f5c518;\n    --overlay-color: rgba(255, 255, 255, 0.07);\n    --modal-background-color: var(--dx-surface);\n    --outer-glow: 0 0 0 transparent;\n    --border-radius: var(--dx-radius);\n    --horizontal-nav-bar-size: var(--dx-nav-h);\n    --color-placeholder: rgba(255, 255, 255, 0.05);\n    --color-placeholder-background: rgba(255, 255, 255, 0.04);\n}\n\n/* Stremio's newer colour variables (its colour themes write them on :root at run time, after this\n   sheet: html:root outranks them). Its purple showed on the Interface zoom slider, radio buttons,\n   the avatar ring and selected filters. */\nhtml:root {\n    --accent-color: var(--dx-accent);\n    --accent-background-color: var(--dx-accent);\n    --background-color-primary: var(--dx-bg);\n    --background-color-secondary: var(--dx-surface-2);\n    --modal-background-color: var(--dx-surface);\n    --overlay-background-color: rgba(0, 0, 0, 0.65);\n    --drop-shadow-color: rgba(0, 0, 0, 0.6);\n}\n\n@media (max-width: 2200px) { :root { --dx-cols: 7; --dx-wide-cols: 4.6; } }\n@media (max-width: 1800px) { :root { --dx-cols: 6; --dx-wide-cols: 4.2; } }\n@media (max-width: 1400px) { :root { --dx-cols: 5; --dx-wide-cols: 3.6; } }\n@media (max-width: 1050px) { :root { --dx-cols: 4; --dx-wide-cols: 2.6; } }\n@media (min-width: 2201px) { :root { --dx-cols: 8; --dx-wide-cols: 5.4; } }\n/* Phones held upright: ~2.7 posters across (dxbi.zip's ~140px phone cards, Stremio's own phone\n   app), big enough to aim a thumb at; four across left them ~75px wide */\n@media only screen and (max-width: 640px) and (orientation: portrait) { :root { --dx-cols: 2.7; --dx-wide-cols: 1.6; } }\n\n/* =====================================================================\n   2. BASE\n   ===================================================================== */\n\nhtml,\nhtml body {\n    background: var(--dx-bg) !important;\n    font-family: \"Twemoji Country Flags\", \"Inter\", \"PlusJakartaSans\", system-ui, sans-serif !important;\n    -webkit-font-smoothing: antialiased;\n    text-rendering: optimizeLegibility;\n}\n\n#app,\n#app * {\n    font-family: \"Twemoji Country Flags\", \"Inter\", \"PlusJakartaSans\", system-ui, sans-serif;\n}\n\n::selection {\n    background: var(--dx-accent);\n    color: #fff;\n}\n\n/* Thin, but a thumb you can see and drag (at 14% white the stream list's scrollbar was all but\n   invisible: \"no bar to drag when choosing servers\") */\n* {\n    scrollbar-width: thin;\n    scrollbar-color: rgba(255, 255, 255, 0.32) transparent;\n}\n\n::-webkit-scrollbar {\n    width: 8px;\n    height: 8px;\n}\n\n::-webkit-scrollbar-thumb {\n    background: rgba(255, 255, 255, 0.32);\n    border-radius: 8px;\n}\n\n::-webkit-scrollbar-track {\n    background: transparent;\n}\n\n/* Smooth page entry */\n#app .animation-fade-in {\n    animation: dx-rise 0.5s var(--dx-ease-out) both !important;\n}\n\n@keyframes dx-rise {\n    from { opacity: 0; transform: translateY(10px); }\n    to { opacity: 1; transform: none; }\n}\n\n@keyframes dx-fade {\n    from { opacity: 0; }\n    to { opacity: 1; }\n}\n\n/* =====================================================================\n   3. TOP NAVIGATION (main pages)\n   ===================================================================== */\n\n#app [class*=\"main-nav-bars-container\"] > nav[class*=\"horizontal-nav-bar\"] {\n    z-index: 5;\n    height: var(--dx-nav-h);\n    padding: 0 var(--dx-gutter);\n    gap: 1.25rem;\n    justify-content: flex-start;\n    background: var(--dx-bg);\n    transition: background-color 0.35s var(--dx-ease), box-shadow 0.35s var(--dx-ease);\n}\n\n/* Board: header floats over the billboard and turns solid on scroll */\nbody[data-dx-route=\"board\"] #app [class*=\"main-nav-bars-container\"] > nav[class*=\"horizontal-nav-bar\"] {\n    background: linear-gradient(180deg, rgba(0, 0, 0, 0.72) 0%, rgba(0, 0, 0, 0.25) 70%, transparent 100%);\n}\n\nbody.dx-scrolled #app [class*=\"main-nav-bars-container\"] > nav[class*=\"horizontal-nav-bar\"],\nbody #app [class*=\"main-nav-bars-container\"] > nav[class*=\"horizontal-nav-bar\"][data-dx-scrolled] {\n    background-color: rgba(10, 10, 12, 0.97);\n    box-shadow: 0 1px 0 var(--dx-line), 0 10px 30px rgba(0, 0, 0, 0.35);\n}\n\n/* Wordmark */\n#app nav[class*=\"horizontal-nav-bar\"] [class*=\"logo-container\"] {\n    flex: none;\n    margin-right: auto;\n    width: auto;\n    height: var(--dx-nav-h);\n    justify-content: flex-start;\n    order: 0;\n}\n\n#app nav[class*=\"horizontal-nav-bar\"] [class*=\"logo-container\"] img {\n    display: none !important;\n}\n\n/* CastOre logo (simple-mark, transparent background) instead of the DX.BI wordmark */\n#app nav[class*=\"horizontal-nav-bar\"] [class*=\"logo-container\"]::before {\n    content: \"\";\n    display: block;\n    width: 2.9rem;\n    height: 2.9rem;\n    background: url(\"data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiPz4KPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDI0IDEwMjQiIHdpZHRoPSIxMDI0IiBoZWlnaHQ9IjEwMjQiPgogIDwhLS0gU3RyZW1pb1BsdXMga2l0IHNpbXBsZS1tYXJrLiBCYXNlZCBvbiBsb2dvLWZpbmFsLXNvbG8gKG9uZSByZWN0YW5nbGUsIG5vIGJhY2sgY2FyZCkuCiAgICAgICBGbGF0dGVuZWQsIG5vIGRyb3Agc2hhZG93cywgc2xpZ2h0bHkgYm9sZGVyIGJhciBhbmQgZW1ibGVtIHNvIGl0IHJlYWRzIGF0IDE24oCTMzJweC4KICAgICAgIFJvdGF0ZWQgOTDCsCBDQ1csIFYgdGlwIHBvaW50cyByaWdodC4gVHJhbnNwYXJlbnQgYmFja2dyb3VuZC4gLS0+CiAgPGcgaWQ9Im1hcmsiIHRyYW5zZm9ybT0icm90YXRlKC05MCwgNTEyLCA1MTIpIj4KICAgIDxyZWN0IHg9IjEzNiIgeT0iMTEyIiB3aWR0aD0iNjk2IiBoZWlnaHQ9IjY5NiIgcng9IjEzOCIgZmlsbD0iIzIyMjIyNiIvPgogICAgPGcgaWQ9ImVtYmxlbSIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNDg0LDUyNikgc2NhbGUoMC45NykgdHJhbnNsYXRlKC00ODQsLTUyNikiPgogICAgICA8ZyBpZD0idG9wLWJhciI+CiAgICAgICAgPHJlY3QgeD0iMTc2IiB5PSIxMzAiIHdpZHRoPSI2MTYiIGhlaWdodD0iMTAwIiByeD0iNTAiIGZpbGw9IiNFNTA5MTQiLz4KICAgICAgPC9nPgogICAgICA8ZyBpZD0idmVlIj4KICAgICAgICA8cGF0aCBkPSJNMTg1LjExLDMzMi4xNyBMNDMyLjUyLDg4Ni4wMCBMNTM1LjQ4LDg4Ni4wMCBMMjcwLjk0LDI5My44MyBBNDcuMCw0Ny4wIDAgMCAwIDE4NS4xMSwzMzIuMTcgWiIgZmlsbD0iI0U1MDkxNCIvPgogICAgICAgIDxwYXRoIGQ9Ik03ODIuODksMzMyLjE3IEw1MzUuNDgsODg2LjAwIEw0MzIuNTIsODg2LjAwIEw2OTcuMDYsMjkzLjgzIEE0Ny4wLDQ3LjAgMCAwIDEgNzgyLjg5LDMzMi4xNyBaIiBmaWxsPSIjRTUwOTE0Ii8+CiAgICAgIDwvZz4KICAgIDwvZz4KICA8L2c+Cjwvc3ZnPgo=\") center / contain no-repeat;\n    filter: drop-shadow(0 2px 10px rgba(0, 0, 0, 0.45));\n}\n\n\n/* CastOre: original Stremio side bar, recoloured */\n#app [class*=\"main-nav-bars-container\"] > nav[class*=\"vertical-nav-bar\"] {\n    background: var(--dx-bg);\n}\n\n#app nav[class*=\"vertical-nav-bar\"] a[class*=\"nav-tab-button\"] svg {\n    color: var(--dx-text-3);\n    transition: color 0.25s var(--dx-ease), filter 0.25s var(--dx-ease);\n}\n\n#app nav[class*=\"vertical-nav-bar\"] a[class*=\"nav-tab-button\"]:hover svg,\n#app nav[class*=\"vertical-nav-bar\"] a[class*=\"nav-tab-button\"]:focus-visible svg {\n    color: var(--dx-text);\n}\n\n#app nav[class*=\"vertical-nav-bar\"] a[class*=\"nav-tab-button\"].selected svg {\n    color: var(--dx-accent);\n    filter: drop-shadow(0 0 6px rgba(229, 9, 20, 0.45));\n}\n\n/* Hover effects below set a variable on the hovered element itself, never \"hovered [class*=x]\":\n   that shape makes the browser restyle the whole page on every hover change. */\n#app nav[class*=\"vertical-nav-bar\"] a[class*=\"nav-tab-button\"]:hover,\n#app nav[class*=\"vertical-nav-bar\"] a[class*=\"nav-tab-button\"]:focus-visible {\n    --dx-nav-label: var(--dx-text);\n}\n\n#app nav[class*=\"vertical-nav-bar\"] a[class*=\"nav-tab-button\"].selected [class*=\"label\"] {\n    color: #fff;\n    font-weight: 700;\n}\n\n\n/* Search: original Stremio layout, CastOre shades only */\n#app [class*=\"main-nav-bars-container\"] nav[class*=\"horizontal-nav-bar\"] [class*=\"search-bar-container\"] {\n    background: var(--dx-surface);\n    border: 1px solid var(--dx-line);\n    transition: background-color 0.25s, border-color 0.25s;\n}\n\n#app [class*=\"main-nav-bars-container\"] nav[class*=\"horizontal-nav-bar\"] [class*=\"search-bar-container\"]:hover,\n#app [class*=\"main-nav-bars-container\"] nav[class*=\"horizontal-nav-bar\"] [class*=\"search-bar-container\"]:focus-visible {\n    background: rgba(255, 255, 255, 0.09);\n}\n\n#app [class*=\"main-nav-bars-container\"] nav[class*=\"horizontal-nav-bar\"] [class*=\"search-bar-container\"]:focus-within,\n#app [class*=\"main-nav-bars-container\"] nav[class*=\"horizontal-nav-bar\"] [class*=\"search-bar-container\"].active {\n    background: var(--dx-bg-raised);\n    border-color: rgba(229, 9, 20, 0.55);\n}\n\n#app nav[class*=\"horizontal-nav-bar\"] [class*=\"search-bar-container\"] [class*=\"search-input\"],\n#app nav[class*=\"horizontal-nav-bar\"] [class*=\"search-bar-container\"] input {\n    color: var(--dx-text);\n}\n\n#app nav[class*=\"horizontal-nav-bar\"] [class*=\"search-bar-container\"] [class*=\"placeholder-label\"] {\n    color: var(--dx-text-3);\n    opacity: 1;\n}\n\n\n#app nav[class*=\"horizontal-nav-bar\"] [class*=\"search-bar-container\"] svg {\n    color: var(--dx-text-2);\n    opacity: 1;\n}\n\n/* Right-hand buttons */\n#app nav[class*=\"horizontal-nav-bar\"] [class*=\"buttons-container\"] {\n    flex: none;\n    order: 2;\n    gap: 0.35rem;\n}\n\n#app nav[class*=\"horizontal-nav-bar\"] [class*=\"buttons-container\"] > [class*=\"button-container\"] {\n    height: 2.5rem;\n    min-width: 2.5rem;\n    border-radius: var(--dx-radius);\n    background: transparent;\n    transition: background-color 0.2s;\n}\n\n#app nav[class*=\"horizontal-nav-bar\"] [class*=\"buttons-container\"] > [class*=\"button-container\"]:hover,\n#app nav[class*=\"horizontal-nav-bar\"] [class*=\"buttons-container\"] > [class*=\"button-container\"]:focus-visible {\n    background: var(--castore-dark-grad-hover);\n    box-shadow: inset 0 0 0 1px rgba(229, 9, 20, 0.35);\n}\n\n#app nav[class*=\"horizontal-nav-bar\"] [class*=\"buttons-container\"] svg {\n    width: 1.3rem;\n    height: 1.3rem;\n    color: var(--dx-text);\n    opacity: 0.9;\n}\n\n#app nav[class*=\"horizontal-nav-bar\"] [class*=\"avatar\"] {\n    width: 2rem;\n    height: 2rem;\n    border: 0 !important;\n    border-radius: var(--dx-radius-s) !important;\n}\n\n#app nav[class*=\"horizontal-nav-bar\"] [class*=\"avatar\"] img {\n    border-radius: var(--dx-radius-s) !important;\n}\n\nbody[data-dx-route=\"board\"] #app [class*=\"board-container\"] [class*=\"nav-content-container\"] {\n    top: 0;\n}\n\n/* =====================================================================\n   4. BOARD — rows become carousels\n   ===================================================================== */\n\n#app [class*=\"board-content-\"]:not([class*=\"board-content-container\"]) {\n    padding: 0 0 4rem 0 !important;\n    overflow-x: hidden;\n    scroll-behavior: smooth;\n}\n\n/* No billboard (plugin off): keep rows clear of the floating header */\n#app [class*=\"board-content-\"]:not([class*=\"board-content-container\"]):not(:has(> .dx-hero)) {\n    padding-top: calc(var(--dx-nav-h) + 1rem) !important;\n}\n\n#app [class*=\"board-content-\"]:not([class*=\"board-content-container\"]) [class*=\"board-row\"],\n#app [class*=\"search-content\"] [class*=\"search-row\"] {\n    position: relative;\n    margin: 0 0 1.4rem 0 !important;\n}\n\n/* Rows that only show an addon error are noise — hide them */\n#app [class*=\"board-content-\"]:not([class*=\"board-content-container\"]) [class*=\"board-row\"]:has(> [class*=\"message-container\"]),\n#app [class*=\"search-content\"] [class*=\"search-row\"]:has(> [class*=\"message-container\"]) {\n    display: none !important;\n}\n\n#app [class*=\"meta-row\"] > [class*=\"header-container\"] {\n    padding: 0 var(--dx-gutter) !important;\n    margin: 0 0 0.1rem 0;\n    height: 2.5rem;\n}\n\n#app [class*=\"meta-row\"] > [class*=\"header-container\"] [class*=\"title-container\"] {\n    font-size: clamp(1.05rem, 1.25vw, 1.45rem) !important;\n    font-weight: 700 !important;\n    letter-spacing: -0.005em;\n    color: var(--dx-text);\n    max-height: none;\n}\n\n#app [class*=\"meta-row\"] > [class*=\"header-container\"] [class*=\"title-container\"] [class*=\"title\"] {\n    font-size: inherit !important;\n    font-weight: inherit !important;\n}\n\n#app [class*=\"meta-row\"] [class*=\"see-all-container\"] {\n    height: 2rem;\n    padding: 0 0.4rem 0 0.75rem;\n    border-radius: var(--dx-radius-s);\n    opacity: var(--dx-row-hot, 0);\n    transform: translateX(calc(6px * (var(--dx-row-hot, 0) - 1)));\n    transition: opacity 0.3s, transform 0.3s var(--dx-ease-out), background-color 0.2s;\n}\n\n#app [class*=\"meta-row\"]:hover,\n#app [class*=\"meta-row\"]:focus-visible {\n    --dx-row-hot: 1;\n}\n\n/* (set on See All alone: on the whole row it would restyle every title in it at each key press) */\n#app [class*=\"meta-row\"]:focus-within [class*=\"see-all-container\"] {\n    --dx-row-hot: 1;\n}\n\n#app [class*=\"meta-row\"] [class*=\"see-all-container\"]:hover,\n#app [class*=\"meta-row\"] [class*=\"see-all-container\"]:focus-visible {\n    background: rgba(255, 255, 255, 0.07);\n}\n\n#app [class*=\"meta-row\"] [class*=\"see-all-container\"] [class*=\"label\"] {\n    font-size: 0.82rem;\n    font-weight: 600;\n    color: var(--dx-text-2);\n}\n\n#app [class*=\"meta-row\"] [class*=\"see-all-container\"] svg {\n    height: 1rem;\n    color: var(--dx-text-2);\n}\n\n/* Rows fade softly into the screen edges: titles that slide aside for a hover card (or peek in\n   from a scrolled row) glide out of view instead of being sliced off at the edge */\n#app [class*=\"board-content-\"]:not([class*=\"board-content-container\"]) [class*=\"meta-row\"] > [class*=\"meta-items-container\"],\n#app [class*=\"search-content\"] [class*=\"meta-row\"] > [class*=\"meta-items-container\"] {\n    -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 calc(var(--dx-gutter) - 0.6rem), #000 calc(100% - var(--dx-gutter) + 0.6rem), transparent 100%);\n    mask-image: linear-gradient(90deg, transparent 0, #000 calc(var(--dx-gutter) - 0.6rem), #000 calc(100% - var(--dx-gutter) + 0.6rem), transparent 100%);\n}\n\n/* The track */\n#app [class*=\"board-content-\"]:not([class*=\"board-content-container\"]) [class*=\"meta-row\"] > [class*=\"meta-items-container\"],\n#app [class*=\"search-content\"] [class*=\"meta-row\"] > [class*=\"meta-items-container\"] {\n    display: flex !important;\n    flex-wrap: nowrap;\n    overflow-x: auto !important;\n    overflow-y: hidden !important;\n    scroll-behavior: smooth;\n    scroll-snap-type: x proximity;\n    scroll-padding-inline: var(--dx-gutter);\n    scrollbar-width: none;\n    padding: 0.9rem calc(var(--dx-gutter) - 0.35rem) 1.1rem;\n    margin: -0.65rem 0 -0.35rem;\n    overscroll-behavior-x: contain;\n}\n\n#app [class*=\"board-content-\"]:not([class*=\"board-content-container\"]) [class*=\"meta-row\"] > [class*=\"meta-items-container\"]::-webkit-scrollbar,\n#app [class*=\"search-content\"] [class*=\"meta-row\"] > [class*=\"meta-items-container\"]::-webkit-scrollbar {\n    display: none;\n}\n\n/* Show every item (stock hides some by screen width) */\n#app [class*=\"board-content-\"]:not([class*=\"board-content-container\"]) [class*=\"meta-row\"] > [class*=\"meta-items-container\"] > *,\n#app [class*=\"search-content\"] [class*=\"meta-row\"] > [class*=\"meta-items-container\"] > * {\n    display: block !important;\n    flex: 0 0 calc(100% / var(--dx-cols)) !important;\n    max-width: none !important;\n    padding: 0 0.35rem !important;\n    scroll-snap-align: start;\n}\n\n#app [class*=\"board-content-\"]:not([class*=\"board-content-container\"]) [class*=\"meta-row\"] > [class*=\"meta-items-container\"] > *:empty,\n#app [class*=\"search-content\"] [class*=\"meta-row\"] > [class*=\"meta-items-container\"] > *:empty {\n    display: none !important;\n}\n\n/* Landscape rows (and Continue Watching, made landscape by the plugin) */\n#app [class*=\"board-content-\"]:not([class*=\"board-content-container\"]) [class*=\"board-row-landscape\"] > [class*=\"meta-items-container\"] > *,\n#app [class*=\"board-content-\"]:not([class*=\"board-content-container\"]) [class*=\"continue-watching-row\"][data-dx-wide-row] > [class*=\"meta-items-container\"] > * {\n    flex-basis: calc(100% / var(--dx-wide-cols, 4)) !important;\n}\n\n/* =====================================================================\n   5. POSTER CARDS (everywhere)\n   ===================================================================== */\n\n#app [class*=\"meta-item-container\"] {\n    padding: 0.5rem 0.35rem;\n    transition: transform 0.35s var(--dx-ease-out);\n}\n\n#app [class*=\"meta-item-container\"] [class*=\"poster-container\"] {\n    border-radius: var(--dx-radius) !important;\n    background: var(--dx-surface);\n    box-shadow: none !important;\n    overflow: hidden;\n    transform: translate3d(0, calc(-4px * var(--dx-card-focus, 0)), 0) scale(calc(1 + 0.035 * var(--dx-card-focus, 0)));\n    transition: transform 0.35s var(--dx-ease-out), box-shadow 0.35s var(--dx-ease-out) !important;\n}\n\n#app [class*=\"meta-item-container\"] [class*=\"poster-container\"]::after {\n    content: \"\";\n    position: absolute;\n    inset: 0;\n    border-radius: inherit;\n    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.06);\n    pointer-events: none;\n    z-index: 5;\n    transition: box-shadow 0.3s;\n}\n\n#app [class*=\"meta-item-container\"]:is(.hovered, .active, .selected) [class*=\"poster-container\"] {\n    box-shadow: var(--dx-shadow-2) !important;\n    transform: translateY(-4px) scale(1.035);\n}\n\n/* Titles on anime artwork (plugin): the name over a soft shade at the bottom of the card */\n.dx-anime-title {\n    position: absolute;\n    z-index: 4;\n    left: 0;\n    right: 0;\n    bottom: 0;\n    padding: 2.2rem 0.6rem 0.55rem;\n    background: linear-gradient(to top, rgba(0, 0, 0, 0.88), rgba(0, 0, 0, 0.55) 55%, transparent);\n    color: #fff;\n    font-size: 0.92rem;\n    font-weight: 700;\n    line-height: 1.2;\n    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.7);\n    display: -webkit-box;\n    -webkit-line-clamp: 2;\n    -webkit-box-orient: vertical;\n    overflow: hidden;\n    pointer-events: none;\n}\n\n/* Discover selects its first title by itself (to fill its side panel): no lift or ring for that one\n   until a title is picked (the plugin sets the flag) */\nbody:not(.dx-discover-picked) #app [class*=\"discover-content\"] [class*=\"meta-item-container\"].selected:not(.hovered):not(.active) [class*=\"poster-container\"] {\n    box-shadow: none !important;\n    transform: none;\n}\n\nbody:not(.dx-discover-picked) #app [class*=\"discover-content\"] [class*=\"meta-item-container\"].selected:not(.hovered):not(.active) [class*=\"poster-container\"]::after {\n    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.06);\n}\n\n/* keyboard highlight: the poster lifts like it does under the mouse, and the hover card shows\n   what's selected: no outline or ring around the card */\n#app [class*=\"meta-item-link\"]:focus-visible {\n    --dx-card-focus: 1;\n    outline: none !important;\n}\n\n#app [class*=\"meta-item-container\"]:active:not(.active) {\n    --dx-card-press: 1;\n}\n\n#app [class*=\"meta-item-container\"] [class*=\"poster-container\"] {\n    scale: calc(1 - 0.03 * var(--dx-card-press, 0));\n}\n\n#app [class*=\"meta-item-container\"]:is(.hovered, .active, .selected) [class*=\"poster-container\"]::after {\n    box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.85);\n}\n\n#app [class*=\"meta-item-container\"] [class*=\"poster-image-layer\"] {\n    transition: transform 0.6s var(--dx-ease-out) !important;\n}\n\n#app [class*=\"meta-item-container\"].hovered [class*=\"poster-image-layer\"] {\n    transform: scale(1.04) !important;\n}\n\n#app [class*=\"meta-item-container\"] [class*=\"poster-image\"] {\n    object-fit: cover;\n}\n\n\n/* Library: no ring, lift or zoom under the mouse (a grid of posters reads calmer); the poster\n   just brightens a little */\n#app [class*=\"library-content\"] [class*=\"meta-item-container\"]:is(.hovered, .active, .selected) [class*=\"poster-container\"] {\n    box-shadow: none !important;\n    transform: none;\n}\n\n#app [class*=\"library-content\"] [class*=\"meta-item-container\"]:is(.hovered, .active, .selected) [class*=\"poster-container\"]::after {\n    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.06);\n}\n\n#app [class*=\"library-content\"] [class*=\"meta-item-container\"] [class*=\"poster-image-layer\"] {\n    transition: filter 0.25s var(--dx-ease) !important;\n}\n\n#app [class*=\"library-content\"] [class*=\"meta-item-container\"].hovered [class*=\"poster-image-layer\"] {\n    transform: none !important;\n    filter: brightness(1.12);\n}\n\n/* Titles under cards: quiet, single line */\n#app [class*=\"meta-item-container\"] [class*=\"title-bar-container\"] {\n    height: auto;\n    min-height: 0;\n    padding: 0.55rem 0.15rem 0 0.15rem;\n    justify-content: flex-start;\n}\n\n#app [class*=\"meta-item-container\"] [class*=\"title-bar-container\"] [class*=\"title-label\"] {\n    padding: 0;\n    font-size: 0.85rem;\n    font-weight: 500;\n    color: var(--dx-text-2);\n    text-align: left;\n    white-space: nowrap;\n    text-overflow: ellipsis;\n    max-height: 1.3em;\n    transition: color 0.2s;\n}\n\n#app [class*=\"meta-item-container\"].hovered [class*=\"title-bar-container\"] [class*=\"title-label\"] {\n    color: var(--dx-text);\n}\n\n/* Rows on Home/Search: artwork only, like the real thing (titles live in the preview card) */\n#app [class*=\"board-content-\"]:not([class*=\"board-content-container\"]) [class*=\"meta-row\"] [class*=\"meta-item-container\"] [class*=\"title-bar-container\"],\n#app [class*=\"search-content\"] [class*=\"meta-row\"] [class*=\"meta-item-container\"] [class*=\"title-bar-container\"] {\n    display: none;\n}\n\n/* Progress */\n#app [class*=\"meta-item-container\"] [class*=\"progress-bar-layer\"] {\n    left: 0.6rem;\n    right: 0.6rem;\n    bottom: 0.6rem;\n    height: 3px;\n    border-radius: 3px;\n    overflow: hidden;\n}\n\n#app [class*=\"progress-bar-layer\"] [class*=\"progress-bar-background\"] {\n    background: rgba(255, 255, 255, 0.28) !important;\n    opacity: 1 !important;\n}\n\n#app [class*=\"progress-bar-layer\"] [class*=\"progress-bar\"]:not([class*=\"background\"]),\n#app [class*=\"progress-bar-container\"] [class*=\"progress-bar\"]:not([class*=\"background\"]) {\n    background: var(--dx-accent) !important;\n}\n\n/* Play overlay on Continue Watching */\n#app [class*=\"meta-item-container\"] [class*=\"play-icon-layer\"] {\n    opacity: 0;\n    transition: opacity 0.25s;\n}\n\n#app [class*=\"meta-item-container\"].hovered [class*=\"play-icon-layer\"] {\n    opacity: 1;\n}\n\n#app [class*=\"meta-item-container\"] [class*=\"play-icon-background\"] {\n    background: rgba(0, 0, 0, 0.55) !important;\n    border: 2px solid rgba(255, 255, 255, 0.9);\n    opacity: 1 !important;\n    backdrop-filter: blur(6px);\n}\n\n#app [class*=\"meta-item-container\"].hovered [class*=\"play-icon-background\"] {\n    background: var(--dx-accent) !important;\n    border-color: var(--dx-accent);\n}\n\n#app [class*=\"meta-item-container\"] [class*=\"play-icon-outer\"] {\n    display: none;\n}\n\n/* Watched tick */\n#app [class*=\"meta-item-container\"] [class*=\"watched-icon-layer\"] {\n    background: rgba(0, 0, 0, 0.7);\n    border-radius: 50%;\n    backdrop-filter: blur(4px);\n}\n\n#app [class*=\"meta-item-container\"] [class*=\"watched-icon\"] {\n    color: #fff;\n}\n\n/* \"New episodes\" stack */\n#app [class*=\"meta-item-container\"] [class*=\"new-videos\"] [class*=\"layer\"]:last-child {\n    background: var(--dx-accent) !important;\n    border-radius: var(--dx-radius-s);\n}\n\n#app [class*=\"meta-item-container\"] [class*=\"new-videos\"] [class*=\"layer\"]:not(:last-child) {\n    background: color-mix(in srgb, var(--dx-accent) 55%, black) !important;\n}\n\n#app [class*=\"meta-item-container\"] [class*=\"new-videos\"] [class*=\"label\"],\n#app [class*=\"meta-item-container\"] [class*=\"new-videos\"] svg {\n    color: #fff !important;\n}\n\n/* Dismiss on Continue Watching: a slim glass tab that opens out into \"Remove\" when pointed at.\n   It takes the corner from the \"+N new episodes\" badge while the card is hovered. */\n#app [class*=\"meta-item-container\"] [class*=\"dismiss-icon-layer\"] {\n    z-index: 7 !important;\n    top: 0.6rem;\n    left: auto;\n    right: 0.6rem;\n    width: auto !important;\n    height: 1.55rem !important;\n    min-width: 1.55rem;\n    padding: 0 0.42rem;\n    display: flex;\n    align-items: center;\n    justify-content: center;\n    border-radius: 0.4rem;\n    background: rgba(12, 12, 14, 0.62);\n    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.16), 0 4px 14px rgba(0, 0, 0, 0.35);\n    backdrop-filter: blur(8px);\n    opacity: 0;\n    transform: translateY(-2px);\n    transition: opacity 0.18s ease, transform 0.18s ease, background-color 0.15s ease, box-shadow 0.15s ease;\n}\n\n#app [class*=\"meta-item-container\"].hovered [class*=\"dismiss-icon-layer\"],\n#app [class*=\"meta-item-container\"] [class*=\"dismiss-icon-layer\"]:focus-visible {\n    opacity: 1;\n    transform: none;\n}\n\n#app [class*=\"meta-item-container\"] [class*=\"dismiss-icon-backdrop\"] {\n    display: none !important;\n}\n\n#app [class*=\"meta-item-container\"] [class*=\"dismiss-icon-layer\"] svg {\n    position: static !important;\n    flex: none;\n    width: 0.62rem !important;\n    height: 0.62rem !important;\n    color: #fff !important;\n    fill: currentColor !important;\n    opacity: 1;\n}\n\n#app [class*=\"meta-item-container\"] [class*=\"dismiss-icon-layer\"]::before {\n    content: \"Remove\";\n    max-width: 0;\n    overflow: hidden;\n    white-space: nowrap;\n    color: #fff;\n    font: 600 0.72rem/1 Inter, system-ui, sans-serif;\n    letter-spacing: 0.02em;\n    transition: max-width 0.22s ease, margin 0.22s ease;\n}\n\n#app [class*=\"meta-item-container\"] [class*=\"dismiss-icon-layer\"]:hover,\n#app [class*=\"meta-item-container\"] [class*=\"dismiss-icon-layer\"]:focus-visible {\n    background: var(--dx-accent);\n    box-shadow: 0 4px 16px color-mix(in srgb, var(--dx-accent) 45%, transparent);\n}\n\n#app [class*=\"meta-item-container\"] [class*=\"dismiss-icon-layer\"]:hover::before,\n#app [class*=\"meta-item-container\"] [class*=\"dismiss-icon-layer\"]:focus-visible::before {\n    max-width: 4.5rem;\n    margin-right: 0.4rem;\n}\n\n/* the \"+N\" badge steps aside while the remove tab is showing */\n#app [class*=\"meta-item-container\"] [class*=\"new-videos\"] {\n    transition: opacity 0.18s ease;\n}\n\n#app [class*=\"continue-watching-row\"] [class*=\"meta-item-container\"].hovered [class*=\"new-videos\"] {\n    opacity: 0;\n}\n\n/* Card menu dots */\n#app [class*=\"meta-item-container\"] [class*=\"menu-label-container\"] {\n    border-radius: var(--dx-radius-s);\n}\n\n/* Placeholders while loading */\n#app [class*=\"meta-row-placeholder-container\"] [class*=\"poster-container\"],\n#app [class*=\"meta-item-placeholder\"] [class*=\"poster-container\"],\n#app [class*=\"placeholder\"] [class*=\"poster-container\"] {\n    border-radius: var(--dx-radius) !important;\n    /* static on purpose: rows from broken addons stay placeholders forever, and an endless\n       animation on dozens of them would cost CPU the whole time Home is open */\n    background: var(--dx-surface) !important;\n    animation: none !important;\n}\n\n#app [class*=\"meta-row-placeholder-container\"] [class*=\"title-bar-container\"],\n#app [class*=\"meta-row-placeholder-container\"] [class*=\"title-label\"] {\n    display: none;\n}\n\n#app [class*=\"meta-row-placeholder-container\"] [class*=\"header-container\"] [class*=\"title-container\"] {\n    width: 14rem;\n    height: 1.1rem;\n    border-radius: var(--dx-radius-s);\n    background: var(--dx-surface);\n    color: transparent !important;\n}\n\n\n/* =====================================================================\n   6. BILLBOARD (built by the plugin)\n   ===================================================================== */\n\n.dx-hero {\n    position: relative;\n    width: 100%;\n    height: min(82vh, 56.25vw);\n    min-height: 26rem;\n    margin-bottom: -6vw;\n    overflow: hidden;\n    background: var(--dx-bg);\n    isolation: isolate;\n    animation: dx-fade 0.8s var(--dx-ease) both;\n}\n\n.dx-hero-slide {\n    position: absolute;\n    inset: 0;\n    pointer-events: none;\n}\n\n.dx-hero-slide.is-active {\n    pointer-events: auto;\n}\n\n/* Only the pictures cross-fade; the text is handled separately so it never looks washed out */\n.dx-hero-backdrop {\n    position: absolute;\n    inset: 0;\n    opacity: 0;\n    background-size: cover;\n    background-position: center 20%;\n    transform: scale(1.06);\n    transform-origin: 70% 40%;\n    transition: opacity 1.2s cubic-bezier(0.4, 0, 0.2, 1);\n    will-change: transform, opacity;\n}\n\n.dx-hero-slide.is-active .dx-hero-backdrop {\n    opacity: 1;\n}\n\n/* The slow zoom keeps running on the outgoing picture until it has faded (class managed by the plugin) */\n.dx-hero-backdrop.kb {\n    animation: dx-kenburns 16s linear both;\n}\n\n@keyframes dx-kenburns {\n    from { transform: scale(1.06) translate3d(0, 0, 0); }\n    to { transform: scale(1.14) translate3d(-1.2%, -1%, 0); }\n}\n\n.dx-hero-shade {\n    position: absolute;\n    inset: 0;\n    z-index: 1;\n    pointer-events: none;\n    background:\n        linear-gradient(90deg, rgba(10, 10, 12, 0.92) 0%, rgba(10, 10, 12, 0.6) 28%, rgba(10, 10, 12, 0.08) 58%, transparent 75%),\n        linear-gradient(0deg, var(--dx-bg) 0%, rgba(10, 10, 12, 0.75) 14%, rgba(10, 10, 12, 0) 42%),\n        linear-gradient(180deg, rgba(0, 0, 0, 0.45) 0%, transparent 18%);\n}\n\n.dx-hero-content {\n    position: absolute;\n    z-index: 2;\n    left: var(--dx-gutter);\n    bottom: calc(6vw + 4.5rem);\n    /* never higher than just under the top bar: on short screens (phones on their side, small\n       windows) the logo gives way first, so nothing slides up under the bar or off the screen */\n    top: calc(var(--dx-nav-h) + 0.75rem);\n    width: min(36rem, 42vw);\n    display: flex;\n    flex-direction: column;\n    justify-content: flex-end;\n    align-items: flex-start;\n    gap: min(1rem, 1.8vh);\n}\n\n.dx-hero-content > * {\n    flex-shrink: 0;\n}\n\n.dx-hero-content > .dx-hero-logo {\n    flex: 0 1 auto;\n    min-height: 2.75rem;\n}\n\n/* Shorter screens: a two-line description, then none, so the logo keeps a sensible size */\n@media (max-height: 680px) {\n    .dx-hero-desc {\n        -webkit-line-clamp: 2;\n    }\n}\n\n@media (max-height: 540px) {\n    .dx-hero-desc {\n        display: none !important;\n    }\n}\n\n/* Old text fades out first, then the new text fades in — never both at once, never moving,\n   so it stays crisp the whole time */\n.dx-hero-slide .dx-hero-content {\n    opacity: 0;\n    visibility: hidden;\n    transition: opacity 0.3s ease, visibility 0s linear 0.3s;\n}\n\n.dx-hero-slide.is-active .dx-hero-content {\n    opacity: 1;\n    visibility: visible;\n    transition: opacity 0.6s ease 0.45s, visibility 0s linear 0.45s;\n}\n\n/* First appearance on load: no waiting */\n.dx-hero.is-first .dx-hero-slide.is-active .dx-hero-content {\n    transition-delay: 0s;\n}\n\n.dx-hero-kicker {\n    display: inline-flex;\n    align-items: center;\n    gap: 0.5rem;\n    font-size: 0.78rem;\n    font-weight: 700;\n    letter-spacing: 0.22em;\n    text-transform: uppercase;\n    color: var(--dx-text-2);\n}\n\n.dx-hero-kicker b {\n    font-family: \"Bebas Neue\", sans-serif;\n    font-size: 1.25rem;\n    font-weight: 400;\n    letter-spacing: 0.06em;\n    color: var(--dx-accent);\n}\n\n.dx-hero-logo {\n    display: block;\n    max-width: min(30rem, 100%);\n    max-height: 11rem;\n    object-fit: contain;\n    object-position: left bottom;\n    filter: drop-shadow(0 6px 24px rgba(0, 0, 0, 0.55));\n}\n\n.dx-hero-title {\n    font-size: clamp(2.2rem, 4vw, 4rem);\n    font-weight: 800;\n    line-height: 1.02;\n    letter-spacing: -0.02em;\n    color: #fff;\n    text-shadow: 0 4px 24px rgba(0, 0, 0, 0.5);\n}\n\n.dx-hero-meta {\n    display: flex;\n    flex-wrap: wrap;\n    align-items: center;\n    gap: 0.35rem 0.85rem;\n    font-size: 0.95rem;\n    font-weight: 500;\n    color: var(--dx-text-2);\n}\n\n.dx-hero-desc {\n    font-size: clamp(0.95rem, 1.05vw, 1.15rem);\n    line-height: 1.5;\n    color: rgba(255, 255, 255, 0.88);\n    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.55);\n    display: -webkit-box;\n    -webkit-line-clamp: 3;\n    -webkit-box-orient: vertical;\n    overflow: hidden;\n}\n\n.dx-hero-actions {\n    display: flex;\n    gap: 0.75rem;\n    margin-top: 0.35rem;\n}\n\n.dx-btn {\n    display: inline-flex;\n    align-items: center;\n    justify-content: center;\n    gap: 0.6rem;\n    height: 2.9rem;\n    padding: 0 1.6rem 0 1.3rem;\n    border-radius: var(--dx-radius);\n    font-size: 1.02rem;\n    font-weight: 700;\n    cursor: pointer;\n    white-space: nowrap;\n    transition: background-color 0.2s, transform 0.2s var(--dx-ease-out), box-shadow 0.2s;\n}\n\n.dx-btn:active {\n    transform: scale(0.97);\n}\n\n.dx-btn svg {\n    width: 1.35rem;\n    height: 1.35rem;\n    flex: none;\n}\n\n.dx-btn-primary {\n    background: var(--castore-grad);\n    color: #fff;\n    box-shadow: 0 4px 16px rgba(229, 9, 20, 0.28);\n}\n\n.dx-btn-primary svg {\n    fill: #fff;\n}\n\n.dx-btn-primary:hover {\n    background: var(--castore-grad-hover);\n    transform: translateY(-1px);\n    box-shadow: 0 6px 20px rgba(229, 9, 20, 0.38);\n}\n\n.dx-btn-secondary {\n    background: linear-gradient(135deg, rgba(41, 41, 47, 0.82) 0%, rgba(23, 23, 27, 0.82) 55%, rgba(10, 10, 12, 0.82) 100%);\n    color: #fff;\n    backdrop-filter: blur(8px);\n}\n\n.dx-btn-secondary svg {\n    fill: none;\n    stroke: #fff;\n}\n\n.dx-btn-secondary:hover {\n    background: linear-gradient(135deg, rgba(52, 52, 59, 0.85) 0%, rgba(31, 31, 36, 0.85) 55%, rgba(18, 18, 22, 0.85) 100%);\n}\n\n/* Keyboard: the selected button comes forward in white, like a TV menu (dimming it the way the\n   mouse hover does read as \"off\" when nothing points at it) */\n.dx-btn:focus-visible {\n    background: #fff;\n    color: #000;\n    transform: scale(1.06);\n    box-shadow: 0 8px 26px rgba(0, 0, 0, 0.45);\n}\n\n.dx-btn:focus-visible svg {\n    fill: #000;\n}\n\n.dx-btn-secondary:focus-visible svg {\n    fill: none;\n    stroke: #000;\n}\n\n.dx-hero-dots {\n    position: absolute;\n    z-index: 3;\n    right: var(--dx-gutter);\n    bottom: calc(6vw + 4.75rem);\n    display: flex;\n    gap: 0.4rem;\n}\n\n.dx-hero-dot {\n    position: relative;\n    width: 1.6rem;\n    height: 3px;\n    border-radius: 3px;\n    background: rgba(255, 255, 255, 0.25);\n    cursor: pointer;\n    overflow: hidden;\n    transition: width 0.4s var(--dx-ease-out), background-color 0.2s;\n}\n\n.dx-hero-dot:hover,\n.dx-hero-dot:focus-visible {\n    background: rgba(255, 255, 255, 0.45);\n}\n\n.dx-hero-dot.is-active {\n    width: 3.2rem;\n}\n\n.dx-hero-dot.is-active::after {\n    content: \"\";\n    position: absolute;\n    inset: 0;\n    background: #fff;\n    transform-origin: left;\n    animation: dx-progress var(--dx-hero-interval, 9s) linear both;\n}\n\n.dx-hero.is-static .dx-hero-dot.is-active::after {\n    animation: none;\n}\n\n@keyframes dx-progress {\n    from { transform: scaleX(0); }\n    to { transform: scaleX(1); }\n}\n\n/* LITE MODE (slower TV boxes): the billboard holds still. Its slow zoom repainted the whole screen\n   every frame — about 20 fps of work on a Fire TV Stick even with nothing pressed — which left less\n   for the remote. The active dot fills at once instead of counting down. */\nhtml[data-dx-lite] .dx-hero-backdrop.kb {\n    animation: none;\n}\n\n/* …and doesn't keep each full-screen backdrop on a GPU layer of its own: a Fire TV Stick's graphics\n   driver crashed (dx.bi closed) moving from Home to Settings with ~300 MB of memory left */\nhtml[data-dx-lite] .dx-hero-backdrop {\n    will-change: auto;\n}\n\nhtml[data-dx-lite] .dx-hero-dot.is-active::after {\n    animation: none;\n    transform: none;\n}\n\n/* Rows that follow the billboard sit above its fade */\n#app [class*=\"board-content-\"]:not([class*=\"board-content-container\"]) > .dx-hero ~ * {\n    position: relative;\n    z-index: 2;\n}\n\n/* Shared rating / meta pills */\n.dx-imdb {\n    display: inline-flex;\n    align-items: center;\n    gap: 0.35rem;\n    font-weight: 700;\n    color: #fff;\n}\n\n.dx-imdb i {\n    font-style: normal;\n    font-size: 0.68em;\n    font-weight: 900;\n    letter-spacing: -0.01em;\n    line-height: 1;\n    padding: 0.18em 0.32em;\n    border-radius: 3px;\n    background: #f5c518;\n    color: #000;\n}\n\n.dx-match {\n    font-weight: 700;\n    color: #46d369;\n}\n\n.dx-pill {\n    display: inline-flex;\n    align-items: center;\n    height: 1.35rem;\n    padding: 0 0.45rem;\n    border: 1px solid rgba(255, 255, 255, 0.4);\n    border-radius: 3px;\n    font-size: 0.75rem;\n    font-weight: 600;\n    color: var(--dx-text-2);\n}\n\n.dx-sep {\n    width: 4px;\n    height: 4px;\n    border-radius: 50%;\n    background: var(--dx-text-3);\n}\n\n/* =====================================================================\n   7. CAROUSEL ARROWS + PREVIEW CARD + RATING BADGES (plugin parts)\n   ===================================================================== */\n\n.dx-arrow {\n    position: absolute;\n    z-index: 4;\n    bottom: 0.75rem;\n    width: calc(var(--dx-gutter) - 0.35rem);\n    min-width: 2.75rem;\n    display: flex;\n    align-items: center;\n    justify-content: center;\n    color: #fff;\n    cursor: pointer;\n    opacity: 0;\n    transition: opacity 0.25s, background-color 0.25s;\n}\n\n.dx-arrow svg {\n    width: 2rem;\n    height: 2rem;\n    transform: scale(var(--dx-arrow-scale, 1));\n    transition: transform 0.25s var(--dx-ease-out);\n}\n\n.dx-arrow-prev {\n    left: 0;\n    background: linear-gradient(90deg, rgba(10, 10, 12, 0.94), rgba(23, 23, 27, 0.55) 60%, rgba(23, 23, 27, 0));\n}\n\n.dx-arrow-next {\n    right: 0;\n    background: linear-gradient(270deg, rgba(10, 10, 12, 0.94), rgba(23, 23, 27, 0.55) 60%, rgba(23, 23, 27, 0));\n}\n\n[class*=\"meta-row\"]:hover > .dx-arrow:not(.is-hidden) {\n    opacity: 1;\n}\n\n.dx-arrow:hover,\n.dx-arrow:focus-visible {\n    --dx-arrow-scale: 1.25;\n}\n\n.dx-arrow.is-hidden {\n    pointer-events: none;\n}\n\n/* Row page indicator */\n.dx-row-pages {\n    position: absolute;\n    top: 0.95rem;\n    left: 50%;\n    transform: translateX(-50%);\n    display: flex;\n    gap: 3px;\n    opacity: 0;\n    transition: opacity 0.3s;\n}\n\n[class*=\"meta-row\"]:hover > .dx-row-pages,\n[class*=\"meta-row\"]:focus-visible > .dx-row-pages {\n    opacity: 1;\n}\n\n.dx-row-pages span {\n    width: 0.8rem;\n    height: 2px;\n    background: rgba(255, 255, 255, 0.25);\n}\n\n.dx-row-pages span.is-active {\n    background: rgba(255, 255, 255, 0.85);\n}\n\n/* Header pushes \"See all\" left of the page dots */\n#app [class*=\"meta-row\"]:has(> .dx-row-pages) > [class*=\"header-container\"] {\n    padding-right: var(--dx-gutter) !important;\n}\n\n/* IMDb badge on posters */\n.dx-badge {\n    position: absolute;\n    z-index: 4;\n    top: 0.45rem;\n    left: 0.45rem;\n    display: inline-flex;\n    align-items: center;\n    gap: 0.3rem;\n    height: 1.35rem;\n    padding: 0 0.4rem 0 0.25rem;\n    border-radius: 4px;\n    background: rgba(0, 0, 0, 0.72);\n    backdrop-filter: blur(6px);\n    font-size: 0.72rem;\n    font-weight: 700;\n    color: #fff;\n    pointer-events: none;\n    animation: dx-fade 0.4s both;\n}\n\n.dx-badge i {\n    font-style: normal;\n    font-size: 0.6rem;\n    font-weight: 900;\n    padding: 0.12rem 0.22rem;\n    border-radius: 2px;\n    background: #f5c518;\n    color: #000;\n    line-height: 1;\n}\n\n/* Anime scores (Kitsu / AniList) get their own colour so they never read as IMDb */\n.dx-badge.is-anime i {\n    background: #3db4f2;\n    color: #fff;\n}\n\n/* Continue Watching as wide cards */\n.dx-wide-art {\n    position: absolute;\n    inset: 0;\n    z-index: 1;\n    background-size: cover;\n    background-position: center;\n    pointer-events: none;\n}\n\n.dx-wide-art::after {\n    content: \"\";\n    position: absolute;\n    inset: 0;\n    background: linear-gradient(0deg, rgba(0, 0, 0, 0.75) 0%, rgba(0, 0, 0, 0.1) 45%, transparent 70%);\n}\n\n.dx-wide-logo {\n    position: absolute;\n    z-index: 2;\n    left: 0.85rem;\n    bottom: 1.15rem;\n    max-width: 55%;\n    max-height: 32%;\n    object-fit: contain;\n    object-position: left bottom;\n    filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.7));\n}\n\n.dx-wide-name {\n    position: absolute;\n    z-index: 2;\n    left: 0.85rem;\n    right: 0.85rem;\n    bottom: 1.1rem;\n    font-size: 1rem;\n    font-weight: 700;\n    color: #fff;\n    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.7);\n    white-space: nowrap;\n    overflow: hidden;\n    text-overflow: ellipsis;\n}\n\n#app [class*=\"continue-watching-row\"][data-dx-wide-row] [class*=\"poster-container\"] {\n    padding-top: 56.25% !important;\n}\n\n#app [class*=\"continue-watching-row\"][data-dx-wide-row] [class*=\"poster-image-layer\"] {\n    opacity: 0;\n}\n\n#app [class*=\"continue-watching-row\"][data-dx-wide-row] [class*=\"progress-bar-layer\"],\n#app [class*=\"continue-watching-row\"][data-dx-wide-row] [class*=\"play-icon-layer\"],\n#app [class*=\"continue-watching-row\"][data-dx-wide-row] [class*=\"new-videos\"],\n#app [class*=\"continue-watching-row\"][data-dx-wide-row] [class*=\"watched-icon-layer\"] {\n    z-index: 3;\n}\n\n/* Hover preview — unfolds out of the card like Netflix's mini-modal. The outer box carries the\n   shadow (it follows the clipped shape), the inner layer is revealed from the card's outline. */\n/* The title under an open hover card: hidden once the card has grown over it, back at once as it closes */\n#app [data-dx-covered] [class*=\"poster-container\"] {\n    opacity: 0;\n    transition: opacity 0.15s 0.2s;\n}\n\n.dx-preview {\n    position: fixed;\n    z-index: 900;\n    opacity: 0;\n    visibility: hidden;\n    pointer-events: none;\n    will-change: transform, opacity;\n    transition:\n        transform 0.2s ease,\n        opacity 0.2s ease,\n        visibility 0s linear 0.2s;\n}\n\n.dx-preview.is-open {\n    opacity: 1;\n    visibility: visible;\n    pointer-events: auto;\n    transition: opacity 0.1s ease, visibility 0s;\n}\n\n.dx-preview.is-closing {\n    visibility: visible;\n    opacity: 0;\n    transform: scale(0.97) !important;\n    transition: transform 0.2s ease, opacity 0.2s ease;\n}\n\n.dx-preview-inner {\n    position: relative;\n    min-height: inherit;\n    display: flex;\n    flex-direction: column;\n    border-radius: 8px;\n    background: #181818;\n    overflow: hidden;\n    transition: clip-path 0.48s cubic-bezier(0.2, 0.85, 0.25, 1);\n    will-change: clip-path;\n}\n\n/* fine hairline so the panel's edge reads crisp against the page */\n.dx-preview-inner::after {\n    content: \"\";\n    position: absolute;\n    inset: 0;\n    z-index: 6;\n    border-radius: inherit;\n    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08);\n    pointer-events: none;\n}\n\n/* Aura: the title's own colours glowing softly around the panel once it has opened,\n   with a deep shadow underneath for lift */\n.dx-preview-aura {\n    position: absolute;\n    z-index: -1;\n    inset: -14px -18px -22px;\n    border-radius: 22px;\n    background: #181818 center / cover no-repeat;\n    filter: blur(30px) saturate(1.5) brightness(0.9);\n    opacity: 0;\n    transform: scale(0.92);\n    transition: opacity 0.55s ease 0.16s, transform 0.6s cubic-bezier(0.2, 0.85, 0.25, 1) 0.1s;\n    pointer-events: none;\n    will-change: opacity, transform;\n}\n\n.dx-preview::before {\n    content: \"\";\n    position: absolute;\n    z-index: -2;\n    inset: 10% 6% -4%;\n    border-radius: 18px;\n    background: rgba(0, 0, 0, 0.85);\n    filter: blur(28px);\n    opacity: 0;\n    transition: opacity 0.4s ease 0.12s;\n    pointer-events: none;\n}\n\n.dx-preview.is-open .dx-preview-aura {\n    opacity: 0.55;\n    transform: none;\n}\n\n.dx-preview.is-open::before {\n    opacity: 1;\n}\n\n.dx-preview.is-closing .dx-preview-aura,\n.dx-preview.is-closing::before {\n    transition-delay: 0s;\n}\n\n/* the card's own artwork, fading into the panel as it unfolds */\n.dx-preview-ghost {\n    position: absolute;\n    z-index: 5;\n    /* the same corners as the poster it grows out of */\n    border-radius: var(--dx-radius);\n    background: #222 center / cover no-repeat;\n    pointer-events: none;\n    opacity: 1;\n    /* fades only once the panel's artwork is showing around it: no see-through moment */\n    transition: opacity 0.3s ease 0.16s;\n    will-change: opacity;\n}\n\n.dx-preview.is-open .dx-preview-ghost {\n    opacity: 0;\n}\n\n/* details settle in just after the panel has opened */\n.dx-preview .dx-preview-body {\n    opacity: 0;\n    transform: translateY(8px);\n    transition: opacity 0.3s ease 0.16s, transform 0.4s cubic-bezier(0.2, 0.85, 0.25, 1) 0.14s;\n}\n\n.dx-preview.is-open .dx-preview-body {\n    opacity: 1;\n    transform: none;\n}\n\n.dx-preview-media {\n    position: relative;\n    aspect-ratio: 16 / 9;\n    background: #2a2a2a center / cover no-repeat;\n    cursor: pointer;\n}\n\n/* its own rounded top as well: the zooming artwork and the trailer are layers of their own, and\n   the panel's rounded clip alone can let their corners show square while the card unfolds */\n.dx-preview-media {\n    overflow: hidden;\n    border-radius: var(--dx-radius) var(--dx-radius) 0 0;\n}\n\n.dx-preview-media::before {\n    content: \"\";\n    position: absolute;\n    inset: 0;\n    background: inherit;\n    transform-origin: 60% 40%;\n}\n\n.dx-preview.is-open .dx-preview-media::before {\n    animation: dx-preview-zoom 6s ease-out both;\n}\n\n@keyframes dx-preview-zoom {\n    from { transform: scale(1); }\n    to { transform: scale(1.08); }\n}\n\n.dx-preview-media::after {\n    content: \"\";\n    position: absolute;\n    inset: 0;\n    background: linear-gradient(0deg, #181818 0%, rgba(24, 24, 24, 0.35) 22%, transparent 45%);\n}\n\n.dx-preview-media img {\n    position: absolute;\n    z-index: 1;\n    left: 0.9rem;\n    bottom: 0.7rem;\n    max-width: 58%;\n    max-height: 40%;\n    object-fit: contain;\n    object-position: left bottom;\n    filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.8));\n}\n\n.dx-preview-name {\n    position: absolute;\n    z-index: 1;\n    left: 0.9rem;\n    right: 0.9rem;\n    bottom: 0.7rem;\n    font-size: 1.2rem;\n    font-weight: 800;\n    line-height: 1.15;\n    color: #fff;\n    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.85);\n}\n\n.dx-preview-media.has-logo .dx-preview-name {\n    display: none;\n}\n\n\n.dx-preview-body {\n    flex: 1;\n    padding: 0.85rem 1rem 1.1rem;\n    display: flex;\n    flex-direction: column;\n    gap: 0.75rem;\n}\n\n.dx-preview-actions {\n    display: flex;\n    align-items: center;\n    gap: 0.5rem;\n}\n\n.dx-round {\n    position: relative;\n    width: 2.5rem;\n    height: 2.5rem;\n    flex: none;\n    display: inline-flex;\n    align-items: center;\n    justify-content: center;\n    border-radius: 50%;\n    border: 2px solid rgba(255, 255, 255, 0.5);\n    background: var(--castore-dark-grad);\n    color: #fff;\n    cursor: pointer;\n    transition: border-color 0.15s, background-color 0.15s;\n}\n\n.dx-round:hover,\n.dx-round:focus-visible {\n    border-color: #fff;\n    background: rgba(255, 255, 255, 0.1);\n}\n\n.dx-round svg {\n    width: 1.2rem;\n    height: 1.2rem;\n}\n\n.dx-round.is-primary {\n    background: var(--castore-grad);\n    border-color: #e50914;\n    color: #fff;\n}\n\n.dx-round.is-primary:hover,\n.dx-round.is-primary:focus-visible {\n    background: var(--castore-grad-hover);\n}\n\n.dx-round.is-primary svg {\n    margin-left: 2px;\n}\n\n.dx-round.is-end {\n    margin-left: auto;\n}\n\n/* Remove from Continue Watching: quieter than the others until pointed at */\n.dx-round.dx-remove {\n    border-color: rgba(255, 255, 255, 0.28);\n    color: rgba(255, 255, 255, 0.8);\n}\n\n.dx-round.dx-remove:hover,\n.dx-round.dx-remove:focus-visible {\n    border-color: var(--dx-accent);\n    background: color-mix(in srgb, var(--dx-accent) 22%, transparent);\n    color: #fff;\n}\n\n.dx-round.dx-remove + .dx-round {\n    margin-left: 0.5rem;\n}\n\n/* the last button's tooltip opens leftwards so the card's edge never cuts it off */\n.dx-preview-actions .dx-round:last-child[data-tip]::after {\n    left: auto;\n    right: 0;\n    transform: translate(0, 4px);\n}\n\n.dx-preview-actions .dx-round:last-child[data-tip]:hover::after,\n.dx-preview-actions .dx-round:last-child[data-tip]:focus-visible::after {\n    transform: none;\n}\n\n.dx-round.is-pop {\n    animation: dx-pop-btn 0.35s var(--dx-ease-out);\n}\n\n@keyframes dx-pop-btn {\n    40% { transform: scale(1.2); }\n}\n\n/* Small tooltip above the round buttons */\n.dx-round[data-tip]::after {\n    content: attr(data-tip);\n    position: absolute;\n    bottom: calc(100% + 0.6rem);\n    left: 50%;\n    transform: translate(-50%, 4px);\n    padding: 0.35rem 0.6rem;\n    border-radius: 4px;\n    background: #e6e6e6;\n    color: #111;\n    font-size: 0.78rem;\n    font-weight: 700;\n    white-space: nowrap;\n    opacity: 0;\n    pointer-events: none;\n    transition: opacity 0.15s, transform 0.15s;\n}\n\n.dx-round[data-tip]:hover::after,\n.dx-round[data-tip]:focus-visible::after {\n    opacity: 1;\n    transform: translate(-50%, 0);\n}\n\n.dx-round.is-end[data-tip]::after {\n    left: auto;\n    right: 0;\n    transform: translate(0, 4px);\n}\n\n.dx-round.is-end[data-tip]:hover::after,\n.dx-round.is-end[data-tip]:focus-visible::after {\n    transform: none;\n}\n\n.dx-preview-facts {\n    display: flex;\n    flex-wrap: wrap;\n    align-items: center;\n    gap: 0.3rem 0.55rem;\n    font-size: 0.88rem;\n    font-weight: 500;\n    color: #bcbcbc;\n}\n\n.dx-preview-facts .dx-match {\n    color: #46d369;\n    font-weight: 700;\n}\n\n.dx-hd {\n    padding: 0 0.3rem;\n    border: 1px solid rgba(255, 255, 255, 0.4);\n    border-radius: 3px;\n    font-size: 0.68rem;\n    font-weight: 700;\n    line-height: 1.3;\n    color: rgba(255, 255, 255, 0.85);\n}\n\n.dx-preview-genres {\n    display: flex;\n    flex-wrap: wrap;\n    align-items: center;\n    gap: 0.25rem 0.45rem;\n    font-size: 0.88rem;\n    color: #fff;\n}\n\n.dx-preview-genres span + span::before {\n    content: \"•\";\n    margin-right: 0.45rem;\n    color: #646464;\n}\n\n/* ---------- Intro (pre-rendered film, see plugin) ---------- */\n.dx-splash {\n    position: fixed;\n    inset: 0;\n    z-index: 100000;\n    background: #000;\n    cursor: pointer;\n    transition: opacity 0.6s ease, visibility 0.6s;\n}\n\n.dx-splash.is-done {\n    opacity: 0;\n    visibility: hidden;\n}\n\n.dx-splash-video {\n    position: absolute;\n    inset: 0;\n    width: 100%;\n    height: 100%;\n    object-fit: cover;\n    background: #000;\n}\n\n/* Fallback when video can't play: opacity/transform only, so it stays on the compositor */\n.dx-splash-mark {\n    position: absolute;\n    left: 50%;\n    top: 50%;\n    font-family: \"Bebas Neue\", \"Inter\", sans-serif;\n    font-size: clamp(5rem, 16vw, 18rem);\n    line-height: 1;\n    color: var(--dx-accent);\n    transform: translate(-50%, -50%);\n    animation: dx-intro-fallback 1.6s cubic-bezier(0.2, 0.8, 0.2, 1) both;\n    will-change: transform, opacity;\n}\n\n@keyframes dx-intro-fallback {\n    0% { opacity: 0; transform: translate(-50%, -50%) scale(0.92); }\n    30% { opacity: 1; transform: translate(-50%, -50%) scale(1); }\n    75% { opacity: 1; transform: translate(-50%, -50%) scale(1.04); }\n    100% { opacity: 0; transform: translate(-50%, -50%) scale(1.2); }\n}\n\n/* =====================================================================\n   8. DETAIL PAGE\n   ===================================================================== */\n\n#app [class*=\"metadetails-container\"] > [class*=\"background-image-layer\"] {\n    opacity: 1;\n}\n\n#app [class*=\"metadetails-container\"] > [class*=\"background-image-layer\"] img {\n    opacity: 1 !important;\n    filter: none !important;\n    object-fit: cover;\n    object-position: center 20%;\n    animation: dx-fade 0.9s var(--dx-ease) both;\n}\n\n#app [class*=\"metadetails-container\"] > [class*=\"background-image-layer\"]::after {\n    content: \"\";\n    position: absolute;\n    inset: 0;\n    background:\n        linear-gradient(90deg, rgba(10, 10, 12, 0.94) 0%, rgba(10, 10, 12, 0.7) 32%, rgba(10, 10, 12, 0.12) 60%, rgba(10, 10, 12, 0.35) 100%),\n        linear-gradient(0deg, rgba(10, 10, 12, 0.9) 0%, transparent 38%),\n        linear-gradient(180deg, rgba(0, 0, 0, 0.5) 0%, transparent 18%);\n}\n\n#app [class*=\"metadetails-container\"] > nav[class*=\"horizontal-nav-bar\"] {\n    height: var(--dx-nav-h);\n    padding: 0 var(--dx-gutter) 0 calc(var(--dx-gutter) - 0.6rem);\n    background: transparent;\n}\n\n#app [class*=\"metadetails-container\"] > nav [class*=\"back-button-container\"],\n#app [class*=\"player-container\"] nav [class*=\"back-button-container\"] {\n    height: 2.5rem;\n    width: 2.5rem;\n    margin: 0;\n    border-radius: 50%;\n    background: rgba(0, 0, 0, 0.45);\n    backdrop-filter: blur(8px);\n    transition: background-color 0.2s, transform 0.2s;\n}\n\n#app [class*=\"metadetails-container\"] > nav [class*=\"back-button-container\"]:hover,\n#app [class*=\"player-container\"] nav [class*=\"back-button-container\"]:hover,\n#app [class*=\"metadetails-container\"] > nav [class*=\"back-button-container\"]:focus-visible,\n#app [class*=\"player-container\"] nav [class*=\"back-button-container\"]:focus-visible {\n    background: rgba(255, 255, 255, 0.16);\n    transform: translateX(-2px);\n}\n\n#app [class*=\"metadetails-content\"] {\n    padding-left: var(--dx-gutter);\n}\n\n#app [class*=\"metadetails-content\"] > [class*=\"meta-preview-container\"] {\n    padding-top: 1rem;\n    padding-bottom: 8vh;\n    justify-content: flex-end;\n}\n\n#app [class*=\"metadetails-content\"] > [class*=\"meta-preview-container\"] > [class*=\"meta-info-container\"] {\n    flex: 0 1 auto;\n}\n\n#app [class*=\"metadetails-content\"] > [class*=\"meta-preview-container\"] > [class*=\"action-buttons-container\"] {\n    margin-top: 1.75rem;\n}\n\n/* Meta preview (detail + discover side panel) */\n#app [class*=\"meta-preview-container\"] [class*=\"meta-info-container\"] {\n    padding-right: 1rem;\n}\n\n#app [class*=\"meta-preview-container\"] [class*=\"logo\"] {\n    filter: drop-shadow(0 6px 24px rgba(0, 0, 0, 0.6));\n    animation: dx-rise 0.6s var(--dx-ease-out) both;\n}\n\n#app [class*=\"meta-preview-container\"] [class*=\"logo-placeholder\"] {\n    font-size: clamp(2rem, 3.4vw, 3.4rem);\n    font-weight: 800;\n    letter-spacing: -0.02em;\n    line-height: 1.05;\n}\n\n#app [class*=\"meta-preview-container\"] [class*=\"runtime-release-info-container\"] {\n    gap: 1.1rem;\n    flex-wrap: wrap;\n}\n\n#app [class*=\"meta-preview-container\"] [class*=\"runtime-label\"],\n#app [class*=\"meta-preview-container\"] [class*=\"release-info-label\"] {\n    font-size: 1rem;\n    font-weight: 600;\n    color: var(--dx-text-2);\n    margin: 0;\n}\n\n#app [class*=\"meta-preview-container\"] [class*=\"imdb-button-container\"] {\n    height: 1.9rem;\n    padding: 0 0.6rem;\n    gap: 0.45rem;\n    border-radius: var(--dx-radius-s);\n    background: rgba(245, 197, 24, 0.12);\n    border: 1px solid rgba(245, 197, 24, 0.35);\n    transition: background-color 0.2s;\n}\n\n#app [class*=\"meta-preview-container\"] [class*=\"imdb-button-container\"]:hover,\n#app [class*=\"meta-preview-container\"] [class*=\"imdb-button-container\"]:focus-visible {\n    background: rgba(245, 197, 24, 0.22);\n}\n\n#app [class*=\"meta-preview-container\"] [class*=\"imdb-button-container\"] [class*=\"label\"] {\n    font-weight: 800;\n    color: #fff;\n}\n\n#app [class*=\"meta-preview-container\"] [class*=\"imdb-button-container\"] svg {\n    color: #f5c518;\n}\n\n#app [class*=\"meta-preview-container\"] [class*=\"meta-links-container\"] [class*=\"label-container\"] {\n    font-size: 0.72rem;\n    font-weight: 700;\n    letter-spacing: 0.14em;\n    text-transform: uppercase;\n    color: var(--dx-text-3);\n    opacity: 1;\n}\n\n#app [class*=\"meta-preview-container\"] [class*=\"link-container\"] {\n    display: inline-flex !important;\n    align-items: center;\n    justify-content: center;\n    height: 2rem;\n    /* optical centring: the font reserves descender space below, so nudge capitals down */\n    padding: 0.15em 0.85rem 0 !important;\n    line-height: 1 !important;\n    vertical-align: middle;\n    border-radius: 999px;\n    background: rgba(255, 255, 255, 0.07);\n    border: 1px solid var(--dx-line);\n    font-size: 0.85rem;\n    font-weight: 500;\n    color: var(--dx-text);\n    transition: background-color 0.2s, border-color 0.2s;\n}\n\n#app [class*=\"meta-preview-container\"] [class*=\"link-container\"]:hover,\n#app [class*=\"meta-preview-container\"] [class*=\"link-container\"]:focus-visible {\n    background: rgba(255, 255, 255, 0.14);\n    border-color: var(--dx-line-strong);\n}\n\n#app [class*=\"meta-preview-container\"] [class*=\"description-container\"] {\n    font-size: 1.02rem;\n    line-height: 1.6;\n    color: rgba(255, 255, 255, 0.86);\n    max-width: 48rem;\n}\n\n#app [class*=\"meta-preview-container\"] [class*=\"description-container\"] [class*=\"label-container\"] {\n    display: none;\n}\n\n/* Action buttons: first (Play/Trailer) is a solid button, the rest are round */\n#app [class*=\"meta-preview-container\"] [class*=\"action-buttons-container\"] {\n    gap: 0.6rem;\n    align-items: center;\n}\n\n#app [class*=\"meta-preview-container\"] [class*=\"action-button-container\"],\n#app [class*=\"meta-preview-container\"] [class*=\"group-container\"] {\n    height: 3rem;\n    min-width: 3rem;\n    border-radius: 999px;\n    background: linear-gradient(135deg, rgba(41, 41, 47, 0.85) 0%, rgba(23, 23, 27, 0.85) 55%, rgba(10, 10, 12, 0.85) 100%);\n    border: 1.5px solid rgba(255, 255, 255, 0.28);\n    backdrop-filter: blur(10px);\n    transition: background-color 0.2s, border-color 0.2s, transform 0.2s var(--dx-ease-out);\n}\n\n#app [class*=\"meta-preview-container\"] [class*=\"action-button-container\"]:hover,\n#app [class*=\"meta-preview-container\"] [class*=\"action-button-container\"]:focus-visible {\n    border-color: #fff;\n    background: rgba(255, 255, 255, 0.12);\n    transform: translateY(-1px);\n}\n\n#app [class*=\"meta-preview-container\"] [class*=\"group-container\"] [class*=\"icon-container\"] {\n    border-radius: 999px;\n    transition: background-color 0.2s;\n}\n\n#app [class*=\"meta-preview-container\"] [class*=\"group-container\"] [class*=\"icon-container\"]:hover,\n#app [class*=\"meta-preview-container\"] [class*=\"group-container\"] [class*=\"icon-container\"]:focus-visible {\n    background: rgba(255, 255, 255, 0.12);\n}\n\n#app [class*=\"meta-preview-container\"] [class*=\"action-button-container\"][class*=\"wide\"] {\n    padding: 0 1.5rem 0 1.15rem;\n    border-radius: var(--dx-radius);\n    background: var(--castore-grad);\n    border-color: #e50914;\n    color: #fff;\n}\n\n#app [class*=\"meta-preview-container\"] [class*=\"action-button-container\"][class*=\"wide\"] * {\n    color: #fff !important;\n}\n\n#app [class*=\"meta-preview-container\"] [class*=\"action-button-container\"][class*=\"wide\"] [class*=\"label\"] {\n    font-weight: 700;\n    font-size: 1rem;\n}\n\n#app [class*=\"meta-preview-container\"] [class*=\"action-button-container\"][class*=\"wide\"]:hover,\n#app [class*=\"meta-preview-container\"] [class*=\"action-button-container\"][class*=\"wide\"]:focus-visible {\n    background: var(--castore-grad-hover);\n}\n\n/* Episodes / streams panel */\n#app [class*=\"metadetails-content\"] [class*=\"videos-list-container\"],\n#app [class*=\"metadetails-content\"] [class*=\"streams-list-container\"] {\n    flex: 0 0 clamp(28rem, 31vw, 42rem) !important;\n    width: clamp(28rem, 31vw, 42rem);\n    margin: 0.75rem var(--dx-gutter) 1.5rem 0;\n    border-radius: var(--dx-radius-l);\n    background: rgba(18, 18, 22, 0.82);\n    border: 1px solid var(--dx-line);\n    backdrop-filter: blur(24px) saturate(140%);\n    box-shadow: var(--dx-shadow-2);\n    animation: dx-slide-in 0.5s var(--dx-ease-out) both;\n}\n\n@keyframes dx-slide-in {\n    from { opacity: 0; transform: translateX(24px); }\n    to { opacity: 1; transform: none; }\n}\n\n#app [class*=\"seasons-bar-container\"] {\n    padding: 0.5rem 0.75rem;\n    border-bottom: 1px solid var(--dx-line);\n}\n\n#app [class*=\"seasons-bar-container\"] [class*=\"button-container\"] {\n    border-radius: var(--dx-radius);\n}\n\n#app [class*=\"seasons-bar-container\"] [class*=\"button-container\"]:hover,\n#app [class*=\"seasons-bar-container\"] [class*=\"button-container\"]:focus-visible {\n    background: rgba(255, 255, 255, 0.07);\n}\n\n#app [class*=\"seasons-popup-label-container\"] [class*=\"button-container\"] {\n    background: rgba(255, 255, 255, 0.07);\n    border: 1px solid var(--dx-line);\n    font-weight: 700;\n}\n\n#app [class*=\"videos-list-container\"] [class*=\"search-bar-container\"] {\n    margin: 0.75rem;\n    border-radius: var(--dx-radius);\n    background: rgba(255, 255, 255, 0.05);\n    border: 1px solid var(--dx-line);\n}\n\n#app [class*=\"video-container\"] {\n    margin: 0 0.5rem;\n    border-radius: var(--dx-radius);\n    transition: background-color 0.2s;\n}\n\n#app [class*=\"video-container\"]:hover,\n#app [class*=\"video-container\"]:focus-visible {\n    background: rgba(255, 255, 255, 0.06);\n}\n\n#app [class*=\"video-container\"][class*=\"selected\"] {\n    background: rgba(255, 255, 255, 0.09);\n    box-shadow: inset 3px 0 0 var(--dx-accent);\n}\n\n#app [class*=\"video-container\"] [class*=\"thumbnail-container\"] {\n    border-radius: var(--dx-radius-s);\n    overflow: hidden;\n}\n\n#app [class*=\"video-container\"] [class*=\"title-container\"] {\n    font-weight: 600;\n    color: var(--dx-text);\n}\n\n#app [class*=\"video-container\"] [class*=\"released-container\"] {\n    color: var(--dx-text-3);\n}\n\n#app [class*=\"video-container\"] [class*=\"upcoming-watched-container\"] > * {\n    border-radius: var(--dx-radius-s);\n}\n\n#app [class*=\"video-container\"] [class*=\"watched-container\"] {\n    background: rgba(70, 211, 105, 0.15);\n    color: #46d369;\n}\n\n#app [class*=\"streams-list-container\"] [class*=\"select-choices-wrapper\"] {\n    padding: 0.5rem 0.75rem;\n    border-bottom: 1px solid var(--dx-line);\n}\n\n#app [class*=\"streams-list-container\"] [class*=\"stream-container\"] {\n    margin: 0.2rem 0.5rem;\n    border-radius: var(--dx-radius);\n    transition: background-color 0.2s, transform 0.2s var(--dx-ease-out);\n}\n\n#app [class*=\"streams-list-container\"] [class*=\"stream-container\"]:hover,\n#app [class*=\"streams-list-container\"] [class*=\"stream-container\"]:focus-visible {\n    background: rgba(255, 255, 255, 0.07);\n    transform: translateX(3px);\n}\n\n/* A stream's right-click menu lives inside its card: lift that card above the ones after it,\n   otherwise they paint over the menu */\n#app [class*=\"streams-list-container\"] [class*=\"stream-container\"]:has([class*=\"menu-container\"]) {\n    position: relative;\n    z-index: 40;\n    transform: none;\n}\n\n#app [class*=\"streams-list-container\"] [class*=\"stream-container\"] [class*=\"menu-container\"] {\n    z-index: 41;\n}\n\n#app [class*=\"streams-list-container\"] [class*=\"streams-container\"] > [class*=\"stream-container\"] {\n    align-self: stretch;\n    width: auto !important;\n    padding: 0.8rem 1rem;\n}\n\n#app [class*=\"streams-list-container\"] [class*=\"stream-container\"] [class*=\"info-container\"] {\n    width: 8.5rem;\n}\n\n#app [class*=\"streams-list-container\"] [class*=\"stream-container\"] [class*=\"description-container\"] {\n    max-width: none !important;\n    flex: 1 1 0 !important;\n    white-space: pre-wrap !important;\n    overflow-wrap: anywhere;\n    max-height: none !important;\n    font-size: 0.85rem;\n    line-height: 1.45;\n}\n\n#app [class*=\"streams-list-container\"] [class*=\"addon-name\"] {\n    font-weight: 700;\n    color: var(--dx-text);\n}\n\n#app [class*=\"streams-list-container\"] [class*=\"description-container\"] {\n    color: var(--dx-text-2);\n}\n\n/* =====================================================================\n   9. DISCOVER / LIBRARY / SEARCH / CALENDAR\n   ===================================================================== */\n\n#app [class*=\"discover-content\"],\n#app [class*=\"library-content\"],\n#app [class*=\"search-content\"] {\n    padding-top: 0.75rem;\n}\n\n#app [class*=\"search-content\"] {\n    padding-left: 0 !important;\n    padding-right: 0 !important;\n}\n\n#app [class*=\"discover-content\"] [class*=\"catalog-container\"] {\n    padding-left: calc(var(--dx-gutter) - 0.35rem);\n}\n\n#app [class*=\"library-content\"] {\n    padding-left: calc(var(--dx-gutter) - 0.35rem);\n    padding-right: calc(var(--dx-gutter) - 0.35rem);\n}\n\n#app [class*=\"selectable-inputs-container\"] {\n    gap: 0.6rem;\n    padding: 0 0.35rem 0.75rem;\n}\n\n/* Dropdowns / filters / chips */\n#app [class*=\"multiselect-menu\"] > [class*=\"button-container\"],\n#app [class*=\"select-input\"] > [class*=\"button-container\"],\n#app [class*=\"filter-button\"],\n#app [class*=\"selectable-inputs\"] [class*=\"button-container\"] {\n    height: 2.5rem;\n    border-radius: var(--dx-radius);\n    background: var(--dx-surface);\n    border: 1px solid var(--dx-line);\n    transition: background-color 0.2s, border-color 0.2s;\n}\n\n#app [class*=\"multiselect-menu\"] > [class*=\"button-container\"]:hover,\n#app [class*=\"filter-button\"]:hover,\n#app [class*=\"multiselect-menu\"] > [class*=\"button-container\"]:focus-visible,\n#app [class*=\"filter-button\"]:focus-visible {\n    background: var(--dx-surface-2);\n    border-color: var(--dx-line-strong);\n}\n\n#app [class*=\"multiselect-menu\"] [class*=\"text\"] {\n    font-size: 0.9rem;\n    font-weight: 600;\n}\n\n#app [class*=\"chips\"] [class*=\"chip\"] {\n    height: 2.2rem;\n    padding: 0 1rem;\n    border-radius: 999px;\n    background: var(--dx-surface);\n    border: 1px solid var(--dx-line);\n    font-size: 0.85rem;\n    font-weight: 600;\n    color: var(--dx-text-2);\n    transition: background-color 0.2s, color 0.2s, border-color 0.2s;\n}\n\n#app [class*=\"chips\"] [class*=\"chip\"]:hover,\n#app [class*=\"chips\"] [class*=\"chip\"]:focus-visible {\n    color: var(--dx-text);\n    border-color: var(--dx-line-strong);\n}\n\n#app [class*=\"chips\"] [class*=\"chip\"][class*=\"active\"] {\n    background: #fff;\n    border-color: #fff;\n    color: #000;\n}\n\n/* Grids */\n#app [class*=\"discover-content\"] [class*=\"meta-items-container\"],\n#app [class*=\"library-content\"] [class*=\"meta-items-container\"] {\n    grid-template-columns: repeat(auto-fill, minmax(clamp(9.5rem, 11vw, 13rem), 1fr)) !important;\n    gap: 0.35rem 0;\n    padding-bottom: 3rem;\n}\n\n/* Discover side preview */\n#app [class*=\"discover-content\"] > [class*=\"meta-preview-container\"] {\n    margin: 0 var(--dx-gutter) 1.25rem 0.75rem;\n    border-radius: var(--dx-radius-l);\n    background: var(--dx-bg-raised);\n    border: 1px solid var(--dx-line);\n    overflow: hidden;\n    box-shadow: var(--dx-shadow-2);\n}\n\n#app [class*=\"discover-content\"] > [class*=\"meta-preview-container\"] [class*=\"background-image-layer\"] img {\n    opacity: 0.55;\n    filter: none;\n}\n\n#app [class*=\"discover-content\"] > [class*=\"meta-preview-container\"] [class*=\"background-image-layer\"]::after {\n    content: \"\";\n    position: absolute;\n    inset: 0;\n    background: linear-gradient(0deg, var(--dx-bg-raised) 20%, rgba(18, 18, 22, 0.55) 60%, rgba(18, 18, 22, 0.3) 100%);\n}\n\n/* Empty / message states */\n#app [class*=\"message-container\"],\n#app [class*=\"placeholder-label\"] {\n    color: var(--dx-text-3);\n}\n\n/* Calendar */\n#app [class*=\"calendar\"] [class*=\"selector\"] {\n    gap: 1rem;\n}\n\n#app [class*=\"calendar\"] [class*=\"selector\"] [class*=\"button-container\"] {\n    border-radius: var(--dx-radius);\n    background: var(--dx-surface);\n    border: 1px solid var(--dx-line);\n}\n\n#app [class*=\"calendar\"] [class*=\"cell\"] {\n    border-radius: var(--dx-radius);\n    background: var(--dx-bg-raised);\n    border: 1px solid var(--dx-line);\n    transition: background-color 0.2s, border-color 0.2s;\n}\n\n#app [class*=\"calendar\"] [class*=\"cell\"]:hover,\n#app [class*=\"calendar\"] [class*=\"cell\"]:focus-visible {\n    background: var(--dx-surface);\n    border-color: var(--dx-line-strong);\n}\n\n#app [class*=\"calendar\"] [class*=\"cell\"][class*=\"today\"] {\n    border-color: var(--dx-accent);\n    box-shadow: inset 0 0 0 1px var(--dx-accent);\n}\n\n#app [class*=\"calendar\"] [class*=\"cell\"][class*=\"today\"] [class*=\"day\"] {\n    color: #fff;\n    font-weight: 800;\n}\n\n#app [class*=\"calendar\"] [class*=\"list-\"] [class*=\"item-\"] {\n    border-radius: var(--dx-radius);\n}\n\n#app [class*=\"calendar\"] [class*=\"episode-\"] {\n    border-radius: var(--dx-radius);\n    transition: background-color 0.2s;\n}\n\n#app [class*=\"calendar\"] [class*=\"episode-\"]:hover,\n#app [class*=\"calendar\"] [class*=\"episode-\"]:focus-visible {\n    background: rgba(255, 255, 255, 0.06);\n}\n\n#app [class*=\"calendar\"] [class*=\"artwork-container\"] {\n    border-radius: var(--dx-radius-s);\n    overflow: hidden;\n}\n\n/* =====================================================================\n   10. ADDONS + SETTINGS\n   ===================================================================== */\n\n#app [class*=\"addons-content\"] {\n    padding: 0.75rem calc(var(--dx-gutter) - 0.35rem) 0;\n}\n\n#app [class*=\"addons-content\"] [class*=\"add-button-container\"] {\n    height: 2.5rem;\n    padding: 0 1.1rem;\n    border-radius: var(--dx-radius);\n    background: var(--castore-grad);\n    transition: background-color 0.2s, filter 0.2s;\n}\n\n#app [class*=\"addons-content\"] [class*=\"add-button-container\"]:hover,\n#app [class*=\"addons-content\"] [class*=\"add-button-container\"]:focus-visible {\n    background: var(--dx-accent-hover);\n}\n\n#app [class*=\"addons-content\"] [class*=\"add-button-container\"] * {\n    color: #fff !important;\n    font-weight: 700;\n}\n\n#app [class*=\"addons-content\"] label[class*=\"search-bar-container\"] {\n    height: 2.5rem;\n    border-radius: var(--dx-radius);\n    background: var(--dx-surface);\n    border: 1px solid var(--dx-line);\n}\n\n#app [class*=\"addons-list-container\"] {\n    gap: 0.75rem;\n    padding-bottom: 2rem;\n}\n\n#app [class*=\"addons-list-container\"] [class*=\"addon-container\"] {\n    margin: 0 0 0.75rem 0;\n    padding: 1.1rem 1.25rem;\n    border-radius: var(--dx-radius-l);\n    background: var(--dx-bg-raised);\n    border: 1px solid var(--dx-line);\n    transition: background-color 0.25s, border-color 0.25s, transform 0.25s var(--dx-ease-out);\n}\n\n#app [class*=\"addons-list-container\"] [class*=\"addon-container\"]:hover,\n#app [class*=\"addons-list-container\"] [class*=\"addon-container\"]:focus-visible {\n    background: var(--dx-surface);\n    border-color: var(--dx-line-strong);\n}\n\n#app [class*=\"addon-container\"] [class*=\"logo-container\"] {\n    border-radius: var(--dx-radius);\n    background: var(--dx-surface-2);\n    overflow: hidden;\n}\n\n#app [class*=\"addon-container\"] [class*=\"name-container\"] {\n    font-weight: 700;\n}\n\n#app [class*=\"addon-container\"] [class*=\"version-container\"],\n#app [class*=\"addon-container\"] [class*=\"types-container\"] {\n    color: var(--dx-text-3);\n}\n\n#app [class*=\"addon-container\"] [class*=\"description-container\"] {\n    color: var(--dx-text-2);\n}\n\n/* Install / uninstall / configure / share */\n#app [class*=\"install-button-container\"],\n#app [class*=\"configure-button-container\"] {\n    border-radius: var(--dx-radius) !important;\n    background: var(--castore-grad) !important;\n    border: 0 !important;\n    transition: background-color 0.2s, opacity 0.2s;\n}\n\n#app [class*=\"install-button-container\"]:hover,\n#app [class*=\"configure-button-container\"]:hover,\n#app [class*=\"install-button-container\"]:focus-visible,\n#app [class*=\"configure-button-container\"]:focus-visible {\n    background: var(--dx-accent-hover) !important;\n}\n\n#app [class*=\"install-button-container\"] *,\n#app [class*=\"configure-button-container\"] * {\n    color: #fff !important;\n}\n\n#app [class*=\"uninstall-button-container\"],\n#app [class*=\"share-button-container\"] {\n    border-radius: var(--dx-radius) !important;\n    background: var(--dx-surface-2) !important;\n    border: 1px solid var(--dx-line) !important;\n    outline: none !important;\n}\n\n#app [class*=\"uninstall-button-container\"]:hover,\n#app [class*=\"share-button-container\"]:hover,\n#app [class*=\"uninstall-button-container\"]:focus-visible,\n#app [class*=\"share-button-container\"]:focus-visible {\n    background: var(--dx-surface-3) !important;\n}\n\n#app [class*=\"uninstall-button-container\"] *,\n#app [class*=\"share-button-container\"] * {\n    color: var(--dx-text) !important;\n}\n\n/* Settings */\n#app [class*=\"settings-content\"] {\n    padding: 0.75rem var(--dx-gutter) 0;\n    gap: 2rem;\n}\n\n#app [class*=\"settings-content\"] > [class*=\"menu-\"] {\n    padding: 0.5rem;\n    border-radius: var(--dx-radius-l);\n    background: var(--dx-bg-raised);\n    border: 1px solid var(--dx-line);\n    height: fit-content;\n    max-height: 100%;\n}\n\n#app [class*=\"settings-content\"] > [class*=\"menu-\"] > [class*=\"button\"],\n#app [class*=\"settings-content\"] > [class*=\"menu-\"] > div > [class*=\"button\"] {\n    height: 2.75rem;\n    margin: 0.1rem 0;\n    padding: 0 1rem;\n    border-radius: var(--dx-radius);\n    font-weight: 600;\n    color: var(--dx-text-2);\n    opacity: 1;\n    transition: background-color 0.2s, color 0.2s;\n}\n\n#app [class*=\"settings-content\"] > [class*=\"menu-\"] [class*=\"button\"]:hover,\n#app [class*=\"settings-content\"] > [class*=\"menu-\"] [class*=\"button\"]:focus-visible {\n    background: rgba(255, 255, 255, 0.06);\n    color: var(--dx-text);\n}\n\n#app [class*=\"settings-content\"] > [class*=\"menu-\"] [class*=\"button\"][class*=\"selected\"] {\n    background: rgba(255, 255, 255, 0.1);\n    color: #fff;\n    box-shadow: inset 3px 0 0 var(--dx-accent);\n}\n\n#app [class*=\"settings-content\"] [class*=\"section-\"] {\n    border-bottom: 1px solid var(--dx-line);\n}\n\n#app [class*=\"settings-content\"] [class*=\"heading-\"] {\n    font-weight: 700;\n}\n\n/* Sections use the room there is (Stremio caps them at ~490px, which left half the page empty),\n   and every control sits on the right edge: toggles used to float in the middle of a centred box,\n   out of line with the dropdowns and buttons above and below them */\n#app [class*=\"settings-content\"] [class*=\"sections-container\"] > [class*=\"section-\"] {\n    max-width: 46rem;\n}\n\n#app [class*=\"settings-content\"] [class*=\"option-\"] > [class*=\"content-\"] {\n    justify-content: flex-end;\n}\n\n/* Each section's title, set like the rest of dx.bi's headings (it was a thin, light weight) */\n#app [class*=\"settings-content\"] [class*=\"sections-container\"] > [class*=\"section-\"] > [class*=\"label-\"] {\n    font-size: 1.6rem;\n    font-weight: 700;\n    letter-spacing: -0.01em;\n    color: var(--dx-text);\n}\n\n/* The app's notes under its own options */\n#app [class*=\"settings-content\"] .dxbi-note {\n    margin: -0.2rem 0 1rem;\n    font-size: 0.85rem;\n    line-height: 1.55;\n    color: var(--dx-text-3);\n}\n\n#app [class*=\"settings-content\"] .dxbi-note b {\n    color: var(--dx-text-2);\n    font-weight: 600;\n}\n\n/* App, build and server versions under the menu: small print, not menu-sized text */\n#app [class*=\"settings-content\"] > [class*=\"menu-\"] [class*=\"version-label\"] {\n    padding: 0.15rem 1rem;\n    font-size: 0.75rem;\n    line-height: 1.4;\n    color: var(--dx-text-3);\n}\n\n#app [class*=\"settings-content\"] > [class*=\"menu-\"] [class*=\"spacing\"] {\n    margin-top: 0.5rem;\n    border-top: 1px solid var(--dx-line);\n}\n\n#app [class*=\"settings-content\"] [class*=\"option-\"] [class*=\"content-\"] [class*=\"button-container\"],\n#app [class*=\"settings-content\"] [class*=\"multiselect-menu\"] > [class*=\"button-container\"] {\n    border-radius: var(--dx-radius);\n}\n\n#app [class*=\"settings-content\"] [class*=\"user-info-content\"] [class*=\"avatar\"],\n#app [class*=\"settings-content\"] [class*=\"user-info-content\"] img {\n    border-radius: var(--dx-radius) !important;\n}\n\n/* Toggles and checkboxes */\n#app [class*=\"toggle-container\"] [class*=\"toggle\"] {\n    background: var(--dx-surface-3);\n}\n\n#app [class*=\"toggle-container\"].checked [class*=\"toggle\"],\n#app .checked > [class*=\"toggle\"] {\n    background: var(--dx-accent) !important;\n}\n\n#app [class*=\"checkbox-container\"].checked [class*=\"checkbox\"],\n#app [class*=\"checkbox\"].checked {\n    background: var(--dx-accent) !important;\n    border-color: var(--dx-accent) !important;\n}\n\n/* Keyboard: a selected switch or choice glows softly and grows a touch (they have no hover look\n   to borrow) */\n#app [class*=\"toggle-container\"]:focus-visible,\n#app [class*=\"radio-container\"]:focus-visible,\n#app [class*=\"checkbox-container\"]:focus-visible {\n    filter: drop-shadow(0 0 8px rgba(255, 255, 255, 0.5));\n    transform: scale(1.08);\n    transition: transform 0.2s var(--dx-ease-out), filter 0.2s;\n}\n\n/* Text inputs */\n#app input[class*=\"text-input\"],\n#app [class*=\"text-input\"] input {\n    border-radius: var(--dx-radius);\n}\n\n/* =====================================================================\n   11. POPUPS, MENUS, MODALS, TOASTS, TOOLTIPS\n   ===================================================================== */\n\n#app [class*=\"menu-container\"][class*=\"menu-direction\"]:not([class*=\"context-menu\"]),\n#app [class*=\"nav-menu-container\"] {\n    border-radius: var(--dx-radius-l) !important;\n    background: rgba(23, 23, 27, 0.97) !important;\n    border: 1px solid var(--dx-line-strong) !important;\n    box-shadow: var(--dx-shadow-2) !important;\n    backdrop-filter: blur(20px);\n    overflow: hidden;\n}\n\n/* Animate the menu's content, never the container: other plugins hide containers with inline opacity */\n#app [class*=\"menu-container\"][class*=\"menu-direction\"] > * {\n    animation: dx-pop 0.18s var(--dx-ease-out) both;\n}\n\n@keyframes dx-pop {\n    from { opacity: 0; transform: translateY(-4px) scale(0.98); }\n    to { opacity: 1; transform: none; }\n}\n\n#app [class*=\"nav-menu-container\"] [class*=\"nav-menu-option-container\"],\n#app [class*=\"menu-container\"] [class*=\"option-container\"] {\n    border-radius: var(--dx-radius);\n    transition: background-color 0.15s;\n}\n\n#app [class*=\"nav-menu-container\"] [class*=\"nav-menu-option-container\"]:hover,\n#app [class*=\"menu-container\"] [class*=\"option-container\"]:hover,\n#app [class*=\"nav-menu-container\"] [class*=\"nav-menu-option-container\"]:focus-visible,\n#app [class*=\"menu-container\"] [class*=\"option-container\"]:focus-visible {\n    background: rgba(255, 255, 255, 0.08) !important;\n}\n\n#app [class*=\"menu-container\"] [class*=\"option-container\"][class*=\"selected\"] {\n    background: rgba(255, 255, 255, 0.1) !important;\n}\n\n#app [class*=\"nav-menu-container\"] [class*=\"nav-menu-section\"] {\n    border-color: var(--dx-line) !important;\n}\n\n#app [class*=\"modal-container\"] {\n    background: rgba(0, 0, 0, 0.7);\n    backdrop-filter: blur(6px);\n    animation: dx-fade 0.2s both;\n}\n\n#app [class*=\"modal-dialog-container\"] {\n    border-radius: var(--dx-radius-l) !important;\n    background: var(--dx-surface) !important;\n    border: 1px solid var(--dx-line) !important;\n    box-shadow: var(--dx-shadow-2) !important;\n}\n\n/* The content sits inside the dialog: one card only, not a second inset one */\n#app [class*=\"modal-dialog-container\"] [class*=\"modal-dialog-content\"] {\n    border-radius: 0 !important;\n    background: transparent !important;\n    border: 0 !important;\n    box-shadow: none !important;\n}\n\n#app [class*=\"modal-dialog-container\"] {\n    animation: dx-pop 0.25s var(--dx-ease-out) both;\n}\n\n#app [class*=\"modal-dialog-container\"] [class*=\"action-button\"],\n#app [class*=\"modal-dialog-container\"] [class*=\"button-container\"][class*=\"action\"] {\n    border-radius: var(--dx-radius) !important;\n}\n\n#app [class*=\"toasts-container\"] [class*=\"toast-item-container\"] {\n    border-radius: var(--dx-radius) !important;\n    background: var(--dx-surface-2) !important;\n    border: 1px solid var(--dx-line) !important;\n    border-left: 3px solid var(--dx-accent) !important;\n    box-shadow: var(--dx-shadow-2) !important;\n    animation: dx-slide-in 0.35s var(--dx-ease-out) both;\n}\n\n#app [class*=\"toasts-container\"] [class*=\"toast-item-container\"][class*=\"success\"] {\n    border-left-color: #46d369 !important;\n}\n\n#app [class*=\"toasts-container\"] [class*=\"toast-item-container\"][class*=\"error\"] {\n    border-left-color: #ff5a5f !important;\n}\n\n#app [class*=\"tooltip-container\"] {\n    border-radius: var(--dx-radius-s) !important;\n    background: #fff !important;\n    color: #000 !important;\n    font-weight: 600;\n    font-size: 0.8rem;\n}\n\n/* =====================================================================\n   12. PLAYER — Netflix-style controls and panels\n   ===================================================================== */\n\n/* Top bar: just a large back arrow (title moves to the bottom when the plugin is on) */\n/* Stremio 6.2 has its own player clock (Settings, Player, \"Show clock\"): with dx.bi's clock on too,\n   two clocks stacked in the corner. dx.bi's also says when the video ends, so Stremio's steps aside */\n#app [class*=\"player-container\"]:has(.dx-clock) [class*=\"player-clock-\"] {\n    display: none !important;\n}\n\n#app [class*=\"player-container\"] [class*=\"nav-bar-layer\"] {\n    background: linear-gradient(180deg, rgba(0, 0, 0, 0.7) 0%, transparent 100%) !important;\n    height: 7rem;\n}\n\n#app [class*=\"player-container\"] [class*=\"player-nav\"] {\n    padding: 1.5rem var(--dx-gutter) 0 calc(var(--dx-gutter) - 0.75rem) !important;\n    align-items: center;\n}\n\n#app [class*=\"player-container\"] [class*=\"player-nav\"] [class*=\"player-button\"] {\n    width: 3.25rem;\n    height: 3.25rem;\n    border-radius: 50%;\n    background: transparent !important;\n    transition: transform 0.2s var(--dx-ease-out);\n}\n\n#app [class*=\"player-container\"] [class*=\"player-nav\"] [class*=\"player-button\"]:hover,\n#app [class*=\"player-container\"] [class*=\"player-nav\"] [class*=\"player-button\"]:focus-visible {\n    transform: scale(1.15);\n}\n\n/* Some Windows installs drew the back arrow unsized: a black chevron across the whole video that\n   sent every click back to the streams list. Keep top-bar icons small and click-through always. */\n#app [class*=\"player-container\"] [class*=\"nav-bar-layer\"] svg {\n    max-width: 3rem !important;\n    max-height: 3rem !important;\n    pointer-events: none !important;\n}\n\n#app [class*=\"player-container\"] [class*=\"player-nav\"] [class*=\"player-button\"] svg {\n    width: 2.1rem;\n    height: 2.1rem;\n    color: #fff;\n}\n\n#app [class*=\"player-container\"] [class*=\"player-title\"] {\n    font-size: 1.15rem;\n    font-weight: 600;\n    color: var(--dx-text-2);\n}\n\nbody[data-dx-ptitle] #app [class*=\"player-container\"] [class*=\"player-title-container\"],\nbody[data-dx-ptitle] #app [class*=\"player-container\"] [class*=\"nav-bar-layer\"] > [class^=\"title-\"] {\n    visibility: hidden;\n}\n\n/* Bottom bar */\n#app [class*=\"player-container\"] [class*=\"control-bar-layer\"] {\n    padding: 5rem var(--dx-gutter) 1.4rem !important;\n    background: linear-gradient(0deg, rgba(0, 0, 0, 0.85) 0%, rgba(0, 0, 0, 0.5) 45%, transparent 100%) !important;\n}\n\n#app [class*=\"player-container\"] [class*=\"control-bar-layer\"] [class*=\"seek-bar-container\"] {\n    height: 2.25rem;\n    gap: 1rem;\n}\n\n#app [class*=\"player-container\"] [class*=\"seek-bar-container\"] [class*=\"label\"] {\n    font-size: 0.95rem;\n    font-weight: 600;\n    font-variant-numeric: tabular-nums;\n    color: var(--dx-text);\n    opacity: 1;\n}\n\n#app [class*=\"player-container\"] [class*=\"seek-bar-container\"] > [class*=\"button-container\"] {\n    background: transparent !important;\n    padding: 0 0.25rem;\n}\n\n#app [class*=\"slider-container\"] [class*=\"track\"] {\n    border-radius: 999px;\n    background: rgba(255, 255, 255, 0.25) !important;\n}\n\n#app [class*=\"slider-container\"] [class*=\"track-before\"] {\n    background: rgba(255, 255, 255, 0.45) !important;\n}\n\n#app [class*=\"slider-container\"] [class*=\"track-after\"] {\n    background: var(--dx-accent) !important;\n}\n\n#app [class*=\"slider-container\"] [class*=\"thumb\"] {\n    background: var(--dx-accent) !important;\n    box-shadow: none !important;\n    transition: transform 0.15s var(--dx-ease-out);\n    transform-origin: center;\n}\n\n#app [class*=\"player-container\"] [class*=\"seek-bar-container\"] [class*=\"slider-container\"] {\n    --track-size: calc(4px + 3px * var(--dx-seek-hot, 0));\n    --thumb-size: 16px;\n}\n\n#app [class*=\"player-container\"] [class*=\"seek-bar-container\"]:hover,\n#app [class*=\"player-container\"] [class*=\"seek-bar-container\"]:focus-visible {\n    --dx-seek-hot: 1;\n}\n\n/* Stremio centres the knob with translateX(-50%) — keep that, only add the scale */\n#app [class*=\"player-container\"] [class*=\"seek-bar-container\"] [class*=\"thumb\"] {\n    transform: translateX(-50%) scale(calc(1.15 * var(--dx-seek-hot, 0)));\n}\n\nhtml[class*=\"active-slider-within\"] #app [class*=\"player-container\"] [class*=\"seek-bar-container\"] [class*=\"thumb\"] {\n    transform: translateX(-50%) scale(1.15);\n}\n\n/* Button row */\n#app [class*=\"player-container\"] [class*=\"control-bar-buttons-container\"] {\n    position: relative;\n    gap: 0.35rem;\n    margin-top: 0.35rem;\n    border-radius: 0 !important;\n    background: transparent !important;\n    transform: none !important;\n}\n\n#app [class*=\"player-container\"] [class*=\"control-bar-buttons-container\"] > * {\n    order: 3;\n}\n\n#app [class*=\"player-container\"] [class*=\"control-bar-buttons-container\"] > [class*=\"control-bar-button-\"]:first-child {\n    order: 0;\n}\n\n#app [class*=\"player-container\"] [class*=\"control-bar-buttons-container\"] > .dx-seek-back {\n    order: 1;\n}\n\n#app [class*=\"player-container\"] [class*=\"control-bar-buttons-container\"] > .dx-seek-fwd {\n    order: 2;\n}\n\n#app [class*=\"player-container\"] [class*=\"control-bar-buttons-menu-container\"] {\n    gap: 0.35rem;\n    border-radius: 0 !important;\n    background: transparent !important;\n}\n\n/* Narrow windows: Stremio folds these buttons into a pop-up behind \"⋯\", which needs its panel */\n@media only screen and (max-width: 640px) {\n    #app [class*=\"player-container\"] [class*=\"control-bar-buttons-menu-container\"] {\n        background: rgb(23, 23, 27) !important;\n        border-radius: 12px !important;\n    }\n}\n\n#app [class*=\"player-container\"] [class*=\"control-bar-button-\"],\n#app [class*=\"player-container\"] [class*=\"control-bar-buttons-menu-button\"],\n#app [class*=\"player-container\"] .dxp-player-btn,\n.dx-seek {\n    width: 3.5rem !important;\n    height: 3.5rem !important;\n    border-radius: 50% !important;\n    background: transparent !important;\n    transform: none !important;\n}\n\n#app [class*=\"player-container\"] [class*=\"control-bar-button-\"] svg,\n#app [class*=\"player-container\"] [class*=\"control-bar-buttons-menu-button\"] svg,\n#app [class*=\"player-container\"] .dxp-player-btn svg,\n.dx-seek svg {\n    width: 2.15rem !important;\n    height: 2.15rem !important;\n    color: #fff;\n    opacity: 1 !important;\n    transform: scale(var(--dx-btn-scale, 1));\n    transition: transform 0.18s var(--dx-ease-out);\n}\n\n#app [class*=\"player-container\"] [class*=\"control-bar-button-\"]:hover:not(.disabled),\n#app [class*=\"player-container\"] [class*=\"control-bar-buttons-menu-button\"]:hover,\n.dx-seek:hover,\n#app [class*=\"player-container\"] [class*=\"control-bar-button-\"]:focus-visible,\n#app [class*=\"player-container\"] [class*=\"control-bar-buttons-menu-button\"]:focus-visible,\n#app [class*=\"player-container\"] .dxp-player-btn:hover,\n#app [class*=\"player-container\"] .dxp-player-btn:focus-visible,\n.dx-seek:focus-visible {\n    --dx-btn-scale: 1.22;\n}\n\n#app [class*=\"player-container\"] [class*=\"control-bar-button-\"].disabled svg {\n    opacity: 0.3 !important;\n}\n\n#app [class*=\"player-container\"] [class*=\"control-bar-button-\"].active svg,\n#app [class*=\"player-container\"] [class*=\"control-bar-button-\"][class*=\"active\"] svg {\n    color: #fff;\n    filter: drop-shadow(0 0 6px rgba(255, 255, 255, 0.5));\n}\n\n.dx-seek {\n    position: relative;\n    display: inline-flex;\n    align-items: center;\n    justify-content: center;\n    color: #fff;\n    cursor: pointer;\n}\n\n/* Volume: slider slides out when you point at the speaker */\n#app [class*=\"player-container\"] [class*=\"control-bar-buttons-container\"] > [class*=\"volume-slider\"] {\n    flex: 0 0 0 !important;\n    width: 0;\n    margin: 0 !important;\n    opacity: 0;\n    --track-size: 4px;\n    --thumb-size: 14px;\n    transition: flex-basis 0.3s var(--dx-ease-out), opacity 0.2s, margin 0.3s;\n}\n\n#app [class*=\"player-container\"] [class*=\"control-bar-button-\"]:hover + [class*=\"volume-slider\"],\n#app [class*=\"player-container\"] [class*=\"control-bar-buttons-container\"] > [class*=\"volume-slider\"]:hover,\nhtml[class*=\"active-slider-within\"] #app [class*=\"player-container\"] [class*=\"control-bar-buttons-container\"] > [class*=\"volume-slider\"],\n#app [class*=\"player-container\"] [class*=\"control-bar-button-\"]:focus-visible + [class*=\"volume-slider\"],\n#app [class*=\"player-container\"] [class*=\"control-bar-buttons-container\"] > [class*=\"volume-slider\"]:focus-visible {\n    flex-basis: 8rem !important;\n    margin: 0 0.75rem 0 0.25rem !important;\n    opacity: 1;\n}\n\n/* Title in the bar (plugin): in the free space between the left and right buttons. It shortens\n   with \"…\" as the space shrinks (episode name first) and steps aside when there's no room left. */\n#app [class*=\"player-container\"] [class*=\"control-bar-buttons-container\"] > [class*=\"spacing\"] {\n    min-width: 0;\n    display: flex;\n    align-items: center;\n    justify-content: center;\n    overflow: hidden;\n    container-type: inline-size;\n}\n\n.dx-player-title {\n    display: flex;\n    align-items: baseline;\n    justify-content: center;\n    gap: 0.6rem;\n    min-width: 0;\n    max-width: 100%;\n    padding: 0 1rem;\n    box-sizing: border-box;\n    white-space: nowrap;\n    pointer-events: none;\n}\n\n.dx-player-title b {\n    flex: 0 1 auto;\n    min-width: 0;\n    font-size: 1.2rem;\n    font-weight: 700;\n    color: #fff;\n    overflow: hidden;\n    text-overflow: ellipsis;\n}\n\n.dx-player-title span {\n    flex: 0 1000 auto;\n    min-width: 0;\n    font-size: 1.05rem;\n    font-weight: 500;\n    color: var(--dx-text-2);\n    overflow: hidden;\n    text-overflow: ellipsis;\n}\n\n@container (max-width: 180px) {\n    .dx-player-title {\n        display: none;\n    }\n}\n\n/* Play / pause / seek feedback in the centre */\n.dx-player-flash {\n    position: absolute;\n    z-index: 5;\n    left: 50%;\n    top: 50%;\n    width: 6rem;\n    height: 6rem;\n    margin: -3rem 0 0 -3rem;\n    display: flex;\n    align-items: center;\n    justify-content: center;\n    border-radius: 50%;\n    background: rgba(0, 0, 0, 0.45);\n    color: #fff;\n    pointer-events: none;\n    opacity: 0;\n}\n\n.dx-player-flash svg {\n    width: 2.8rem;\n    height: 2.8rem;\n}\n\n.dx-player-flash b {\n    position: absolute;\n    bottom: -2rem;\n    font-size: 1rem;\n    font-weight: 700;\n    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.7);\n}\n\n.dx-player-flash.is-on {\n    animation: dx-flash 0.65s var(--dx-ease-out) both;\n}\n\n@keyframes dx-flash {\n    0% { opacity: 0; transform: scale(0.6); }\n    25% { opacity: 1; transform: scale(1); }\n    100% { opacity: 0; transform: scale(1.35); }\n}\n\n/* ---------- Panels (subtitles, audio, speed, info, more) ---------- */\n\n#app [class*=\"player-container\"] [class*=\"menu-layer\"] {\n    bottom: 7.5rem !important;\n    right: var(--dx-gutter) !important;\n    border-radius: 6px !important;\n    background: rgba(38, 38, 38, 0.97) !important;\n    border: 0 !important;\n    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.6) !important;\n    backdrop-filter: none !important;\n    overflow: hidden;\n    /* Must stay a transition: Stremio unmounts menus on transitionend */\n    transition: opacity 0.18s ease, transform 0.24s var(--dx-ease-out) !important;\n}\n\n#app [class*=\"player-container\"] [class*=\"menu-layer\"].fade-enter {\n    transform: translateY(10px);\n}\n\n#app [class*=\"player-container\"] [class*=\"menu-layer\"].fade-enter.fade-active {\n    transform: none;\n}\n\n#app [class*=\"player-container\"] [class*=\"menu-layer\"].fade-exit.fade-active {\n    transform: translateY(6px);\n}\n\n@keyframes dx-panel {\n    from { opacity: 0; transform: translateY(8px); }\n    to { opacity: 1; transform: none; }\n}\n\n/* Headings */\n#app [class*=\"player-container\"] [class*=\"menu-layer\"] [class*=\"languages-header\"],\n#app [class*=\"player-container\"] [class*=\"menu-layer\"] [class*=\"variants-header\"],\n#app [class*=\"player-container\"] [class*=\"menu-layer\"] [class*=\"settings-header\"],\n#app [class*=\"player-container\"] [class*=\"menu-layer\"] > [class^=\"title-\"],\n#app [class*=\"player-container\"] [class*=\"menu-layer\"] [class*=\"speed-title\"] {\n    padding: 1.35rem 1.5rem 0.75rem !important;\n    font-size: 1.3rem !important;\n    font-weight: 700 !important;\n    color: #fff !important;\n    opacity: 1 !important;\n    text-align: left !important;\n}\n\n/* Subtitles: three columns separated by hairlines */\n#app [class*=\"subtitles-menu-container\"] {\n    min-width: 0;\n}\n\n#app [class*=\"subtitles-menu-container\"] [class*=\"languages-container\"] {\n    width: 15rem;\n}\n\n#app [class*=\"subtitles-menu-container\"] [class*=\"variants-container\"] {\n    width: 17rem;\n}\n\n#app [class*=\"subtitles-menu-container\"] [class*=\"subtitles-settings-container\"] {\n    width: 15rem;\n    padding: 0 !important;\n}\n\n/* Short, Netflix-style column titles */\n#app [class*=\"player-container\"] [class*=\"menu-layer\"][class*=\"subtitles-menu-container\"] [class*=\"languages-header\"],\n#app [class*=\"player-container\"] [class*=\"menu-layer\"][class*=\"subtitles-menu-container\"] [class*=\"variants-header\"],\n#app [class*=\"player-container\"] [class*=\"menu-layer\"][class*=\"subtitles-menu-container\"] [class*=\"settings-header\"],\n#app [class*=\"player-container\"] [class*=\"menu-layer\"][class*=\"audio-menu-container\"] [class*=\"languages-header\"] {\n    font-size: 0 !important;\n}\n\n#app [class*=\"player-container\"] [class*=\"menu-layer\"][class*=\"subtitles-menu-container\"] [class*=\"languages-header\"]::after,\n#app [class*=\"player-container\"] [class*=\"menu-layer\"][class*=\"subtitles-menu-container\"] [class*=\"variants-header\"]::after,\n#app [class*=\"player-container\"] [class*=\"menu-layer\"][class*=\"subtitles-menu-container\"] [class*=\"settings-header\"]::after,\n#app [class*=\"player-container\"] [class*=\"menu-layer\"][class*=\"audio-menu-container\"] [class*=\"languages-header\"]::after {\n    font-size: 1.3rem;\n    font-weight: 700;\n}\n\n#app [class*=\"player-container\"] [class*=\"menu-layer\"][class*=\"subtitles-menu-container\"] [class*=\"languages-header\"]::after { content: \"Subtitles\"; }\n#app [class*=\"player-container\"] [class*=\"menu-layer\"][class*=\"subtitles-menu-container\"] [class*=\"variants-header\"]::after { content: \"Source\"; }\n#app [class*=\"player-container\"] [class*=\"menu-layer\"][class*=\"subtitles-menu-container\"] [class*=\"settings-header\"]::after { content: \"Adjust\"; }\n#app [class*=\"player-container\"] [class*=\"menu-layer\"][class*=\"audio-menu-container\"] [class*=\"languages-header\"]::after { content: \"Audio\"; }\n\n#app [class*=\"player-container\"] [class*=\"menu-layer\"] [class*=\"languages-header\"],\n#app [class*=\"player-container\"] [class*=\"menu-layer\"] [class*=\"variants-header\"],\n#app [class*=\"player-container\"] [class*=\"menu-layer\"] [class*=\"settings-header\"] {\n    white-space: nowrap;\n    overflow: hidden;\n    text-overflow: ellipsis;\n}\n\n#app [class*=\"subtitles-settings-container\"] [class*=\"stepper\"] {\n    width: 100%;\n    padding: 0 !important;\n}\n\n#app [class*=\"subtitles-settings-container\"] [class*=\"stepper\"] [class*=\"content\"] {\n    width: 100%;\n    justify-content: space-between;\n}\n\n#app [class*=\"subtitles-settings-container\"] [class*=\"stepper\"] [class*=\"value\"] {\n    white-space: nowrap;\n}\n\n#app [class*=\"subtitles-menu-container\"] > * {\n    border-right: 1px solid rgba(255, 255, 255, 0.08);\n}\n\n#app [class*=\"subtitles-menu-container\"] > *:last-child {\n    border-right: 0;\n}\n\n/* Option rows with a tick on the selected one */\n#app [class*=\"player-container\"] [class*=\"language-option\"],\n#app [class*=\"player-container\"] [class*=\"variant-option\"],\n#app [class*=\"player-container\"] [class*=\"menu-layer\"] [class*=\"option-container\"] {\n    position: relative;\n    min-height: 3rem;\n    margin: 0 !important;\n    padding: 0.55rem 1.5rem 0.55rem 3rem !important;\n    border-radius: 0 !important;\n    background: transparent !important;\n    box-shadow: none !important;\n    transition: background-color 0.15s;\n}\n\n#app [class*=\"player-container\"] [class*=\"language-option\"]:hover,\n#app [class*=\"player-container\"] [class*=\"variant-option\"]:hover,\n#app [class*=\"player-container\"] [class*=\"menu-layer\"] [class*=\"option-container\"]:hover,\n#app [class*=\"player-container\"] [class*=\"language-option\"]:focus-visible,\n#app [class*=\"player-container\"] [class*=\"variant-option\"]:focus-visible,\n#app [class*=\"player-container\"] [class*=\"menu-layer\"] [class*=\"option-container\"]:focus-visible {\n    background: rgba(255, 255, 255, 0.06) !important;\n}\n\n#app [class*=\"player-container\"] [class*=\"language-label\"],\n#app [class*=\"player-container\"] [class*=\"variant-label\"],\n#app [class*=\"player-container\"] [class*=\"menu-layer\"] [class*=\"option-container\"] [class*=\"label\"] {\n    font-size: 1.08rem !important;\n    font-weight: 500 !important;\n    color: var(--dx-text-2) !important;\n}\n\n#app [class*=\"player-container\"] [class*=\"variant-origin\"] {\n    font-size: 0.82rem;\n    color: var(--dx-text-3) !important;\n}\n\n#app [class*=\"player-container\"] [class*=\"language-option\"].selected [class*=\"language-label\"],\n#app [class*=\"player-container\"] [class*=\"variant-option\"].selected [class*=\"variant-label\"],\n#app [class*=\"player-container\"] [class*=\"menu-layer\"] [class*=\"option-container\"].selected [class*=\"label\"] {\n    color: #fff !important;\n    font-weight: 700 !important;\n}\n\n#app [class*=\"player-container\"] [class*=\"language-option\"].selected::before,\n#app [class*=\"player-container\"] [class*=\"variant-option\"].selected::before {\n    content: \"\";\n    position: absolute;\n    left: 1.2rem;\n    top: 50%;\n    width: 1.1rem;\n    height: 1.1rem;\n    margin-top: -0.55rem;\n    background: #fff;\n    -webkit-mask: url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M4 12.5l5 5L20 6.5' fill='none' stroke='black' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E\") center / contain no-repeat;\n    mask: url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M4 12.5l5 5L20 6.5' fill='none' stroke='black' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E\") center / contain no-repeat;\n}\n\n/* Stock \"selected\" dot is replaced by the tick */\n#app [class*=\"player-container\"] [class*=\"language-option\"] > [class*=\"icon\"],\n#app [class*=\"player-container\"] [class*=\"variant-option\"] > [class*=\"icon\"] {\n    display: none !important;\n}\n\n#app [class*=\"player-container\"] [class*=\"languages-list\"],\n#app [class*=\"player-container\"] [class*=\"variants-list\"] {\n    padding-bottom: 0.75rem;\n}\n\n/* Delay / size / position steppers */\n#app [class*=\"subtitles-settings-container\"] [class*=\"settings-list\"] {\n    padding: 0 1.5rem 1.25rem;\n    gap: 0.9rem;\n}\n\n#app [class*=\"player-container\"] [class*=\"stepper\"] [class*=\"header\"] {\n    font-size: 0.85rem;\n    font-weight: 600;\n    color: var(--dx-text-3);\n    text-transform: uppercase;\n    letter-spacing: 0.08em;\n}\n\n#app [class*=\"player-container\"] [class*=\"stepper\"] [class*=\"content\"] {\n    height: 2.75rem;\n    border-radius: var(--dx-radius);\n    background: rgba(255, 255, 255, 0.07);\n}\n\n#app [class*=\"player-container\"] [class*=\"stepper\"] [class*=\"button\"] {\n    width: 2.75rem;\n    height: 2.75rem;\n    border-radius: var(--dx-radius);\n    background: transparent !important;\n}\n\n#app [class*=\"player-container\"] [class*=\"stepper\"] [class*=\"button\"]:hover,\n#app [class*=\"player-container\"] [class*=\"stepper\"] [class*=\"button\"]:focus-visible {\n    background: rgba(255, 255, 255, 0.1) !important;\n}\n\n#app [class*=\"player-container\"] [class*=\"stepper\"] [class*=\"value\"] {\n    font-size: 1rem;\n    font-weight: 700;\n    font-variant-numeric: tabular-nums;\n}\n\n/* Playback speed: one line, dots, current speed highlighted */\n#app [class*=\"speed-menu-container\"] {\n    width: 36rem;\n}\n\n#app [class*=\"speed-menu-container\"] [class*=\"top-container\"] {\n    display: none !important;\n}\n\n#app [class*=\"speed-menu-container\"] [class*=\"options-container\"] {\n    position: relative;\n    display: flex !important;\n    justify-content: space-between;\n    padding: 1.25rem 1.5rem 1.6rem !important;\n    gap: 0 !important;\n}\n\n#app [class*=\"speed-menu-container\"] [class*=\"options-container\"]::before {\n    content: \"\";\n    position: absolute;\n    left: 2.75rem;\n    right: 2.75rem;\n    top: 2.05rem;\n    height: 2px;\n    background: rgba(255, 255, 255, 0.3);\n}\n\n#app [class*=\"speed-menu-container\"] [class*=\"speed-button\"] {\n    position: relative;\n    flex: 1 1 0;\n    display: flex;\n    flex-direction: column;\n    align-items: center;\n    gap: 0.9rem;\n    height: auto !important;\n    padding: 0 !important;\n    background: transparent !important;\n    border-radius: 0 !important;\n    font-size: 1rem;\n    font-weight: 500;\n    color: var(--dx-text-2);\n}\n\n#app [class*=\"speed-menu-container\"] [class*=\"speed-button\"]::before {\n    content: \"\";\n    order: -1;\n    width: 0.9rem;\n    height: 0.9rem;\n    margin: 0.35rem 0;\n    border-radius: 50%;\n    background: rgba(255, 255, 255, 0.55);\n    transition: transform 0.2s var(--dx-ease-out), background-color 0.2s;\n}\n\n#app [class*=\"speed-menu-container\"] [class*=\"speed-button\"]:hover::before,\n#app [class*=\"speed-menu-container\"] [class*=\"speed-button\"]:focus-visible::before {\n    transform: scale(1.3);\n    background: #fff;\n}\n\n#app [class*=\"speed-menu-container\"] [class*=\"speed-button\"][class*=\"active\"] {\n    color: #fff;\n    font-weight: 700;\n}\n\n#app [class*=\"speed-menu-container\"] [class*=\"speed-button\"][class*=\"active\"]::before {\n    transform: scale(1.75);\n    background: #fff;\n    box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.25);\n}\n\n/* Stream info */\n#app [class*=\"statistics-menu-container\"] {\n    min-width: 24rem;\n    padding-bottom: 1rem;\n}\n\n#app [class*=\"statistics-menu-container\"] [class*=\"stats\"] {\n    padding: 0 1.5rem;\n    gap: 1.5rem;\n}\n\n#app [class*=\"statistics-menu-container\"] [class*=\"stat-\"] [class*=\"label\"],\n#app [class*=\"statistics-menu-container\"] [class*=\"detail\"] [class*=\"label\"] {\n    font-size: 0.78rem;\n    font-weight: 700;\n    letter-spacing: 0.08em;\n    text-transform: uppercase;\n    color: var(--dx-text-3);\n}\n\n#app [class*=\"statistics-menu-container\"] [class*=\"value\"] {\n    font-size: 1.15rem;\n    font-weight: 700;\n    color: #fff;\n}\n\n#app [class*=\"statistics-menu-container\"] [class*=\"detail\"] {\n    padding: 1rem 1.5rem 0;\n}\n\n#app [class*=\"statistics-menu-container\"] [class*=\"copyable-value\"] {\n    border-radius: var(--dx-radius);\n    background: rgba(255, 255, 255, 0.07) !important;\n}\n\n/* \"More\" options */\n#app [class*=\"options-menu-container\"] {\n    min-width: 17rem;\n    padding: 0.5rem 0;\n}\n\n#app [class*=\"options-menu-container\"] [class*=\"option-container\"] {\n    padding-left: 1.25rem !important;\n    gap: 0.9rem;\n}\n\n#app [class*=\"options-menu-container\"] [class*=\"option-container\"] svg {\n    width: 1.3rem;\n    height: 1.3rem;\n    color: var(--dx-text-2);\n}\n\n/* Episodes side drawer + its handle */\n#app [class*=\"player-container\"] [class*=\"side-drawer-button-layer\"] {\n    width: 2.5rem !important;\n    height: 6rem !important;\n    padding: 0 !important;\n    border-radius: 6px 0 0 6px !important;\n    background: rgba(38, 38, 38, 0.85) !important;\n    border: 0 !important;\n    box-shadow: none !important;\n    backdrop-filter: none !important;\n    transition: background-color 0.2s, width 0.2s;\n}\n\n#app [class*=\"player-container\"] [class*=\"side-drawer-button-layer\"]:hover,\n#app [class*=\"player-container\"] [class*=\"side-drawer-button-layer\"]:focus-visible {\n    width: 3rem !important;\n    background: rgba(60, 60, 60, 0.95) !important;\n}\n\n#app [class*=\"player-container\"] [class*=\"side-drawer-layer\"] {\n    background: rgba(24, 24, 24, 0.97) !important;\n    border-left: 1px solid rgba(255, 255, 255, 0.06) !important;\n    border-radius: 0 !important;\n    box-shadow: -20px 0 60px rgba(0, 0, 0, 0.5) !important;\n    backdrop-filter: none !important;\n}\n\n/* Buffering: a spinner instead of Stremio's title logo (the layer only exists while buffering) */\n#app [class*=\"player-container\"] [class*=\"buffering-layer\"] img,\n#app [class*=\"player-container\"] [class*=\"buffering-layer\"] [class*=\"image\"] {\n    display: none !important;\n}\n\n#app [class*=\"player-container\"] [class*=\"buffering-layer\"] {\n    display: flex !important;\n    align-items: center;\n    justify-content: center;\n    pointer-events: none;\n}\n\n#app [class*=\"player-container\"] [class*=\"buffering-layer\"]::before {\n    content: \"\";\n    width: 4.2rem;\n    height: 4.2rem;\n    border-radius: 50%;\n    border: 3px solid rgba(255, 255, 255, 0.14);\n    border-top-color: var(--dx-accent);\n    filter: drop-shadow(0 2px 10px rgba(0, 0, 0, 0.6));\n    animation: dx-spin 0.85s linear infinite;\n}\n\n@keyframes dx-spin {\n    to { transform: rotate(360deg); }\n}\n\n/* Up next */\n#app [class*=\"next-video-popup-container\"] {\n    right: var(--dx-gutter) !important;\n    bottom: 8rem !important;\n    border-radius: 6px !important;\n    background: rgba(38, 38, 38, 0.97) !important;\n    border: 0;\n    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.6);\n    overflow: hidden;\n    animation: dx-panel 0.3s var(--dx-ease-out) both;\n}\n\n#app [class*=\"next-video-popup-container\"] [class*=\"play-button\"] {\n    background: #fff !important;\n    border-radius: var(--dx-radius) !important;\n}\n\n#app [class*=\"next-video-popup-container\"] [class*=\"play-button\"] * {\n    color: #000 !important;\n}\n\n/* =====================================================================\n   13. STREMIO ENHANCED'S OWN UI (themes/plugins list, alerts)\n   ===================================================================== */\n\n#enhanced [class*=\"option-\"] {\n    border-radius: var(--dx-radius);\n}\n\n#enhanced .install-button-container-yfcq5,\n#enhanced .uninstall-button-container-oV4Yo,\n#enhanced [id$=\".theme.css\"],\n#enhanced [id=\"Default\"] {\n    border-radius: var(--dx-radius) !important;\n}\n\n.toast-container,\n#enhanced-alert-container,\n[class*=\"enhanced-alert\"] {\n    border-radius: var(--dx-radius-l) !important;\n}\n\n/* =====================================================================\n   14. ACCESSIBILITY\n   ===================================================================== */\n\n/* Keyboard focus looks the same as pointing with the mouse (every hover style above also answers\n   to :focus-visible), never a square outline drawn around things */\n:focus-visible {\n    outline: none !important;\n}\n\n@media (prefers-reduced-motion: reduce) {\n    *,\n    *::before,\n    *::after {\n        animation-duration: 0.01ms !important;\n        animation-iteration-count: 1 !important;\n        transition-duration: 0.01ms !important;\n    }\n}\n\n/* =====================================================================\n   15. REFINEMENTS\n   ===================================================================== */\n\n/* Stock hover tooltips sit in the middle of posters — the preview card replaces them.\n   The plugin flags the tooltip box itself while a poster is pointed at: a body:has(...:hover) rule\n   (or any class on <html>/<body>) made the browser restyle the whole page on every hover. */\n.tooltips-items-container[data-dx-hide] {\n    display: none !important;\n}\n\n\n/* Wide card when no backdrop exists: blurred poster + sharp poster */\n.dx-wide-art.is-fallback {\n    background: var(--dx-surface-2) !important;\n}\n\n.dx-wide-blur {\n    position: absolute;\n    inset: -20px;\n    background-size: cover;\n    background-position: center;\n    filter: blur(22px) brightness(0.55) saturate(1.2);\n}\n\n.dx-wide-thumb {\n    position: absolute;\n    top: 0;\n    right: 0;\n    height: 100%;\n    aspect-ratio: 2 / 3;\n    object-fit: cover;\n    -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 35%);\n    mask-image: linear-gradient(90deg, transparent 0%, #000 35%);\n}\n\n.dx-wide-art.is-fallback .dx-wide-name {\n    right: 40%;\n    white-space: normal;\n    display: -webkit-box;\n    -webkit-line-clamp: 2;\n    -webkit-box-orient: vertical;\n}\n\n/* Addons: actions readable; disabled stays dim */\n#app [class*=\"addon-container\"] [class*=\"uninstall-button-container\"] {\n    opacity: 1 !important;\n}\n\n#app [class*=\"addon-container\"] [class*=\"uninstall-button-container\"].disabled {\n    opacity: 0.35 !important;\n}\n\n#app [class*=\"addon-container\"] [class*=\"configure-button-container\"] {\n    background: var(--dx-surface-2) !important;\n    border: 1px solid var(--dx-line) !important;\n}\n\n#app [class*=\"addon-container\"] [class*=\"configure-button-container\"]:hover,\n#app [class*=\"addon-container\"] [class*=\"configure-button-container\"]:focus-visible {\n    background: var(--dx-surface-3) !important;\n}\n\n#app [class*=\"addon-container\"] [class*=\"configure-button-container\"] * {\n    color: var(--dx-text) !important;\n}\n\n/* Settings: links in white, not accent */\n#app [class*=\"settings-content\"] [class*=\"link-\"],\n#app [class*=\"settings-content\"] a {\n    color: var(--dx-text-2) !important;\n    transition: color 0.2s;\n}\n\n#app [class*=\"settings-content\"] [class*=\"link-\"]:hover,\n#app [class*=\"settings-content\"] a:hover,\n#app [class*=\"settings-content\"] [class*=\"link-\"]:focus-visible,\n#app [class*=\"settings-content\"] a:focus-visible {\n    color: #fff !important;\n    text-decoration: underline;\n    text-underline-offset: 3px;\n}\n\n#app [class*=\"settings-content\"] [class*=\"user-info-content\"] [class*=\"avatar\"] {\n    border: 0 !important;\n    box-shadow: 0 0 0 1px var(--dx-line-strong);\n}\n\n/* =====================================================================\n   16. COMMUNITY PLUGINS (Addon Manager, TheIntroDB, Enhanced Player)\n   ===================================================================== */\n\nhtml:root {\n    --am-accent: var(--dx-accent);\n    --am-bg: var(--dx-bg-raised);\n    --am-border-radius: var(--dx-radius-l);\n}\n\nbody .am-header-btn {\n    height: 2.5rem;\n    border-radius: var(--dx-radius);\n    border: 1px solid var(--dx-line-strong);\n    background: var(--dx-surface);\n    color: var(--dx-text);\n    font-size: 0.9rem;\n}\n\nbody .am-header-btn:hover,\nbody .am-header-btn:focus-visible {\n    background: var(--dx-surface-2);\n    transform: none;\n}\n\nbody .am-header-btn.active {\n    background: var(--dx-accent);\n    border-color: var(--dx-accent);\n    color: #fff;\n}\n\nbody .am-modal {\n    background: var(--dx-surface);\n    border: 1px solid var(--dx-line);\n    border-radius: var(--dx-radius-l);\n}\n\n/* Skip intro / recap button from TheIntroDB */\nbody #tidb-active-btn,\nbody #skiprange-active-btn,\nbody #skiprange-upgrade-btn {\n    padding: 0.85rem 1.5rem 0.85rem 1.25rem !important;\n    border-radius: var(--dx-radius) !important;\n    border: 1.5px solid rgba(255, 255, 255, 0.75) !important;\n    background: rgba(18, 18, 22, 0.72) !important;\n    backdrop-filter: blur(10px) !important;\n    font-family: \"Inter\", sans-serif !important;\n    font-size: 1rem !important;\n    font-weight: 700 !important;\n    letter-spacing: 0.01em;\n    box-shadow: var(--dx-shadow-2);\n}\n\nbody #tidb-active-btn:hover,\nbody #skiprange-active-btn:hover,\nbody #skiprange-upgrade-btn:hover,\nbody #tidb-active-btn:focus-visible,\nbody #skiprange-active-btn:focus-visible,\nbody #skiprange-upgrade-btn:focus-visible {\n    background: #fff !important;\n    color: #000 !important;\n    border-color: #fff !important;\n}\n\n\n/* Enhanced Player title above the seek bar */\n#app .custom-series-name {\n    font-size: 0.8rem;\n    font-weight: 700;\n    letter-spacing: 0.08em;\n    text-transform: uppercase;\n    color: var(--dx-text-2);\n}\n\n#app .custom-episode-title {\n    font-size: 1.05rem;\n    font-weight: 700;\n    color: #fff;\n}\n\n/* Plugin settings dialogs: label above its description, not squeezed beside it */\n[class*=\"modal-dialog-container\"] [class*=\"option-\"] > [class*=\"heading-\"] {\n    display: flex !important;\n    flex-direction: column !important;\n    align-items: flex-start !important;\n    justify-content: center;\n    gap: 0.2rem;\n}\n\n[class*=\"modal-dialog-container\"] [class*=\"option-\"] > [class*=\"heading-\"] > [class*=\"label-\"] {\n    font-weight: 600;\n    color: var(--dx-text);\n}\n\n[class*=\"modal-dialog-container\"] [class*=\"option-\"] > [class*=\"heading-\"] > div:not([class]) {\n    color: var(--dx-text-3) !important;\n    margin-top: 0 !important;\n}\n\n[class*=\"modal-dialog-container\"] select {\n    border-radius: var(--dx-radius) !important;\n    background-color: var(--dx-surface-2) !important;\n    border: 1px solid var(--dx-line) !important;\n}\n\n[class*=\"modal-dialog-container\"] [class*=\"buttons-container\"] [class*=\"action-button\"] {\n    border-radius: var(--dx-radius) !important;\n}\n\n[class*=\"modal-dialog-container\"] [class*=\"option-\"] > [class*=\"heading-\"] {\n    flex: 1 1 auto !important;\n    max-width: none !important;\n    width: auto !important;\n}\n\n[class*=\"modal-dialog-container\"] [class*=\"option-\"] > [class*=\"content-\"]:has([class*=\"toggle-container\"]) {\n    flex: 0 0 auto !important;\n    width: auto !important;\n    max-width: none !important;\n}\n\n#app [class*=\"subtitles-settings-container\"] [class*=\"stepper\"] + [class*=\"stepper\"] {\n    margin-top: 1rem !important;\n}\n\n#app [class*=\"subtitles-settings-container\"] [class*=\"stepper\"] [class*=\"header\"] {\n    margin-bottom: 0.45rem !important;\n}\n\n::-webkit-scrollbar-button {\n    display: none;\n    width: 0;\n    height: 0;\n}\n\n/* =====================================================================\n   17. CONTEXT MENU FIX compatibility\n   That plugin clones the account button (and other menus) into\n   .context-menu-portal outside #app, so give the clones the same look.\n   ===================================================================== */\n\n.context-menu-portal [class*=\"menu-button-container\"] {\n    display: flex !important;\n    align-items: center;\n    gap: 0.4rem;\n    height: 2.5rem !important;\n    padding: 0 0.4rem !important;\n    border-radius: var(--dx-radius) !important;\n    background: rgba(255, 255, 255, 0.08) !important;\n    overflow: visible !important;\n}\n\n.context-menu-portal [class*=\"menu-button-container\"] > [class*=\"avatar\"] {\n    flex: none;\n    width: 2rem !important;\n    height: 2rem !important;\n    border: 0 !important;\n    border-radius: var(--dx-radius-s) !important;\n    overflow: hidden;\n}\n\n.context-menu-portal [class*=\"menu-button-container\"] > [class*=\"avatar\"] img {\n    width: 100% !important;\n    height: 100% !important;\n    object-fit: cover;\n}\n\n.context-menu-portal [class*=\"menu-button-container\"] > svg {\n    flex: none;\n    width: 1.1rem !important;\n    height: 1.1rem !important;\n    color: var(--dx-text);\n}\n\n.context-menu-portal [class*=\"menu-container\"][class*=\"menu-direction\"],\n.context-menu-portal [class*=\"nav-menu-container\"] {\n    border-radius: var(--dx-radius-l) !important;\n    background: rgba(23, 23, 27, 0.97) !important;\n    border: 1px solid var(--dx-line-strong) !important;\n    box-shadow: var(--dx-shadow-2) !important;\n    overflow: hidden;\n}\n\n.context-menu-portal [class*=\"menu-container\"][class*=\"menu-direction\"] [class*=\"nav-menu-container\"] {\n    border: 0 !important;\n    box-shadow: none !important;\n}\n\n/* Account menu (both in-app and cloned) */\n[class*=\"nav-menu-container\"] [class*=\"user-info-container\"] [class*=\"avatar\"],\n[class*=\"nav-menu-container\"] [class*=\"avatar\"] {\n    border: 0 !important;\n    border-radius: var(--dx-radius) !important;\n    box-shadow: 0 0 0 1px var(--dx-line-strong);\n}\n\n[class*=\"nav-menu-container\"] [class*=\"nav-menu-option-container\"] {\n    border-radius: var(--dx-radius);\n    transition: background-color 0.15s;\n}\n\n[class*=\"nav-menu-container\"] [class*=\"nav-menu-option-container\"]:hover,\n[class*=\"nav-menu-container\"] [class*=\"nav-menu-option-container\"]:focus-visible {\n    background: rgba(255, 255, 255, 0.08) !important;\n}\n\n[class*=\"nav-menu-container\"] [class*=\"nav-menu-option-container\"] svg {\n    color: var(--dx-text-2);\n}\n\n\n/* =====================================================================\n   18. ENHANCED VIDEO PLAYER compatibility (subtitle style panel + title)\n   ===================================================================== */\n\n/* dx.bi shows the title in the control bar; hide the duplicate */\nbody[data-dx-ptitle] #app .custom-series-name,\nbody[data-dx-ptitle] #app .custom-episode-title {\n    display: none !important;\n}\n\n#app [class*=\"subtitles-menu-container\"] .enhanced-subtitle-customize-section {\n    width: 22rem;\n    max-height: 100%;\n    padding: 0 1.5rem 1.25rem;\n    overflow-y: auto;\n    border-left: 1px solid rgba(255, 255, 255, 0.08);\n    font-size: 0.9rem;\n    color: var(--dx-text-2);\n}\n\n#app .enhanced-subtitle-customize-header {\n    display: flex;\n    align-items: center;\n    padding: 1.35rem 0 0.75rem;\n    font-size: 0 !important;\n}\n\n#app .enhanced-subtitle-customize-header > * {\n    display: none !important;\n}\n\n#app .enhanced-subtitle-customize-header::after {\n    content: \"Style\";\n    font-size: 1.3rem;\n    font-weight: 700;\n    color: #fff;\n}\n\n#app .enhanced-subtitle-presets-bar {\n    display: flex;\n    flex-wrap: wrap;\n    gap: 0.4rem;\n    margin-bottom: 1rem;\n}\n\n#app .enhanced-subtitle-preset-btn {\n    height: 2rem;\n    padding: 0 0.85rem;\n    border-radius: 999px;\n    background: rgba(255, 255, 255, 0.07);\n    border: 1px solid transparent;\n    font-size: 0.82rem;\n    font-weight: 600;\n    color: var(--dx-text-2);\n    cursor: pointer;\n    transition: background-color 0.15s, color 0.15s;\n}\n\n#app .enhanced-subtitle-preset-btn:hover,\n#app .enhanced-subtitle-preset-btn:focus-visible {\n    background: rgba(255, 255, 255, 0.12);\n    color: #fff;\n}\n\n#app .enhanced-subtitle-preset-btn.selected {\n    background: #fff;\n    color: #000;\n}\n\n#app .enhanced-subtitle-preview-section {\n    margin-bottom: 1rem;\n}\n\n#app .enhanced-subtitle-preview-label,\n#app .enhanced-stepper-header,\n#app .enhanced-select-header,\n#app .enhanced-color-header,\n#app .enhanced-text-header {\n    margin-bottom: 0.4rem;\n    font-size: 0.72rem;\n    font-weight: 700;\n    letter-spacing: 0.08em;\n    text-transform: uppercase;\n    color: var(--dx-text-3);\n}\n\n#app .enhanced-subtitle-preview-box {\n    display: flex;\n    align-items: flex-end;\n    justify-content: center;\n    height: 5.5rem;\n    padding: 0.75rem;\n    border-radius: var(--dx-radius);\n    background:\n        linear-gradient(180deg, transparent, rgba(0, 0, 0, 0.35)),\n        url(\"https://images.metahub.space/background/medium/tt1375666/img\") center / cover,\n        #333;\n    overflow: hidden;\n}\n\n#app .enhanced-subtitle-preview-text {\n    max-width: 100%;\n    text-align: center;\n    white-space: normal;\n}\n\n#app .enhanced-settings-grid {\n    display: grid;\n    grid-template-columns: 1fr 1fr;\n    gap: 0.85rem 0.75rem;\n}\n\n#app .enhanced-stepper-content {\n    display: flex;\n    align-items: center;\n    justify-content: space-between;\n    height: 2.5rem;\n    border-radius: var(--dx-radius);\n    background: rgba(255, 255, 255, 0.07);\n}\n\n#app .enhanced-stepper-button {\n    width: 2.5rem;\n    height: 2.5rem;\n    display: inline-flex;\n    align-items: center;\n    justify-content: center;\n    border-radius: var(--dx-radius);\n    background: transparent;\n    color: #fff;\n    cursor: pointer;\n}\n\n#app .enhanced-stepper-button:hover,\n#app .enhanced-stepper-button:focus-visible {\n    background: rgba(255, 255, 255, 0.1);\n}\n\n#app .enhanced-stepper-button svg {\n    width: 0.9rem;\n    height: 0.9rem;\n}\n\n#app .enhanced-stepper-value {\n    font-weight: 700;\n    font-variant-numeric: tabular-nums;\n    color: #fff;\n}\n\n#app .enhanced-select,\n#app .enhanced-text-input {\n    width: 100%;\n    height: 2.5rem;\n    padding: 0 0.75rem;\n    border-radius: var(--dx-radius);\n    background: rgba(255, 255, 255, 0.07);\n    border: 1px solid transparent;\n    color: #fff;\n    font-size: 0.85rem;\n    appearance: auto;\n}\n\n#app .enhanced-select:focus,\n#app .enhanced-text-input:focus {\n    border-color: rgba(255, 255, 255, 0.5);\n}\n\n#app .enhanced-select option {\n    background: #262626;\n    color: #fff;\n}\n\n#app .enhanced-color-content {\n    display: flex;\n    align-items: center;\n    gap: 0.6rem;\n    height: 2.5rem;\n    padding: 0 0.5rem;\n    border-radius: var(--dx-radius);\n    background: rgba(255, 255, 255, 0.07);\n}\n\n#app .enhanced-color-input {\n    width: 1.6rem;\n    height: 1.6rem;\n    padding: 0;\n    border: 0;\n    border-radius: 50%;\n    overflow: hidden;\n    cursor: pointer;\n    appearance: none;\n}\n\n#app .enhanced-color-input::-webkit-color-swatch-wrapper {\n    padding: 0;\n}\n\n#app .enhanced-color-input::-webkit-color-swatch {\n    border: 2px solid rgba(255, 255, 255, 0.5);\n    border-radius: 50%;\n}\n\n#app .enhanced-color-value {\n    font-size: 0.8rem;\n    font-variant-numeric: tabular-nums;\n    color: var(--dx-text-2);\n}\n\n/* =====================================================================\n   19. STREAM PLUGINS compatibility (Stream Keyword Filter, Stream Finder,\n   FilterStreams, Stream Quality Picker…). Anything a plugin inserts next to\n   the streams/episodes panel is stacked on top of it as one column.\n   ===================================================================== */\n\n#app [class*=\"metadetails-content\"]:has(> :not([class*=\"meta-preview\"]):not([class*=\"spacing\"]):not([class*=\"streams-list\"]):not([class*=\"videos-list\"])) {\n    display: grid !important;\n    grid-template-columns: minmax(0, 1fr) clamp(28rem, 31vw, 42rem);\n    grid-template-rows: auto auto auto minmax(0, 1fr);\n    column-gap: 1.5rem;\n    padding-right: var(--dx-gutter) !important;\n}\n\n#app [class*=\"metadetails-content\"]:has(> :not([class*=\"meta-preview\"]):not([class*=\"spacing\"]):not([class*=\"streams-list\"]):not([class*=\"videos-list\"])) > [class*=\"meta-preview\"] {\n    grid-column: 1;\n    grid-row: 1 / -1;\n    min-height: 0;\n}\n\n#app [class*=\"metadetails-content\"]:has(> :not([class*=\"meta-preview\"]):not([class*=\"spacing\"]):not([class*=\"streams-list\"]):not([class*=\"videos-list\"])) > [class*=\"spacing\"] {\n    display: none !important;\n}\n\n#app [class*=\"metadetails-content\"] > :not([class*=\"meta-preview\"]):not([class*=\"spacing\"]):not([class*=\"streams-list\"]):not([class*=\"videos-list\"]) {\n    grid-column: 2;\n    width: auto !important;\n    max-width: none !important;\n    margin: 0 !important;\n    padding: 0.85rem 1rem !important;\n    background: rgba(18, 18, 22, 0.86) !important;\n    border: 1px solid var(--dx-line);\n    border-bottom: 0;\n    backdrop-filter: blur(24px) saturate(140%);\n    z-index: 2;\n}\n\n#app [class*=\"metadetails-content\"] > :not([class*=\"meta-preview\"]):not([class*=\"spacing\"]):not([class*=\"streams-list\"]):not([class*=\"videos-list\"]):first-of-type,\n#app [class*=\"metadetails-content\"] > [class*=\"spacing\"] + :not([class*=\"streams-list\"]):not([class*=\"videos-list\"]) {\n    margin-top: 0.75rem !important;\n    border-radius: var(--dx-radius-l) var(--dx-radius-l) 0 0;\n}\n\n#app [class*=\"metadetails-content\"]:has(> :not([class*=\"meta-preview\"]):not([class*=\"spacing\"]):not([class*=\"streams-list\"]):not([class*=\"videos-list\"])) > [class*=\"streams-list\"],\n#app [class*=\"metadetails-content\"]:has(> :not([class*=\"meta-preview\"]):not([class*=\"spacing\"]):not([class*=\"streams-list\"]):not([class*=\"videos-list\"])) > [class*=\"videos-list\"] {\n    grid-column: 2;\n    grid-row: 4;\n    width: auto !important;\n    flex: none !important;\n    min-height: 0;\n    margin: 0 0 1.5rem 0 !important;\n    border-top-left-radius: 0 !important;\n    border-top-right-radius: 0 !important;\n    animation: none;\n}\n\n/* Chips / inputs that stream plugins add: match dx.bi */\n#app [class*=\"metadetails-content\"] [class*=\"chip\"]:not([class*=\"chips\"]) {\n    border-radius: 999px;\n}\n\n/* AniSkip shows its buttons inside Stremio's \"up next\" popup */\n#app [id^=\"skip-\"][id$=\"-button\"] {\n    border-radius: var(--dx-radius) !important;\n    background: #fff !important;\n}\n\n#app [id^=\"skip-\"][id$=\"-button\"] * {\n    color: #000 !important;\n}\n\n/* =====================================================================\n   19b. CLEAN STREAM LIST (plugin): one Netflix-style row per stream\n   ===================================================================== */\n\n#app [class*=\"streams-list-container\"] [class*=\"streams-container\"] > [data-dxv] {\n    position: relative;\n    margin: 0;\n    padding: 0.9rem 1.1rem !important;\n    display: flex !important;\n    align-items: center;\n    flex: none !important;\n    height: auto !important;\n    min-height: 5.5rem;\n    border-radius: 0;\n    border-bottom: 1px solid var(--dx-line);\n    --dxv-tile: rgba(255, 255, 255, 0.09);\n}\n\n#app [class*=\"streams-list-container\"] [class*=\"streams-container\"] > [data-dxv]:hover,\n#app [class*=\"streams-list-container\"] [class*=\"streams-container\"] > [data-dxv]:focus-visible {\n    background: rgba(255, 255, 255, 0.08);\n    transform: none;\n    --dxv-tile: var(--dx-accent);\n}\n\n/* Not drawn until dx.bi's row is ready, and loading rows match the finished ones */\nhtml[data-dx-rows] [class*=\"streams-container\"] > [class*=\"stream-container\"]:not([data-dxv]) {\n    visibility: hidden;\n}\n\nhtml[data-dx-rows] [class*=\"streams-list-container\"] [class*=\"stream-placeholder-container\"] {\n    min-height: 5.5rem;\n    margin: 0;\n    border-radius: 0;\n    border-bottom: 1px solid var(--dx-line);\n    background: none;\n}\n\nhtml[data-dx-rows] [class*=\"streams-list-container\"] [class*=\"stream-placeholder-container\"] > * {\n    visibility: hidden;\n}\n\n/* A title can have 500 streams but only a handful are on screen: off-screen rows skip style and\n   layout until they scroll into view (this cut the title page's longest freeze by most of a second).\n   A hovered or focused row renders fully, so its menu is never clipped. */\n[data-dxv] {\n    content-visibility: auto;\n    contain-intrinsic-size: auto 96px;\n}\n\n[data-dxv]:hover,\n[data-dxv]:focus-within {\n    content-visibility: visible;\n}\n\n[data-dxv] > :not(.dxv-row):not([class*=\"menu-container\"]):not(.dxd-stream) {\n    position: absolute !important;\n    width: 1px !important;\n    height: 1px !important;\n    overflow: hidden !important;\n    opacity: 0 !important;\n    pointer-events: none !important;\n}\n\n.dxv-row {\n    display: flex;\n    align-items: center;\n    gap: 1rem;\n    width: 100%;\n    min-width: 0;\n    pointer-events: none;\n}\n\n.dxv-q {\n    flex: none;\n    display: flex;\n    flex-direction: column;\n    align-items: center;\n    justify-content: center;\n    gap: 0.2rem;\n    width: 6.25rem;\n    height: 3.55rem;\n    border-radius: var(--dx-radius-s);\n    background: var(--dxv-tile);\n    transition: background-color 0.18s;\n}\n\n.dxv-q b {\n    font: 800 1.15rem/1 Inter, system-ui, sans-serif !important;\n    color: #fff;\n}\n\n.dxv-q i {\n    font: 600 0.66rem/1 Inter, system-ui, sans-serif !important;\n    color: rgba(255, 255, 255, 0.82);\n    white-space: nowrap;\n}\n\n.dxv-main {\n    flex: 1 1 0;\n    display: flex;\n    flex-direction: column;\n    gap: 0.22rem;\n    min-width: 0;\n}\n\n.dxv-main strong {\n    font: 700 1rem/1.25 Inter, system-ui, sans-serif !important;\n    color: var(--dx-text);\n}\n\n.dxv-top {\n    display: flex;\n    align-items: baseline;\n    justify-content: space-between;\n    gap: 0.75rem;\n    min-width: 0;\n}\n\n/* Seeds, provider and size are never cut off: they wrap instead */\n.dxv-main small {\n    font: 500 0.82rem/1.3 Inter, system-ui, sans-serif !important;\n    color: var(--dx-text-2);\n    overflow-wrap: anywhere;\n}\n\n.dxv-main u {\n    font: 400 0.72rem/1.3 Inter, system-ui, sans-serif !important;\n    color: var(--dx-text-3);\n    text-decoration: none;\n    overflow: hidden;\n    text-overflow: ellipsis;\n    white-space: nowrap;\n}\n\n.dxv-best {\n    display: none;\n    font: 800 0.68rem/1 Inter, system-ui, sans-serif !important;\n    letter-spacing: 0.04em;\n    text-transform: uppercase;\n    color: var(--dx-accent);\n}\n\n[data-dx-best] .dxv-best {\n    display: block;\n}\n\n.dxv-state {\n    flex: none;\n    font: 600 0.74rem/1 Inter, system-ui, sans-serif !important;\n    color: var(--dx-text-3);\n    white-space: nowrap;\n}\n\n.dxv-state.is-ready {\n    color: #46d369;\n}\n\n.dxq-play:not([data-dx-native]) {\n    display: inline-flex;\n    align-items: center;\n    gap: 0.5rem;\n    height: 3rem;\n    margin: 0 0.75rem 1rem 0;\n    padding: 0 1.75rem 0 1.25rem;\n    border: 0;\n    border-radius: var(--dx-radius);\n    background: #fff;\n    color: #000;\n    cursor: pointer;\n    transition: background-color 0.15s;\n}\n\n.dxq-play:not([data-dx-native]):hover,\n.dxq-play:not([data-dx-native]):focus-visible {\n    background: rgba(255, 255, 255, 0.78);\n}\n\n.dxq-play:not([data-dx-native]) svg {\n    width: 1.4rem;\n    height: 1.4rem;\n}\n\n.dxq-play:not([data-dx-native]) span {\n    font: 700 1rem/1 Inter, system-ui, sans-serif !important;\n}\n\n.dxq-status {\n    flex: none;\n    display: flex;\n    align-items: center;\n    justify-content: space-between;\n    gap: 1rem;\n    padding: 0.8rem 1.1rem;\n    border-bottom: 1px solid var(--dx-line);\n    font: 600 0.9rem/1.2 Inter, system-ui, sans-serif;\n    color: var(--dx-text);\n}\n\n.dxq-status button,\n.dxq-pill button {\n    border: 0;\n    background: none;\n    color: var(--dx-text-2);\n    font: 700 0.85rem/1 Inter, system-ui, sans-serif;\n    cursor: pointer;\n}\n\n.dxq-pill {\n    position: absolute;\n    left: 2rem;\n    top: 5rem;\n    z-index: 30;\n    display: flex;\n    align-items: center;\n    gap: 1rem;\n    padding: 0.7rem 1rem;\n    border-radius: var(--dx-radius);\n    background: rgba(0, 0, 0, 0.72);\n    color: #fff;\n    font: 600 0.9rem/1 Inter, system-ui, sans-serif;\n}\n\n.dxq-pill button {\n    color: #fff;\n    text-decoration: underline;\n}\n\n/* =====================================================================\n   20. STREAM SORT & FILTER BAR (plugin)\n   ===================================================================== */\n\n/* Sorting uses CSS order, so the list must be a flex column */\n#app [class*=\"streams-container\"].dx-sortable {\n    display: flex !important;\n    flex-direction: column;\n}\n\n/* Stremio's Install addons button stays after every stream, however they're sorted */\n#app [class*=\"streams-container\"].dx-sortable > :not([class*=\"stream-container\"]) {\n    order: 99999;\n}\n\n#app [class*=\"streams-container\"].dx-sortable > [data-dx-hide] {\n    display: none !important;\n}\n\n/* Stremio's title page from November 2026: streams sit in addon groups inside a panel. The same\n   clean rows, and while sorted the groups run as one list (their headings hidden).\n   Filtered rows must keep the group's display: none even after clean rows are added. */\n#app section[class*=\"streams-\"] [class*=\"group-\"] > [data-dxv]:not([data-dx-hide]) {\n    position: relative;\n    margin: 0;\n    padding: 0.9rem 1.1rem !important;\n    display: flex !important;\n    align-items: center;\n    height: auto !important;\n    min-height: 5.5rem;\n    border-radius: 0;\n    border-bottom: 1px solid var(--dx-line);\n    background: none;\n    --dxv-tile: rgba(255, 255, 255, 0.09);\n}\n\n#app section[class*=\"streams-\"] [class*=\"group-\"] > [data-dxv]:hover,\n#app section[class*=\"streams-\"] [class*=\"group-\"] > [data-dxv]:focus-visible {\n    background: rgba(255, 255, 255, 0.08);\n    transform: none;\n    --dxv-tile: var(--dx-accent);\n}\n\nhtml[data-dx-rows] section[class*=\"streams-\"] [class*=\"group-\"] > a[class*=\"stream-\"]:not([data-dxv]) {\n    visibility: hidden;\n}\n\n#app [class*=\"groups-\"].dx-sortable {\n    display: flex !important;\n    flex-direction: column;\n}\n\n#app [class*=\"groups-\"].dx-sortable > [class*=\"group-\"] {\n    display: contents;\n}\n\n#app [class*=\"groups-\"].dx-sortable.dx-sorted [class*=\"group-label\"] {\n    display: none;\n}\n\n#app [class*=\"groups-\"].dx-sortable > :not([class*=\"group-\"]) {\n    order: 99999;\n}\n\n#app [class*=\"groups-\"].dx-sortable [data-dx-hide] {\n    display: none !important;\n}\n\n/* the new panel's addon tabs and episode rows in dx.bi's accent */\n#app section[class*=\"panel-\"] [role=\"tab\"][class*=\"selected-\"] [class*=\"label-\"],\n#app section[class*=\"panel-\"] [role=\"tab\"][class*=\"selected-\"] [class*=\"count-\"] {\n    color: #fff;\n}\n\n#app section[class*=\"panel-\"] [role=\"tablist\"] [class*=\"indicator-\"] {\n    background: var(--dx-accent) !important;\n}\n\n.dx-tv #app section[class*=\"streams-\"] [class*=\"group-\"] > [data-dxv] {\n    content-visibility: auto;\n    contain-intrinsic-size: auto 5.5rem;\n}\n\n.dx-streambar {\n    flex: none;\n    padding: 0.85rem 0.85rem 0.75rem;\n    border-bottom: 1px solid var(--dx-line);\n    overflow: visible !important;\n}\n\n.dx-streambar[hidden] {\n    display: none;\n}\n\n.dx-sb-row {\n    display: flex;\n    flex-wrap: wrap;\n    align-items: center;\n    gap: 0.4rem;\n    overflow: visible !important;\n}\n\n.dx-sb-btn {\n    display: inline-flex;\n    align-items: center;\n    gap: 0.35rem;\n    height: 2rem;\n    padding: 0.12em 0.7rem 0 0.8rem;\n    border-radius: 999px;\n    background: rgba(255, 255, 255, 0.07);\n    border: 1px solid var(--dx-line);\n    color: var(--dx-text-2);\n    font-size: 0.82rem;\n    font-weight: 600;\n    line-height: 1;\n    white-space: nowrap;\n    cursor: pointer;\n    transition: background-color 0.15s, color 0.15s, border-color 0.15s;\n}\n\n.dx-sb-btn:hover,\n.dx-sb-btn:focus-visible {\n    background: rgba(255, 255, 255, 0.12);\n    color: #fff;\n}\n\n.dx-sb-btn svg {\n    width: 0.85rem;\n    height: 0.85rem;\n    flex: none;\n    margin-top: -0.12em;\n    transition: transform 0.2s var(--dx-ease-out);\n}\n\n.dx-sb-btn.is-open svg:last-child {\n    transform: rotate(180deg);\n}\n\n.dx-sb-btn.is-on {\n    background: #fff;\n    border-color: #fff;\n    color: #000;\n}\n\n.dx-sb-sort {\n    padding-left: 0.7rem;\n    color: #fff;\n}\n\n.dx-sb-sort svg:first-child {\n    width: 0.95rem;\n    height: 0.95rem;\n}\n\n.dx-sb-toggle {\n    padding-right: 0.8rem;\n}\n\n.dx-sb-div {\n    width: 1px;\n    height: 1.2rem;\n    margin: 0 0.15rem;\n    background: var(--dx-line-strong);\n}\n\n.dx-sb-count {\n    margin-left: auto;\n    padding-left: 0.5rem;\n    font-size: 0.78rem;\n    font-weight: 600;\n    font-variant-numeric: tabular-nums;\n    color: var(--dx-text-3);\n    white-space: nowrap;\n}\n\n.dx-sb-reset {\n    padding: 0.2rem 0.1rem;\n    background: none;\n    border: 0;\n    color: var(--dx-text-2);\n    font-size: 0.78rem;\n    font-weight: 700;\n    cursor: pointer;\n    text-decoration: underline;\n    text-underline-offset: 3px;\n}\n\n.dx-sb-reset:hover,\n.dx-sb-reset:focus-visible {\n    color: #fff;\n}\n\n/* The open menu unfolds in place (no clipping inside the panel) */\n.dx-sb-menu {\n    display: flex;\n    flex-wrap: wrap;\n    gap: 0.35rem;\n    margin-top: 0.65rem;\n    padding: 0.6rem;\n    border-radius: var(--dx-radius);\n    background: rgba(255, 255, 255, 0.04);\n    border: 1px solid var(--dx-line);\n    animation: dx-fade 0.18s ease both;\n}\n\n.dx-sb-opt {\n    display: inline-flex;\n    align-items: center;\n    gap: 0.4rem;\n    height: 2rem;\n    padding: 0.12em 0.75rem 0 0.55rem;\n    border-radius: var(--dx-radius-s);\n    background: transparent;\n    border: 1px solid transparent;\n    color: var(--dx-text-2);\n    font-size: 0.84rem;\n    font-weight: 500;\n    line-height: 1;\n    cursor: pointer;\n    transition: background-color 0.15s, color 0.15s;\n}\n\n.dx-sb-opt:hover,\n.dx-sb-opt:focus-visible {\n    background: rgba(255, 255, 255, 0.08);\n    color: #fff;\n}\n\n.dx-sb-opt.is-on {\n    background: rgba(255, 255, 255, 0.12);\n    border-color: rgba(255, 255, 255, 0.25);\n    color: #fff;\n    font-weight: 700;\n}\n\n/* the newer title page sets its own size on spans in its panel: keep the menu's */\n.dx-sb-menu .dx-sb-label,\n.dx-sb-menu .dx-sb-n {\n    font-size: inherit !important;\n}\n\n.dx-sb-menu .dx-sb-n {\n    font-size: 0.72rem !important;\n}\n\n.dx-sb-check {\n    display: inline-flex;\n    width: 0.95rem;\n    height: 0.95rem;\n    flex: none;\n    border-radius: 3px;\n    box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, 0.35);\n    margin-top: -0.12em;\n}\n\n.dx-sb-opt.is-on .dx-sb-check {\n    background: var(--dx-accent);\n    box-shadow: none;\n    color: #fff;\n}\n\n.dx-sb-check svg {\n    width: 100%;\n    height: 100%;\n    padding: 1px;\n}\n\n.dx-sb-n {\n    font-size: 0.72rem;\n    font-weight: 700;\n    font-variant-numeric: tabular-nums;\n    color: var(--dx-text-3);\n}\n\n.dx-stream-empty {\n    display: flex;\n    flex-direction: column;\n    align-items: center;\n    gap: 0.75rem;\n    padding: 2.5rem 1rem;\n    color: var(--dx-text-2);\n    font-size: 0.95rem;\n    text-align: center;\n}\n\n.dx-stream-empty button {\n    height: 2.2rem;\n    padding: 0 1rem;\n    border-radius: var(--dx-radius);\n    background: #fff;\n    color: #000;\n    font-weight: 700;\n    cursor: pointer;\n}\n\n/* =====================================================================\n   21. SEEK BAR PREVIEW + NEXT EPISODE (plugin)\n   ===================================================================== */\n\n.dx-scrub {\n    position: absolute;\n    inset: 0;\n    z-index: 2;\n    pointer-events: none;\n    overflow: visible !important;\n}\n\n/* lighter fill from the playhead to the cursor */\n.dx-scrub-fill {\n    position: absolute;\n    top: 50%;\n    height: var(--track-size, 4px);\n    transform: translateY(-50%);\n    border-radius: 999px;\n    background: rgba(255, 255, 255, 0.35);\n    opacity: 0;\n    transition: opacity 0.15s;\n}\n\n.dx-scrub.is-on .dx-scrub-fill {\n    opacity: 1;\n}\n\n.dx-scrub-tip {\n    position: absolute;\n    bottom: calc(100% + 1.1rem);\n    display: flex;\n    flex-direction: column;\n    align-items: center;\n    gap: 0.45rem;\n    transform: translateX(-50%) translateY(6px);\n    opacity: 0;\n    transition: opacity 0.15s ease, transform 0.15s ease;\n}\n\n.dx-scrub.is-on .dx-scrub-tip {\n    opacity: 1;\n    transform: translateX(-50%);\n}\n\n.dx-scrub-frame {\n    display: none;\n    width: 16rem;\n    border: 2px solid rgba(255, 255, 255, 0.9);\n    border-radius: 6px;\n    background: #000;\n    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.7);\n    overflow: hidden !important;\n}\n\n.dx-scrub.has-frame .dx-scrub-frame,\n.dx-scrub.is-loading .dx-scrub-frame {\n    display: block;\n}\n\n/* loading: a 16:9 dark box with a soft moving sheen until the frame arrives */\n.dx-scrub.is-loading:not(.has-frame) .dx-scrub-frame {\n    position: relative;\n    aspect-ratio: 16 / 9;\n    background: #141414;\n}\n\n.dx-scrub.is-loading:not(.has-frame) .dx-scrub-frame canvas {\n    visibility: hidden;\n}\n\n.dx-scrub.is-loading:not(.has-frame) .dx-scrub-frame::after {\n    content: \"\";\n    position: absolute;\n    inset: 0;\n    background: linear-gradient(100deg, transparent 30%, rgba(255, 255, 255, 0.08) 50%, transparent 70%);\n    animation: dx-scrub-sheen 1.1s linear infinite;\n}\n\n@keyframes dx-scrub-sheen {\n    from { transform: translateX(-100%); }\n    to { transform: translateX(100%); }\n}\n\n.dx-scrub-frame canvas {\n    display: block;\n    width: 100%;\n    height: auto;\n}\n\n.dx-scrub-time {\n    padding: 0.3rem 0.6rem;\n    border-radius: 4px;\n    background: rgba(0, 0, 0, 0.75);\n    font-size: 0.95rem;\n    font-weight: 700;\n    font-variant-numeric: tabular-nums;\n    color: #fff;\n    white-space: nowrap;\n}\n\n/* Next Episode sits at the start of the right-hand group, like Netflix */\n#app [class*=\"player-container\"] [class*=\"control-bar-buttons-container\"] > [class*=\"spacing\"] {\n    order: 3;\n}\n\n#app [class*=\"player-container\"] [class*=\"control-bar-buttons-container\"] > .dx-next,\n#app [class*=\"player-container\"] [class*=\"control-bar-buttons-container\"] > .dx-pip,\n#app [class*=\"player-container\"] [class*=\"control-bar-buttons-container\"] > .dx-external {\n    order: 4;\n}\n\n#app [class*=\"player-container\"] [class*=\"control-bar-buttons-container\"] > [class*=\"control-bar-buttons-menu-container\"],\n#app [class*=\"player-container\"] [class*=\"control-bar-buttons-container\"] > [class*=\"control-bar-buttons-menu-button\"] {\n    order: 5;\n}\n\n/* Let the preview card rise above the bar (Stremio clips overflow on these) */\n#app [class*=\"player-container\"] [class*=\"control-bar-layer\"],\n#app [class*=\"player-container\"] [class*=\"control-bar-container\"],\n#app [class*=\"player-container\"] [class*=\"seek-bar-container\"],\n#app [class*=\"player-container\"] [class*=\"seek-bar-container\"] [class*=\"slider-wrapper\"],\n#app [class*=\"player-container\"] [class*=\"seek-bar-container\"] [class*=\"slider-container\"] {\n    overflow: visible !important;\n}\n\n/* dx.bi's card already shows the time — hide Stremio's small tooltip while it's there */\nbody[data-dx-route=\"player\"] > [class*=\"seek-tooltip\"] {\n    display: none !important;\n}\n\n/* =====================================================================\n   22. PICTURE ENHANCEMENT (plugin): upscaled canvas over the video\n   ===================================================================== */\n\n.dx-enhance {\n    position: absolute;\n    z-index: 0;\n    pointer-events: none;\n    image-rendering: auto;\n}\n\n/* The video's own subtitle lines would sit under the canvas — dx.bi redraws them on top */\n#app [class*=\"player-container\"] video[data-dx-enhanced]::cue {\n    visibility: hidden !important;\n}\n\n.dx-enhance-subs {\n    position: absolute;\n    z-index: 2;\n    display: flex;\n    flex-direction: column;\n    align-items: center;\n    gap: 0.15em;\n    pointer-events: none;\n    text-align: center;\n}\n\n.dx-enhance-cue {\n    display: inline-block;\n    max-width: 90%;\n    padding: 0.05em 0.35em;\n    line-height: 1.3;\n    white-space: pre-line;\n}\n\n.dx-enh-btn.is-on svg {\n    color: var(--dx-accent) !important;\n    filter: drop-shadow(0 0 6px color-mix(in srgb, var(--dx-accent) 60%, transparent));\n}\n\n.dx-player-toast {\n    position: absolute;\n    z-index: 6;\n    top: 6rem;\n    left: 50%;\n    padding: 0.6rem 1.1rem;\n    border-radius: 999px;\n    background: rgba(20, 20, 20, 0.85);\n    color: #fff;\n    font-size: 0.95rem;\n    font-weight: 600;\n    pointer-events: none;\n    opacity: 0;\n    transform: translate(-50%, -6px);\n    transition: opacity 0.2s ease, transform 0.2s ease;\n}\n\n.dx-player-toast.is-on {\n    opacity: 1;\n    transform: translate(-50%, 0);\n}\n\n/* =====================================================================\n   WINDOWS AND TV: no blurred glass behind scrolling panels\n   ===================================================================== */\n\n/* Chromium on Windows can leave stale copies of a scrolled panel on screen when it has a blurred\n   (backdrop-filter) background: the streams list then looks like rows drawn over each other.\n   Solid backgrounds instead (dx.bi's plugin adds .dx-win on Windows). TVs (.dx-tv, dx.bi TV) get the\n   same, since their graphics are far weaker than a computer's. */\n/* (keep this rule whole: in 2.24 another rule was dropped into the middle of its selector list, and\n   Windows and TVs got their blurs back, 39 TV badges each became a GPU layer of its own) */\n.dx-win #app *,\n.dx-win body > *,\n.dx-tv #app *,\n.dx-tv body > * {\n    backdrop-filter: none !important;\n}\n\n/* No big soft shadows on a TV: each is a blur painted again whenever what it surrounds changes, the\n   selected poster's at every press of the remote. A fine line instead (from Nathflix, by Lavagnou) */\nhtml.dx-tv {\n    --dx-shadow-1: 0 0 0 1px rgba(255, 255, 255, 0.06);\n    --dx-shadow-2: 0 0 0 1px rgba(255, 255, 255, 0.08);\n}\n\n.dx-tv body #app [class*=\"main-nav-bars-container\"] > nav[class*=\"horizontal-nav-bar\"][data-dx-scrolled] {\n    box-shadow: 0 1px 0 var(--dx-line);\n}\n\n.dx-tv .dx-btn:focus-visible,\n.dx-tv #app [class*=\"meta-item-container\"] [class*=\"dismiss-icon-layer\"] {\n    box-shadow: none;\n}\n\n.dx-tv .dx-hero-title,\n.dx-tv .dx-hero-desc {\n    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.6);\n}\n\n.dx-win #app [class*=\"metadetails-content\"] [class*=\"streams-list-container\"],\n.dx-tv #app [class*=\"metadetails-content\"] [class*=\"streams-list-container\"] {\n    background: rgb(18, 18, 22) !important;\n}\n\n.dx-win #app [class*=\"menu-container\"]:not([class*=\"buttons-menu-container\"]),\n.dx-win .context-menu-portal [class*=\"menu-container\"],\n.dx-tv #app [class*=\"menu-container\"]:not([class*=\"buttons-menu-container\"]) {\n    background: rgb(23, 23, 27) !important;\n}\n\n/* THE DX.BI APP: the top bar's fullscreen button repeats the window's own buttons (F11 still\n   toggles full screen, and the player keeps its fullscreen button) */\n.dx-app #app [class*=\"horizontal-nav-bar\"] [title*=\"ullscreen\"] {\n    display: none !important;\n}\n\n/* TV: what the remote is on must be plain to see from the sofa. A white ring on everything but\n   titles (they lift and open their card). See All always shows: it's at the end of each row. */\n.dx-tv #app :is(a, button, input, [tabindex]):not([class*=\"meta-item-link\"]):focus-visible {\n    outline: 3px solid var(--dx-focus, #fff) !important;\n    outline-offset: 3px;\n    /* the ring follows each control's own shape (pills stay pills) and shows at once: the controls'\n       own transitions faded it in, and a forced corner radius squared off the pills */\n    transition: none !important;\n    /* above its neighbours, so none of them paints over the ring (z-index needs no position here:\n       the controls are flex items) */\n    z-index: 2;\n}\n\n/* A dark band between the ring and the control: the white ring stays plain to see on white\n   buttons and on bright artwork */\n.dx-tv #app :is(a, button, input, [tabindex]):not([class*=\"meta-item-link\"]):focus-visible {\n    box-shadow: 0 0 0 3px rgba(0, 0, 0, 0.85) !important;\n}\n\n/* Where a box around it would cut the ring off (the plugin's ringRoom marks those), the ring is\n   drawn just inside the control, with the dark band inside it */\n.dx-tv #app [data-dx-ring-in]:focus-visible {\n    outline-offset: -3px !important;\n    box-shadow: inset 0 0 0 6px rgba(0, 0, 0, 0.7) !important;\n}\n\n/* controls drawn square get softened corners, so their ring isn't boxy */\n.dx-tv #app :is([class*=\"nav-tab-button\"], [class*=\"horizontal-nav-bar\"] [class*=\"button-container\"], [class*=\"horizontal-nav-bar\"] [class*=\"submit-button-container\"], [class*=\"label-container\"]):focus-visible {\n    border-radius: var(--dx-radius-s);\n}\n\n/* the sort chips sit in a scroll box, which cut their ring off: room for it inside the box */\n.dx-tv #app [class*=\"selectable-inputs-container\"] [class*=\"horizontal-scroll\"] {\n    padding: 7px !important;\n    margin: -7px !important;\n}\n\n/* the billboard clips its text and buttons to its box: the ring may reach a little past it */\n.dx-tv .dx-hero-content,\n.dx-tv .dx-hero-actions {\n    overflow: clip !important;\n    overflow-clip-margin: 8px;\n}\n\n.dx-tv #app .dxl-tools {\n    padding-top: 7px !important;\n    margin-top: -7px !important;\n}\n\n.dx-tv #app [class*=\"meta-row\"] [class*=\"see-all-container\"] {\n    --dx-row-hot: 1;\n}\n\n/* TV titles: the selection moves at once, with a ring in the highlight colour. Lifts and zooms\n   that faded in and out left the last title looking selected for a moment on slower sticks. */\n.dx-tv #app [class*=\"meta-item-container\"],\n.dx-tv #app [class*=\"meta-item-container\"] [class*=\"poster-container\"],\n.dx-tv #app [class*=\"meta-item-container\"] [class*=\"poster-container\"]::after,\n.dx-tv #app [class*=\"meta-item-container\"] [class*=\"poster-image-layer\"] {\n    transition: none !important;\n}\n\n.dx-tv #app [class*=\"meta-item-container\"] [class*=\"poster-image-layer\"] {\n    transform: none !important;\n}\n\n/* the ring in the highlight colour with a dark band inside it, so it still shows on white or very\n   bright artwork */\n.dx-tv #app [class*=\"meta-item-container\"]:focus-within [class*=\"poster-container\"]::after,\n.dx-tv body #app [class*=\"discover-content\"] [class*=\"meta-item-container\"].selected:focus-within:not(.hovered):not(.active) [class*=\"poster-container\"]::after {\n    box-shadow: inset 0 0 0 3px var(--dx-focus, #fff), inset 0 0 0 6px rgba(0, 0, 0, 0.8);\n}\n\n/* TV title page: the genre and cast names, the IMDb score and the like / library buttons sit in\n   boxes that clip what spills out, which cut their rings off. Those boxes still clip, a ring's\n   width further out; the round buttons get a round ring just inside their own space. */\n.dx-tv #app [class*=\"metadetails-container\"] :is([class*=\"links-container\"], [class*=\"runtime-release-info-container\"]),\n.dx-tv #app [class*=\"meta-row\"] [class*=\"header-container\"],\n.dx-tv #app [class*=\"user-info-content\"],\n.dx-tv #app [class*=\"user-info-content\"] [class*=\"email-logout-container\"],\n.dx-tv #app [class*=\"user-info-content\"] [class*=\"buttons-container\"],\n.dx-tv #app [class*=\"session-actions\"] {\n    overflow: clip !important;\n    overflow-clip-margin: 8px;\n}\n\n.dx-tv #app [class*=\"metadetails-container\"] [class*=\"meta-info-container\"] {\n    padding-left: 8px !important;\n    margin-left: -8px !important;\n}\n\n.dx-tv #app [class*=\"metadetails-container\"] [class*=\"action-buttons-container\"] [class*=\"group-container\"] {\n    overflow: visible !important;\n}\n\n.dx-tv #app [class*=\"metadetails-container\"] [class*=\"group-container\"] > [class*=\"icon-container\"]:focus-visible {\n    border-radius: 50% !important;\n    outline-offset: -5px !important;\n    box-shadow: inset 0 0 0 8px rgba(0, 0, 0, 0.55) !important;\n}\n\n.dx-tv #app [class*=\"streams-list-container\"] [class*=\"streams-container\"] {\n    padding-top: 7px !important;\n}\n\n/* TV: the row the remote moves into settles just under the top bar (60px), heading and all (the\n   plugin's keyNav scrolls the row to its start) */\n.dx-tv #app :is([class*=\"board-row\"], [class*=\"search-row\"], [class*=\"meta-row-container\"]),\n.dx-tv .dxe-airing {\n    scroll-margin-top: 72px;\n}\n\n/* TV: a stick's graphics chip redraws whatever moves or is blurred, every frame, and the remote\n   waits behind it. The billboard's slow zoom, the rows' faded edges (each row drawn twice) and the\n   blurred Continue Watching backdrops are left out. */\n.dx-tv .dx-hero-backdrop {\n    animation: none !important;\n}\n\n/* TV: only the billboard picture on show (and one fading out) is kept on the graphics chip: each of\n   the others was a full-screen layer held in memory. The top bar turns solid at once, as its fade\n   was redrawn in full on every frame of the jump down into the rows. */\n.dx-tv .dx-hero-backdrop {\n    will-change: auto;\n}\n\n.dx-tv #app nav[class*=\"horizontal-nav-bar\"] {\n    transition: none !important;\n}\n\n/* TV: Home rows well out of view aren't drawn at all until you get near them. Every frame that\n   changed anything reworked all twenty-odd rows, which held the jump from row to row back. */\n.dx-tv #app [class*=\"board-content-\"]:not([class*=\"board-content-container\"]) > [class*=\"board-row\"] {\n    content-visibility: auto;\n    contain-intrinsic-size: auto 380px;\n}\n\n/* TV: the stream list. Stremio's own text in each row stays in the page under dx.bi's row (the\n   plugin reads it), but squeezed into a 1px box its long file names wrapped a letter to a line:\n   thousands of lines laid out again whenever the list changed, the freeze while streams arrive.\n   On a TV it isn't laid out at all, and rows out of view aren't drawn until they're near. */\n.dx-tv [data-dxv] > :not(.dxv-row):not([class*=\"menu-container\"]):not(.dxd-stream) {\n    display: none !important;\n}\n\n.dx-tv #app [class*=\"streams-list-container\"] [class*=\"streams-container\"] > [data-dxv] {\n    content-visibility: auto;\n    contain-intrinsic-size: auto 5.5rem;\n}\n\n.dx-tv #app [class*=\"meta-row\"] > [class*=\"meta-items-container\"] {\n    -webkit-mask-image: none !important;\n    mask-image: none !important;\n}\n\n/* TV: a title's lift (a 3D move) and the rows' rise kept every poster and row on a layer of its\n   own, well over 200 on Home, all reworked with each press: flat cards and rows instead (the\n   selected title keeps its ring) */\n.dx-tv #app .animation-fade-in {\n    animation: none !important;\n}\n\n.dx-tv #app [class*=\"meta-item-container\"] [class*=\"poster-container\"] {\n    transform: none !important;\n    scale: none !important;\n}\n\n/* TV: badges appear as they are, rather than fading in together (a row's worth at a time) */\n.dx-tv .dx-badge {\n    animation: none;\n}\n\n.dx-tv .dx-wide-blur {\n    filter: brightness(0.45);\n}\n\n/* TV: the page jumps instead of gliding, so the selection never waits off screen for a slow scroll\n   (rows still glide sideways: the plugin asks for that itself) */\n.dx-tv #app * {\n    scroll-behavior: auto !important;\n}\n\n/* TV: the hover card's glow and soft shadow are big blurred layers redrawn as it opens */\n.dx-tv .dx-preview-aura,\n.dx-tv .dx-preview::before {\n    display: none;\n}\n\n/* TV: the card fades and grows in place rather than unfolding from the poster's outline (a moving\n   clip the stick redrew in full on every frame), and its artwork holds still */\n.dx-tv .dx-preview {\n    scale: 0.94;\n    transition: scale 0.18s ease, opacity 0.18s ease, visibility 0s linear 0.18s;\n}\n\n.dx-tv .dx-preview.is-open {\n    scale: 1;\n    transition: scale 0.18s ease, opacity 0.18s ease, visibility 0s;\n}\n\n.dx-tv .dx-preview-inner {\n    clip-path: none !important;\n    transition: none;\n    will-change: auto;\n}\n\n.dx-tv .dx-preview-ghost {\n    display: none;\n}\n\n.dx-tv .dx-preview.is-open .dx-preview-media::before {\n    animation: none;\n}\n\n/* Kids profiles and hidden titles (plugin): titles that mustn't show, and rows left with none, are\n   out; titles still being checked keep their place but stay unseen. A kids profile has no Addons or\n   Settings tabs (the parental PIN opens them). */\n#app [data-dx-off] {\n    display: none !important;\n}\n\n#app [data-dx-pending] {\n    visibility: hidden !important;\n}\n\nbody[data-dx-kids] #app [class*=\"horizontal-nav-bar\"] a[href=\"#/addons\"],\nbody[data-dx-kids] #app [class*=\"horizontal-nav-bar\"] a[href=\"#/settings\"],\nbody[data-dx-kids] #app [class*=\"vertical-nav-bar\"] a[href=\"#/addons\"],\nbody[data-dx-kids] #app [class*=\"vertical-nav-bar\"] a[href=\"#/settings\"] {\n    display: none !important;\n}\n\n/* Phones held upright: laid out at the phone's own width, with the tabs in a bar under the thumb */\n.dx-upright #app [class*=\"main-nav-bars-container\"] > nav[class*=\"vertical-nav-bar\"],\n.dx-upright #app nav[class*=\"vertical-nav-bar\"] {\n    position: fixed !important;\n    inset: auto 0 0 0 !important;\n    z-index: 50 !important;\n    display: flex !important;\n    flex-direction: row !important;\n    justify-content: space-around !important;\n    align-items: stretch !important;\n    width: 100% !important;\n    max-width: none !important;\n    height: 3.75rem !important;\n    padding: 0 !important;\n    transform: none !important;\n    background: rgb(16, 16, 20) !important;\n    border-top: 1px solid rgba(255, 255, 255, 0.08) !important;\n}\n\n.dx-upright #app nav[class*=\"vertical-nav-bar\"] > * {\n    flex: 1 1 0 !important;\n    width: auto !important;\n    height: 100% !important;\n    margin: 0 !important;\n    min-width: 0 !important;\n}\n\n.dx-upright #app nav[class*=\"horizontal-nav-bar\"] {\n    padding: 0 0.75rem !important;\n}\n\n/* The billboard: a tall picture, with everything centred over the bottom of it */\n.dx-upright .dx-hero {\n    height: min(128vw, 68vh);\n    min-height: 0;\n    margin-bottom: 0.5rem;\n}\n\n.dx-upright .dx-hero-content {\n    position: absolute;\n    inset: auto 0 1.75rem 0 !important;\n    top: auto !important;\n    width: 100% !important;\n    max-width: none !important;\n    padding: 0 1.25rem !important;\n    align-items: center !important;\n    text-align: center;\n}\n\n.dx-upright .dx-hero-kicker,\n.dx-upright .dx-hero-desc {\n    display: none !important;\n}\n\n.dx-upright .dx-hero-content > .dx-hero-logo {\n    max-width: 70% !important;\n    max-height: 7rem !important;\n    margin: 0 auto 0.6rem !important;\n    object-position: center bottom !important;\n}\n\n.dx-upright .dx-hero-meta {\n    justify-content: center !important;\n    flex-wrap: wrap;\n}\n\n.dx-upright .dx-hero-actions {\n    width: 100% !important;\n    justify-content: center !important;\n    flex-wrap: nowrap !important;\n    gap: 0.6rem !important;\n    overflow: visible !important;\n}\n\n.dx-upright .dx-hero-actions > * {\n    flex: 1 1 0 !important;\n    min-width: 0 !important;\n    justify-content: center !important;\n    padding-left: 0.5rem !important;\n    padding-right: 0.5rem !important;\n    white-space: nowrap;\n}\n\n.dx-upright .dx-hero-dots {\n    left: 0 !important;\n    right: 0 !important;\n    bottom: 0.6rem !important;\n    justify-content: center !important;\n}\n\n.dx-upright #app [class*=\"board-content-\"]:not([class*=\"board-content-container\"]) {\n    scrollbar-width: none;\n}\n\n.dx-upright #app [class*=\"board-content-\"]:not([class*=\"board-content-container\"])::-webkit-scrollbar {\n    display: none;\n}\n\n/* Three titles across, as Android streaming apps have them */\n.dx-upright #app [class*=\"discover-content\"] [class*=\"meta-items-container\"],\n.dx-upright #app [class*=\"library-content\"] [class*=\"meta-items-container\"] {\n    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;\n    gap: 0.75rem 0.6rem !important;\n    padding: 0 0.75rem 1.5rem !important;\n}\n\n.dx-upright #app [class*=\"metadetails-container\"] [class*=\"runtime-release-info-container\"] {\n    flex-wrap: wrap !important;\n    justify-content: flex-start !important;\n    gap: 0.5rem 1rem !important;\n}\n\n/* Text sits on the picture: keep it readable over bright ones */\n.dx-upright #app [class*=\"metadetails-container\"] [class*=\"meta-preview-container\"]::before {\n    content: \"\";\n    position: fixed;\n    inset: 0;\n    z-index: 0;\n    background: rgba(0, 0, 0, 0.45);\n    pointer-events: none;\n}\n\n.dx-upright #app [class*=\"metadetails-container\"] [class*=\"meta-preview-container\"] > * {\n    position: relative;\n    z-index: 1;\n}\n\n/* A phone is touched, not steered: no remote rings */\n.dx-phone #app :is(a, button, input, [tabindex]):not([class*=\"meta-item-link\"]):focus-visible {\n    outline: none !important;\n}\n\n.dx-phone #app [class*=\"meta-item-container\"]:focus-within [class*=\"poster-container\"]::after {\n    box-shadow: none !important;\n}\n\n/* Phones on their side: the profile menu scrolls when it's taller than the screen */\n.dx-phone #app [class*=\"nav-menu-container\"] {\n    max-height: calc(100vh - 4.5rem) !important;\n    overflow-y: auto !important;\n}\n\n/* Addons page on a phone on its side: the search box gives way to the Order & backup button */\n.dx-phone .dxe-addon-btn {\n    flex: none;\n    white-space: nowrap;\n}\n\n/* =====================================================================\n   Phones held upright: the layout is one column, so what it needs is less\n   desktop spacing, a top bar that stays readable and the list closer to hand\n   ===================================================================== */\n@media only screen and (max-width: 640px) and (orientation: portrait) {\n    /* Stremio leaves room for its taller bottom bar: a band of nothing above this one */\n    :root {\n        --vertical-nav-bar-size: 3.7rem !important;\n    }\n\n    /* \"See All\" sits at the screen's edge and is always there: phones have no hover */\n    html body #app [class*=\"board-row\"] > [class*=\"header-container\"],\n    html body #app [class*=\"meta-row\"] > [class*=\"header-container\"],\n    html body #app [class*=\"meta-row\"]:has(> .dx-row-pages) > [class*=\"header-container\"] {\n        padding-right: 0.8rem !important;\n    }\n    #app .dx-row-pages {\n        display: none !important;\n    }\n    #app [class*=\"board-row\"] [class*=\"see-all-container\"],\n    #app [class*=\"meta-row\"] [class*=\"see-all-container\"] {\n        margin-left: auto !important;\n        opacity: 1 !important;\n        transform: none !important;\n    }\n\n    /* Movie and series pages: the bar stays readable over what scrolls under it */\n    #app [class*=\"metadetails-container\"] > nav[class*=\"nav-bar\"] {\n        background: linear-gradient(to bottom, rgba(10, 10, 12, 0.95) 55%, rgba(10, 10, 12, 0)) !important;\n        z-index: 3;\n    }\n    #app [class*=\"metadetails-content\"] {\n        padding-left: 0 !important;\n    }\n    #app [class*=\"metadetails-content\"] > [class*=\"meta-preview-container\"] {\n        width: 100% !important;\n        padding-top: 0 !important;\n        padding-bottom: 0.75rem !important;\n    }\n    #app [class*=\"metadetails-content\"] [class*=\"meta-info-container\"] {\n        padding: 0 1rem !important;\n    }\n    #app [class*=\"metadetails-content\"] [class*=\"meta-info-container\"] [class*=\"logo\"] {\n        max-height: 5.5rem !important;\n        margin: 0 auto 0.75rem 0 !important;\n        object-position: left center;\n    }\n    /* Genres and cast: one line each that slides, so the page isn't mostly labels */\n    #app [class*=\"metadetails-content\"] [class*=\"meta-links\"] {\n        margin-top: 0.75rem !important;\n    }\n    #app [class*=\"metadetails-content\"] [class*=\"meta-links\"] [class*=\"links-container\"] {\n        flex-wrap: nowrap !important;\n        max-height: none !important;\n        overflow-x: auto;\n        scrollbar-width: none;\n    }\n    #app [class*=\"metadetails-content\"] [class*=\"meta-links\"] [class*=\"links-container\"]::-webkit-scrollbar {\n        display: none;\n    }\n    #app [class*=\"metadetails-content\"] [class*=\"meta-links\"] [class*=\"link-container\"] {\n        flex: none !important;\n    }\n    #app [class*=\"metadetails-content\"] [class*=\"description-container\"] {\n        margin-top: 0.75rem !important;\n    }\n    #app [class*=\"metadetails-content\"] > [class*=\"meta-preview-container\"] > [class*=\"action-buttons-container\"] {\n        gap: 0.6rem !important;\n        margin-top: 0.9rem !important;\n        padding: 0 1rem !important;\n    }\n    #app [class*=\"metadetails-content\"] [class*=\"action-buttons-container\"] > * {\n        margin: 0 !important;\n    }\n    #app [class*=\"metadetails-content\"] [class*=\"videos-list\"],\n    #app [class*=\"metadetails-content\"] [class*=\"streams-list\"] {\n        width: auto !important;\n        margin: 0 0.5rem 1rem !important;\n    }\n\n\n    #app nav[class*=\"horizontal-nav-bar\"] [class*=\"buttons-container\"] {\n        flex: none !important;\n    }\n\n    /* Discover: Filters clear of the edge */\n    #app [class*=\"discover-content\"] {\n        padding-right: 0.5rem !important;\n    }\n}\n\n\n/* =====================================================================\n   CastOre: gradient accents on icons (safe: colour + glow only, never SVG paint servers,\n   so filled and stroked icons both stay visible)\n   ===================================================================== */\n\n#app nav[class*=\"horizontal-nav-bar\"] [class*=\"buttons-container\"] > [class*=\"button-container\"]:hover svg,\n#app nav[class*=\"horizontal-nav-bar\"] [class*=\"buttons-container\"] > [class*=\"button-container\"]:focus-visible svg {\n    color: #ff3b44;\n    filter: drop-shadow(0 0 5px rgba(229, 9, 20, 0.55));\n}\n\n#app nav[class*=\"horizontal-nav-bar\"] [class*=\"search-bar-container\"]:focus-within svg,\n#app nav[class*=\"horizontal-nav-bar\"] [class*=\"search-bar-container\"]:hover svg {\n    color: #ff3b44;\n    filter: drop-shadow(0 0 4px rgba(178, 7, 16, 0.55));\n}\n\n.dx-arrow:hover svg,\n.dx-arrow:focus-visible svg {\n    color: #ff3b44;\n    filter: drop-shadow(0 0 6px rgba(229, 9, 20, 0.6));\n}\n\n.dx-row-pages span.is-active {\n    background: linear-gradient(90deg, #e50914, #b20710);\n}\n\n/* Plugin buttons (extras / party) */\n.dxe-btn.is-primary,\n.dxp-btn.is-primary {\n    background: var(--castore-grad) !important;\n    color: #fff !important;\n}\n\n.dxe-btn.is-primary:hover,\n.dxp-btn.is-primary:hover {\n    background: var(--castore-grad-hover) !important;\n}" + "\n\n/* =====================================================================\n   CastOre UI v3.1 — Modern Floating Liquid Glass Dock, Zero Button Glow,\n   Deep Midnight Navy + Cinematic Red/Orange (:root variables)\n   ===================================================================== */\n\n:root {\n    /* Core Midnight Navy Palette */\n    --co-bg-deep: #050914;\n    --co-bg-mid: #0A1326;\n    --co-bg-elev: #101D38;\n\n    /* Cinematic Red + Warm Orange Accent Palette */\n    --co-red: #B91C1C;\n    --co-red-bright: #DC2626;\n    --co-orange: #EA580C;\n    --co-amber: #F59E0B;\n    --co-grad: linear-gradient(135deg, #B91C1C 0%, #DC2626 42%, #EA580C 78%, #F59E0B 100%);\n    --co-grad-hover: linear-gradient(135deg, #DC2626 0%, #EF4444 40%, #F97316 78%, #FBBF24 100%);\n\n    /* Liquid Glass Surfaces (crisp specular edges, ZERO colored glow) */\n    --co-glass: rgba(12, 20, 38, 0.54);\n    --co-glass-strong: rgba(10, 18, 34, 0.74);\n    --co-glass-btn: rgba(255, 255, 255, 0.065);\n    --co-glass-btn-hover: rgba(255, 255, 255, 0.13);\n    --co-border: rgba(255, 255, 255, 0.11);\n    --co-border-strong: rgba(255, 255, 255, 0.22);\n    --co-specular: inset 0 1px 0 rgba(255, 255, 255, 0.20), inset 0 -1px 0 rgba(0, 0, 0, 0.22);\n    --co-depth: 0 10px 28px rgba(0, 0, 0, 0.38);\n    --co-depth-sm: 0 4px 14px rgba(0, 0, 0, 0.26);\n\n    /* Typography & Layout */\n    --co-text: #D4DAE6;\n    --co-text-muted: rgba(196, 206, 222, 0.68);\n    --co-ease: cubic-bezier(0.22, 1, 0.36, 1);\n    --co-side: 96px;\n\n    /* Legacy compatibility mapping */\n    --castore-grad: var(--co-grad);\n    --castore-grad-hover: var(--co-grad-hover);\n    --castore-side: var(--co-side);\n    --castore-glass: var(--co-glass);\n    --castore-spec: var(--co-border);\n}\n\n/* ---------- 1. Layered Midnight Navy Atmospheric Background ---------- */\nhtml body {\n    background: var(--co-bg-deep) !important;\n    color: var(--co-text);\n}\n\nbody::before {\n    content: \"\";\n    position: fixed;\n    inset: 0;\n    z-index: 0;\n    pointer-events: none;\n    background:\n        radial-gradient(ellipse 70% 55% at 18% 8%, rgba(30, 58, 138, 0.24) 0%, transparent 62%),\n        radial-gradient(ellipse 55% 45% at 85% 15%, rgba(185, 28, 28, 0.13) 0%, transparent 58%),\n        radial-gradient(ellipse 60% 50% at 62% 88%, rgba(234, 88, 12, 0.08) 0%, transparent 60%),\n        linear-gradient(180deg, var(--co-bg-mid) 0%, var(--co-bg-deep) 55%, #040710 100%);\n}\n\nbody::after {\n    content: \"\";\n    position: fixed;\n    inset: 0;\n    z-index: 0;\n    pointer-events: none;\n    background: radial-gradient(ellipse at 50% 0%, rgba(255, 255, 255, 0.025) 0%, transparent 65%);\n}\n\n#app {\n    position: relative;\n    z-index: 1;\n}\n\nbody:not([data-dx-route=\"player\"]) #app,\nbody:not([data-dx-route=\"player\"]) #app [class*=\"main-nav-bars-container\"],\nbody:not([data-dx-route=\"player\"]) #app [class*=\"main-nav-bars-container\"] > [class*=\"nav-content-container\"],\nbody:not([data-dx-route=\"player\"]) #app [class*=\"board-container\"],\nbody:not([data-dx-route=\"player\"]) #app [class*=\"board-content\"],\nbody:not([data-dx-route=\"player\"]) #app [class*=\"discover-container\"],\nbody:not([data-dx-route=\"player\"]) #app [class*=\"library-container\"],\nbody:not([data-dx-route=\"player\"]) #app [class*=\"addons-container\"],\nbody:not([data-dx-route=\"player\"]) #app [class*=\"settings-container\"],\nbody:not([data-dx-route=\"player\"]) #app [class*=\"search-container\"],\nbody:not([data-dx-route=\"player\"]) #app [class*=\"meta-details-container\"],\nbody:not([data-dx-route=\"player\"]) #app [class*=\"metadetails-container\"] {\n    background-color: transparent !important;\n    background: transparent !important;\n}\n\n/* ---------- 2. Modern Floating Liquid Glass Dock Sidebar ---------- */\nbody:not(.dx-upright) {\n    --vertical-nav-bar-size: var(--co-side) !important;\n}\n\nbody:not(.dx-upright) #app [class*=\"main-nav-bars-container\"] > [class*=\"nav-content-container\"],\nbody:not(.dx-upright) #app [class*=\"board-container\"] [class*=\"nav-content-container\"] {\n    left: var(--co-side) !important;\n}\n\n/* Full-bleed Hero banner behind floating translucent sidebar on Board */\nbody:not(.dx-upright)[data-dx-route=\"board\"] #app [class*=\"main-nav-bars-container\"] > [class*=\"nav-content-container\"],\nbody:not(.dx-upright)[data-dx-route=\"board\"] #app [class*=\"board-container\"] [class*=\"nav-content-container\"] {\n    left: 0 !important;\n}\n\n/* Detached floating pill dock centered vertically on the left */\nbody:not(.dx-upright) #app [class*=\"main-nav-bars-container\"] > nav[class*=\"vertical-nav-bar\"] {\n    position: fixed !important;\n    left: 16px !important;\n    top: 50% !important;\n    bottom: auto !important;\n    transform: translateY(-50%) !important;\n    width: 66px !important;\n    height: auto !important;\n    min-height: 0 !important;\n    box-sizing: border-box;\n    padding: 12px 0 !important;\n    gap: 10px !important;\n    display: flex !important;\n    flex-direction: column !important;\n    align-items: center !important;\n    justify-content: center !important;\n    border-radius: 999px !important;\n    overflow: visible !important;\n    background:\n        linear-gradient(180deg, rgba(255, 255, 255, 0.08) 0%, rgba(255, 255, 255, 0.02) 45%, rgba(255, 255, 255, 0.04) 100%),\n        rgba(10, 17, 34, 0.44) !important;\n    -webkit-backdrop-filter: blur(26px) saturate(180%);\n    backdrop-filter: blur(26px) saturate(180%);\n    border: 1px solid rgba(255, 255, 255, 0.14) !important;\n    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.24), inset 0 -1px 0 rgba(0, 0, 0, 0.25), 0 16px 42px rgba(0, 0, 0, 0.48) !important;\n    z-index: 20 !important;\n}\n\n/* Remove any old edge stripe */\nbody:not(.dx-upright) #app [class*=\"main-nav-bars-container\"] > nav[class*=\"vertical-nav-bar\"]::after {\n    display: none !important;\n}\n\n/* Hide Calendar and Addons from main sidebar */\n#app nav[class*=\"vertical-nav-bar\"] a[href=\"#/calendar\"],\n#app nav[class*=\"vertical-nav-bar\"] a[href^=\"#/calendar/\"],\n#app nav[class*=\"vertical-nav-bar\"] a[href=\"#/addons\"],\n#app nav[class*=\"vertical-nav-bar\"] a[href^=\"#/addons/\"] {\n    display: none !important;\n}\n\n/* Borderless clean dock icons at rest; frosted pill on hover; clean gradient pill on selected (ZERO glow) */\nbody:not(.dx-upright) #app nav[class*=\"vertical-nav-bar\"] a[class*=\"nav-tab-button\"] {\n    position: relative;\n    flex: none;\n    width: 48px !important;\n    height: 48px !important;\n    min-height: 0 !important;\n    margin: 0 !important;\n    padding: 0 !important;\n    border-radius: 999px !important;\n    background: transparent !important;\n    border: none !important;\n    box-shadow: none !important;\n    transition: transform 0.2s var(--co-ease), background 0.2s var(--co-ease), color 0.2s var(--co-ease);\n}\n\nbody:not(.dx-upright) #app nav[class*=\"vertical-nav-bar\"] a[class*=\"nav-tab-button\"] [class*=\"label\"] {\n    display: none !important;\n}\n\nbody:not(.dx-upright) #app nav[class*=\"vertical-nav-bar\"] a[class*=\"nav-tab-button\"] svg {\n    width: 1.42rem !important;\n    height: 1.42rem !important;\n    margin: 0 !important;\n    color: rgba(212, 218, 230, 0.66) !important;\n    opacity: 1 !important;\n    filter: none !important;\n    transition: color 0.18s var(--co-ease), transform 0.2s var(--co-ease);\n}\n\nbody:not(.dx-upright) #app nav[class*=\"vertical-nav-bar\"] a[class*=\"nav-tab-button\"]:hover,\nbody:not(.dx-upright) #app nav[class*=\"vertical-nav-bar\"] a[class*=\"nav-tab-button\"]:focus-visible {\n    background: rgba(255, 255, 255, 0.11) !important;\n    transform: scale(1.06);\n    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18) !important;\n}\n\nbody:not(.dx-upright) #app nav[class*=\"vertical-nav-bar\"] a[class*=\"nav-tab-button\"]:hover svg,\nbody:not(.dx-upright) #app nav[class*=\"vertical-nav-bar\"] a[class*=\"nav-tab-button\"]:focus-visible svg {\n    color: #D4DAE6 !important;\n}\n\nbody:not(.dx-upright) #app nav[class*=\"vertical-nav-bar\"] a[class*=\"nav-tab-button\"].selected,\nbody:not(.dx-upright) #app nav[class*=\"vertical-nav-bar\"] a[class*=\"nav-tab-button\"].castore-selected {\n    background: var(--co-grad) !important;\n    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.30), 0 4px 12px rgba(0, 0, 0, 0.32) !important;\n}\n\nbody:not(.dx-upright) #app nav[class*=\"vertical-nav-bar\"] a[class*=\"nav-tab-button\"].selected svg,\nbody:not(.dx-upright) #app nav[class*=\"vertical-nav-bar\"] a[class*=\"nav-tab-button\"].castore-selected svg {\n    color: #D4DAE6 !important;\n}\n\nbody:not(.dx-upright) #app nav[class*=\"vertical-nav-bar\"] a[class*=\"nav-tab-button\"]:active {\n    transform: scale(0.95);\n}\n\n/* Floating glass tooltip on sidebar hover */\nbody:not(.dx-upright) #app nav[class*=\"vertical-nav-bar\"] a[class*=\"nav-tab-button\"][title]::after {\n    content: attr(title);\n    position: absolute;\n    left: calc(100% + 14px);\n    top: 50%;\n    transform: translateY(-50%) translateX(-4px);\n    padding: 0.32rem 0.7rem;\n    border-radius: 999px;\n    background: rgba(10, 17, 34, 0.88);\n    border: 1px solid rgba(255, 255, 255, 0.14);\n    color: var(--co-text);\n    font-size: 0.76rem;\n    font-weight: 600;\n    white-space: nowrap;\n    opacity: 0;\n    pointer-events: none;\n    transition: opacity 0.16s var(--co-ease), transform 0.16s var(--co-ease);\n}\n\nbody:not(.dx-upright) #app nav[class*=\"vertical-nav-bar\"] a[class*=\"nav-tab-button\"][title]:hover::after {\n    opacity: 1;\n    transform: translateY(-50%) translateX(0);\n}\n\n/* ---------- 3. CastOre Logo & Liquid Glass Top Bar / Search (ZERO glow) ---------- */\nbody:not(.dx-upright) #app nav[class*=\"horizontal-nav-bar\"] [class*=\"logo-container\"] {\n    position: absolute !important;\n    left: 12px !important;\n    top: 4px !important;\n    width: 78px !important;\n    height: var(--dx-nav-h) !important;\n    margin: 0 !important;\n    display: flex;\n    align-items: center;\n    justify-content: center !important;\n    z-index: 21;\n}\n\n#app nav[class*=\"horizontal-nav-bar\"] [class*=\"logo-container\"]::before {\n    width: 64px;\n    height: 64px;\n    transition: transform 0.22s var(--co-ease);\n}\n\n#app nav[class*=\"horizontal-nav-bar\"] [class*=\"logo-container\"]:hover::before {\n    transform: scale(1.06);\n}\n\nbody:not([data-dx-route=\"player\"]):not([data-dx-route=\"board\"]) #app [class*=\"main-nav-bars-container\"] > nav[class*=\"horizontal-nav-bar\"] {\n    background: rgba(8, 14, 28, 0.45) !important;\n    -webkit-backdrop-filter: blur(18px) saturate(160%);\n    backdrop-filter: blur(18px) saturate(160%);\n    border-bottom: 1px solid rgba(255, 255, 255, 0.06);\n}\n\nbody.dx-scrolled:not([data-dx-route=\"player\"]) #app [class*=\"main-nav-bars-container\"] > nav[class*=\"horizontal-nav-bar\"],\nbody:not([data-dx-route=\"player\"]) #app [class*=\"main-nav-bars-container\"] > nav[class*=\"horizontal-nav-bar\"][data-dx-scrolled] {\n    background-color: var(--co-glass-strong) !important;\n    -webkit-backdrop-filter: blur(22px) saturate(170%);\n    backdrop-filter: blur(22px) saturate(170%);\n}\n\n#app [class*=\"main-nav-bars-container\"] nav[class*=\"horizontal-nav-bar\"] [class*=\"search-bar-container\"] {\n    min-width: min(39rem, 52vw) !important;\n    max-width: min(44rem, 56vw) !important;\n    background:\n        linear-gradient(180deg, rgba(255, 255, 255, 0.07) 0%, rgba(255, 255, 255, 0.02) 100%),\n        rgba(10, 17, 34, 0.44) !important;\n    -webkit-backdrop-filter: blur(24px) saturate(175%);\n    backdrop-filter: blur(24px) saturate(175%);\n    border: 1px solid rgba(255, 255, 255, 0.14) !important;\n    border-radius: 999px !important;\n    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22), var(--co-depth-sm) !important;\n    transition: border-color 0.2s var(--co-ease), background-color 0.2s var(--co-ease);\n}\n\n#app [class*=\"main-nav-bars-container\"] nav[class*=\"horizontal-nav-bar\"] [class*=\"search-bar-container\"]:hover,\n#app [class*=\"main-nav-bars-container\"] nav[class*=\"horizontal-nav-bar\"] [class*=\"search-bar-container\"]:focus-within,\n#app [class*=\"main-nav-bars-container\"] nav[class*=\"horizontal-nav-bar\"] [class*=\"search-bar-container\"].active {\n    border-color: rgba(234, 88, 12, 0.72) !important;\n    box-shadow: var(--co-specular), var(--co-depth-sm) !important;\n}\n\n#app nav[class*=\"horizontal-nav-bar\"] [class*=\"search-bar-container\"]:focus-within svg,\n#app nav[class*=\"horizontal-nav-bar\"] [class*=\"search-bar-container\"]:hover svg {\n    color: var(--co-amber);\n    filter: none !important;\n}\n\n/* ---------- 4. Centered, Spacious Content & Rows ---------- */\nbody:not(.dx-upright) #app [class*=\"board-content-container\"][class*=\"with-spotlight\"] [class*=\"board-content-\"]:not([class*=\"board-content-container\"]) {\n    padding-left: calc(var(--co-side) + 1.4rem) !important;\n    padding-right: 2.5rem !important;\n    max-width: none;\n}\n\nbody:not(.dx-upright) #app [class*=\"search-content\"] {\n    padding-left: 2.5rem !important;\n    padding-right: 2.5rem !important;\n    max-width: 1580px;\n    margin-inline: auto;\n}\n\nbody:not(.dx-upright) #app [class*=\"board-content-container\"][class*=\"with-spotlight\"] [class*=\"board-content-\"] .dx-hero {\n    margin-left: calc(-1 * (var(--co-side) + 1.4rem)) !important;\n    margin-right: -2.5rem !important;\n    width: calc(100% + var(--co-side) + 3.9rem) !important;\n}\n\n#app [class*=\"board-row\"],\n#app [class*=\"meta-row\"] {\n    margin-bottom: 2.2rem !important;\n}\n\n#app [class*=\"meta-items-container\"] {\n    gap: 1.2rem !important;\n    padding-top: 0.4rem;\n    padding-bottom: 0.5rem;\n}\n\n#app [class*=\"meta-item-container\"] [class*=\"poster-container\"] {\n    border-radius: 14px !important;\n    border: 1px solid rgba(255, 255, 255, 0.09);\n    box-shadow: 0 10px 26px rgba(0, 0, 0, 0.36);\n    transition: transform 0.22s var(--co-ease), box-shadow 0.22s var(--co-ease), border-color 0.22s var(--co-ease);\n}\n\n#app [class*=\"meta-item-container\"]:hover [class*=\"poster-container\"],\n#app [class*=\"meta-item-container\"]:focus-visible [class*=\"poster-container\"] {\n    transform: translateY(-4px) scale(1.025);\n    border-color: rgba(255, 255, 255, 0.28);\n    box-shadow: 0 16px 34px rgba(0, 0, 0, 0.48);\n}\n\n/* ---------- 5. Hero Buttons (gradient, NO glow) vs Other Buttons (glass -> gradient on hover) ---------- */\n.dx-hero .dx-hero-play,\n.dx-hero a[class*=\"primary\"],\n.dx-hero button[class*=\"primary\"] {\n    background: var(--co-grad) !important;\n    border: 1px solid rgba(255, 255, 255, 0.26) !important;\n    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.32), var(--co-depth-sm) !important;\n    color: #D4DAE6 !important;\n    border-radius: 999px !important;\n    transition: transform 0.18s var(--co-ease), background 0.18s var(--co-ease) !important;\n}\n\n.dx-hero .dx-hero-play:hover,\n.dx-hero a[class*=\"primary\"]:hover,\n.dx-hero button[class*=\"primary\"]:hover {\n    background: var(--co-grad-hover) !important;\n    transform: translateY(-2px);\n    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.38), var(--co-depth) !important;\n}\n\n#app .dx-arrow,\n#app .dx-arrow-prev,\n#app .dx-arrow-next {\n    display: none !important;\n}\n\n#app [class*=\"meta-row\"] > [class*=\"header-container\"] {\n    position: relative;\n    margin-bottom: 0.8rem;\n}\n\n#app [class*=\"board-row\"] [class*=\"see-all-container\"],\n#app [class*=\"meta-row\"] [class*=\"see-all-container\"] {\n    position: absolute !important;\n    left: 50% !important;\n    right: auto !important;\n    top: 50% !important;\n    margin: 0 !important;\n    height: 2rem !important;\n    padding: 0 1.15rem !important;\n    border-radius: 999px !important;\n    display: inline-flex !important;\n    align-items: center;\n    justify-content: center;\n    gap: 0.3rem;\n    background: var(--co-glass-btn) !important;\n    -webkit-backdrop-filter: blur(14px) saturate(160%);\n    backdrop-filter: blur(14px) saturate(160%);\n    border: 1px solid var(--co-border) !important;\n    box-shadow: var(--co-specular), var(--co-depth-sm) !important;\n    opacity: 1 !important;\n    transform: translate(-50%, -50%) !important;\n    transition: transform 0.2s var(--co-ease), background 0.2s var(--co-ease), border-color 0.2s var(--co-ease) !important;\n    z-index: 3;\n}\n\n#app [class*=\"board-row\"] [class*=\"see-all-container\"]:hover,\n#app [class*=\"meta-row\"] [class*=\"see-all-container\"]:hover,\n#app [class*=\"board-row\"] [class*=\"see-all-container\"]:focus-visible,\n#app [class*=\"meta-row\"] [class*=\"see-all-container\"]:focus-visible {\n    background: var(--co-grad) !important;\n    border-color: rgba(255, 255, 255, 0.28) !important;\n    transform: translate(-50%, -50%) scale(1.04) !important;\n    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.32), var(--co-depth-sm) !important;\n}\n\n#app [class*=\"meta-row\"] [class*=\"see-all-container\"] [class*=\"label\"] {\n    color: var(--co-text) !important;\n    font-size: 0.8rem;\n    font-weight: 600;\n}\n\n#app [class*=\"meta-row\"] [class*=\"see-all-container\"] svg {\n    display: none !important;\n}\n\n#app .dx-row-pages {\n    top: 1.25rem;\n    transform: translate(-50%, -50%);\n}\n\n#app [class*=\"meta-row\"]:has(> [class*=\"header-container\"] [class*=\"see-all-container\"]) > .dx-row-pages {\n    left: calc(50% + 4.1rem);\n    transform: translate(0, -50%);\n}\n\n#app .dx-row-pages span.is-active {\n    background: var(--co-grad);\n    box-shadow: none !important;\n}\n\n.dx-upright #app [class*=\"board-row\"] [class*=\"see-all-container\"],\n.dx-upright #app [class*=\"meta-row\"] [class*=\"see-all-container\"] {\n    position: static !important;\n    transform: none !important;\n    margin-left: auto !important;\n}\n.dx-upright #app .dx-row-pages {\n    display: none !important;\n}\n\n/* ---------- 6. Detail Page Action Buttons: Straight Uniform Pill Row, ZERO glow ---------- */\n#app [class*=\"metadetails-container\"] [class*=\"action-buttons-container\"],\n#app [class*=\"metadetails-content\"] [class*=\"action-buttons-container\"],\n#app [class*=\"meta-preview-container\"] [class*=\"action-buttons-container\"] {\n    display: flex !important;\n    flex-direction: row !important;\n    flex-wrap: wrap !important;\n    align-items: center !important;\n    gap: 0.75rem !important;\n    margin-top: 1.4rem !important;\n    max-width: 420px;\n}\n\n#app [class*=\"metadetails-container\"] [class*=\"action-buttons-container\"] > *,\n#app [class*=\"meta-preview-container\"] [class*=\"action-buttons-container\"] > * {\n    margin: 0 !important;\n    align-self: center !important;\n}\n\n#app [class*=\"meta-preview-container\"] [class*=\"action-button-container\"],\n#app [class*=\"meta-preview-container\"] [class*=\"group-container\"],\n#app [class*=\"metadetails-container\"] [class*=\"action-button-container\"],\n#app [class*=\"metadetails-container\"] [class*=\"group-container\"] {\n    height: 44px !important;\n    min-height: 44px !important;\n    min-width: 44px !important;\n    box-sizing: border-box !important;\n    display: inline-flex !important;\n    align-items: center !important;\n    justify-content: center !important;\n    border-radius: 999px !important;\n    background: var(--co-glass-btn) !important;\n    -webkit-backdrop-filter: blur(16px) saturate(160%);\n    backdrop-filter: blur(16px) saturate(160%);\n    border: 1px solid var(--co-border-strong) !important;\n    box-shadow: var(--co-specular), var(--co-depth-sm) !important;\n    color: var(--co-text) !important;\n    transition: transform 0.18s var(--co-ease), background 0.18s var(--co-ease), border-color 0.18s var(--co-ease) !important;\n}\n\n#app [class*=\"meta-preview-container\"] [class*=\"action-button-container\"][class*=\"wide\"]:not([title*=\"Trailer\" i]):not([aria-label*=\"Trailer\" i]):not([href*=\"youtube\"]):not([href*=\"youtu.be\"]),\n#app [class*=\"metadetails-container\"] [class*=\"action-button-container\"][class*=\"wide\"]:not([title*=\"Trailer\" i]):not([aria-label*=\"Trailer\" i]):not([href*=\"youtube\"]):not([href*=\"youtu.be\"]),\n#app [class*=\"metadetails-container\"] .dxq-play {\n    flex: 1 0 100% !important;\n    order: -1 !important;\n    height: 54px !important;\n    min-height: 54px !important;\n    max-width: 290px !important;\n    padding: 0 2rem !important;\n    font-size: 1.05rem !important;\n    font-weight: 700 !important;\n    border-radius: 999px !important;\n    background: var(--co-grad) !important;\n    border: 1px solid rgba(255, 255, 255, 0.26) !important;\n    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.32), var(--co-depth-sm) !important;\n    color: #E2E8F0 !important;\n}\n\n#app [class*=\"meta-preview-container\"] [class*=\"action-button-container\"]:hover,\n#app [class*=\"metadetails-container\"] [class*=\"action-button-container\"]:hover,\n#app [class*=\"meta-preview-container\"] [class*=\"action-button-container\"]:focus-visible,\n#app [class*=\"metadetails-container\"] [class*=\"action-button-container\"]:focus-visible {\n    background: var(--co-grad-hover) !important;\n    border-color: rgba(255, 255, 255, 0.32) !important;\n    transform: translateY(-2px);\n    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.36), var(--co-depth) !important;\n}\n\n/* ---------- 7. Player: Hide Stream Stats + Keep Hardware Video Layer Transparent ---------- */\n.dx-stats-btn,\n[data-dx-stats],\n#app [class*=\"player-container\"] [title=\"Statistics\"],\n#app [class*=\"player-container\"] [title=\"Stream stats\"],\n#app [class*=\"player-container\"] [aria-label=\"Statistics\"],\n#app [class*=\"player-container\"] [aria-label=\"Stream stats\"] {\n    display: none !important;\n}\n\nhtml:has(body[data-dx-route=\"player\"]),\nhtml:has(#app [class*=\"player-container\"]),\nbody[data-dx-route=\"player\"],\nbody:has(#app [class*=\"player-container\"]),\nbody[data-dx-route=\"player\"] #app,\nbody:has(#app [class*=\"player-container\"]) #app {\n    background: transparent !important;\n    background-color: transparent !important;\n    background-image: none !important;\n}\n\nbody[data-dx-route=\"player\"]::before,\nbody[data-dx-route=\"player\"]::after,\nbody:has(#app [class*=\"player-container\"])::before,\nbody:has(#app [class*=\"player-container\"])::after {\n    display: none !important;\n}\n\n/* ---------- 8. Detail Extras, Person Search & Library Stats ---------- */\n.castore-person-wrap {\n    margin: 1.2rem auto 2rem;\n    padding: 0 2.5rem;\n    max-width: 1580px;\n}\n.castore-person-banner {\n    display: flex;\n    align-items: center;\n    justify-content: space-between;\n    gap: 1rem;\n    padding: 0.75rem 1.15rem;\n    border-radius: 14px;\n    background: var(--co-glass);\n    border: 1px solid var(--co-border);\n    box-shadow: var(--co-specular);\n    backdrop-filter: blur(18px) saturate(160%);\n    -webkit-backdrop-filter: blur(18px) saturate(160%);\n    color: var(--co-text);\n    font-size: 0.88rem;\n}\n.castore-person-banner a {\n    flex: none;\n    padding: 0.42rem 1rem;\n    border-radius: 999px;\n    background: var(--co-glass-btn);\n    border: 1px solid var(--co-border-strong);\n    color: #D4DAE6 !important;\n    font-weight: 600;\n    font-size: 0.82rem;\n    text-decoration: none;\n    transition: background 0.2s var(--co-ease);\n}\n.castore-person-banner a:hover {\n    background: var(--co-grad);\n}\n.castore-person-section {\n    margin-bottom: 1.85rem;\n}\n.castore-person-head {\n    display: flex;\n    align-items: center;\n    gap: 0.7rem;\n    margin-bottom: 0.9rem;\n}\n.castore-person-avatar {\n    width: 36px;\n    height: 36px;\n    border-radius: 50%;\n    object-fit: cover;\n    border: 1.5px solid var(--co-orange);\n    flex: none;\n}\n.castore-person-title {\n    margin: 0;\n    font-size: 1.15rem;\n    font-weight: 700;\n    color: var(--co-text);\n}\n.castore-person-sub {\n    font-size: 0.82rem;\n    color: var(--co-text-muted);\n    margin-right: 0.45rem;\n}\n.castore-person-row {\n    display: flex;\n    gap: 1.1rem;\n    overflow-x: auto;\n    padding: 0.35rem 0 0.85rem;\n    scrollbar-width: thin;\n}\n.castore-person-card {\n    flex: 0 0 152px;\n    display: flex;\n    flex-direction: column;\n    text-decoration: none;\n    color: var(--co-text);\n    transition: transform 0.2s var(--co-ease);\n}\n.castore-person-card:hover {\n    transform: translateY(-4px) scale(1.025);\n}\n.castore-person-poster {\n    width: 152px;\n    height: 228px;\n    border-radius: 13px;\n    object-fit: cover;\n    background: var(--co-glass-btn);\n    border: 1px solid var(--co-border);\n    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.38);\n    transition: border-color 0.2s var(--co-ease);\n}\n.castore-person-card:hover .castore-person-poster {\n    border-color: rgba(255, 255, 255, 0.28);\n}\n.castore-person-name {\n    margin-top: 0.5rem;\n    font-size: 0.85rem;\n    font-weight: 600;\n    color: var(--co-text);\n    white-space: nowrap;\n    overflow: hidden;\n    text-overflow: ellipsis;\n}\n.castore-person-meta {\n    font-size: 0.75rem;\n    color: var(--co-text-muted);\n}\n\n/* Library Stats Strip */\n.castore-lib-stats {\n    margin: 0.75rem auto 1.6rem;\n    padding: 1.1rem 1.4rem;\n    max-width: 1540px;\n    border-radius: 18px;\n    background: var(--co-glass);\n    border: 1px solid var(--co-border);\n    box-shadow: var(--co-specular), var(--co-depth-sm);\n    -webkit-backdrop-filter: blur(20px) saturate(160%);\n    backdrop-filter: blur(20px) saturate(160%);\n}\n.castore-lib-head {\n    display: flex;\n    align-items: center;\n    justify-content: space-between;\n    margin-bottom: 0.9rem;\n}\n.castore-lib-row {\n    display: flex;\n    gap: 0.9rem;\n    overflow-x: auto;\n    padding-bottom: 0.35rem;\n    scrollbar-width: thin;\n}\n.castore-lib-card {\n    flex: 0 0 250px;\n    display: flex;\n    align-items: center;\n    gap: 0.75rem;\n    padding: 0.65rem;\n    border-radius: 13px;\n    background: rgba(255, 255, 255, 0.045);\n    border: 1px solid rgba(255, 255, 255, 0.08);\n    text-decoration: none;\n    color: var(--co-text);\n    transition: transform 0.18s var(--co-ease), background 0.18s var(--co-ease), border-color 0.18s var(--co-ease);\n}\n.castore-lib-card:hover {\n    transform: translateY(-2px);\n    background: rgba(255, 255, 255, 0.085);\n    border-color: rgba(255, 255, 255, 0.20);\n}\n.castore-lib-thumb {\n    width: 46px;\n    height: 68px;\n    border-radius: 8px;\n    object-fit: cover;\n    flex: none;\n}\n.castore-lib-info {\n    min-width: 0;\n    flex: 1;\n}\n.castore-lib-name {\n    font-size: 0.86rem;\n    font-weight: 700;\n    white-space: nowrap;\n    overflow: hidden;\n    text-overflow: ellipsis;\n}\n.castore-lib-meta {\n    font-size: 0.73rem;\n    color: var(--co-text-muted);\n    margin: 0.2rem 0 0.4rem;\n}\n.castore-lib-bar {\n    height: 4px;\n    border-radius: 999px;\n    background: rgba(255, 255, 255, 0.12);\n    overflow: hidden;\n}\n.castore-lib-bar > span {\n    display: block;\n    height: 100%;\n    border-radius: 999px;\n    background: var(--co-grad);\n}\n.castore-lib-pct {\n    margin-top: 0.25rem;\n    font-size: 0.7rem;\n    color: var(--co-text-muted);\n}\n\n/* Soft light-gray text across Stremio UI instead of harsh pure white */\n#app,\n#app h1,\n#app h2,\n#app h3,\n#app [class*=\"title\"],\n#app [class*=\"label\"],\n.dx-hero,\n.dx-hero h1,\n.dx-hero p,\n.dx-hero [class*=\"meta\"] {\n    color: #D4DAE6;\n}\n\n\n/* Keep Hero backdrop full-bleed while pushing Hero text/buttons cleanly past the floating sidebar */\nbody:not(.dx-upright) .dx-hero .dx-hero-content {\n    padding-left: calc(var(--co-side) + 2.8rem) !important;\n    left: 0 !important;\n}\n/* ---------- 5b. CastOre Hero Button Refinements (Play +20%, More Info Matching Size & Translucent Glass, Carousel Bars Preserved) ---------- */\n.dx-hero .dx-hero-actions .dx-btn-primary,\n.dx-hero .dx-hero-actions .dx-hero-play,\n.dx-hero .dx-hero-actions a[class*=\"primary\"],\n.dx-hero .dx-hero-actions button[class*=\"primary\"] {\n    height: 54px !important;\n    min-height: 54px !important;\n    padding: 0 2.1rem !important;\n    font-size: 1.08rem !important;\n    font-weight: 700 !important;\n    border-radius: 999px !important;\n    display: inline-flex !important;\n    align-items: center !important;\n    justify-content: center !important;\n    gap: 0.55rem !important;\n    background: var(--co-grad) !important;\n    border: 1px solid rgba(255, 255, 255, 0.26) !important;\n    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.32), var(--co-depth-sm) !important;\n    color: #E2E8F0 !important;\n}\n\n.dx-hero .dx-hero-actions .dx-btn-primary:hover,\n.dx-hero .dx-hero-actions .dx-hero-play:hover,\n.dx-hero .dx-hero-actions a[class*=\"primary\"]:hover,\n.dx-hero .dx-hero-actions button[class*=\"primary\"]:hover {\n    background: var(--co-grad-hover) !important;\n    transform: translateY(-2px);\n    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.38), var(--co-depth) !important;\n}\n\n/* Hero \"More info\" button — matches Play button height/size, clean semi-transparent glass (NEVER touches .dx-hero-dot carousel bars!) */\n.dx-hero .dx-hero-actions .dx-btn-secondary,\n.dx-hero .dx-hero-actions .dx-btn:not(.dx-btn-primary),\n.dx-hero .dx-hero-actions a:not(.dx-btn-primary):not(.dx-hero-play),\n.dx-hero .dx-hero-actions button:not(.dx-btn-primary):not(.dx-hero-play) {\n    height: 54px !important;\n    min-height: 54px !important;\n    padding: 0 2.0rem !important;\n    font-size: 1.05rem !important;\n    font-weight: 600 !important;\n    border-radius: 999px !important;\n    display: inline-flex !important;\n    align-items: center !important;\n    justify-content: center !important;\n    gap: 0.5rem !important;\n    background: rgba(255, 255, 255, 0.08) !important;\n    background-image: none !important;\n    border: 1px solid rgba(255, 255, 255, 0.18) !important;\n    -webkit-backdrop-filter: blur(14px) saturate(150%);\n    backdrop-filter: blur(14px) saturate(150%);\n    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16), var(--co-depth-sm) !important;\n    color: #D4DAE6 !important;\n}\n\n.dx-hero .dx-hero-actions .dx-btn-secondary:hover,\n.dx-hero .dx-hero-actions .dx-btn:not(.dx-btn-primary):hover,\n.dx-hero .dx-hero-actions a:not(.dx-btn-primary):not(.dx-hero-play):hover,\n.dx-hero .dx-hero-actions button:not(.dx-btn-primary):not(.dx-hero-play):hover {\n    background: rgba(255, 255, 255, 0.16) !important;\n    background-image: none !important;\n    border-color: rgba(255, 255, 255, 0.30) !important;\n    transform: translateY(-2px);\n}\n\n/* ---------- 6b. Detail Page Play Button Only (Exclude Trailer from Gradient Highlight) ---------- */\n#app [class*=\"details-\"] [class*=\"hero-\"] [class*=\"actions-\"],\n#app [class*=\"details-\"] [class*=\"hero-\"] [class*=\"actions-\"] > [class*=\"secondary-\"] {\n    display: flex !important;\n    flex-wrap: wrap !important;\n    align-items: center !important;\n    gap: 0.75rem !important;\n}\n\nhtml body #app [class*=\"metadetails-container\"] .dxq-play,\nhtml body #app [class*=\"meta-preview-container\"] .dxq-play,\nhtml body #app [class*=\"details-\"] [class*=\"hero-\"] [class*=\"actions-\"] .dxq-play,\nhtml body #app [class*=\"details-\"] [class*=\"hero-\"] [class*=\"actions-\"] [class*=\"primary-\"],\nhtml body #app [class*=\"details-\"] [class*=\"hero-\"] [class*=\"actions-\"] a[href*=\"#/player\"],\nhtml body #app [class*=\"meta-preview-container\"] a[class*=\"action-button\"][href*=\"#/player\"],\nhtml body #app [class*=\"metadetails-container\"] a[class*=\"action-button\"][href*=\"#/player\"],\nhtml body #app .dxq-play {\n    flex: 1 0 100% !important;\n    order: -1 !important;\n    height: 54px !important;\n    min-height: 54px !important;\n    max-width: 290px !important;\n    padding: 0 2rem !important;\n    font-size: 1.05rem !important;\n    font-weight: 700 !important;\n    border-radius: 999px !important;\n    display: inline-flex !important;\n    align-items: center !important;\n    justify-content: center !important;\n    gap: 0.55rem !important;\n    background: var(--co-grad) !important;\n    border: 1px solid rgba(255, 255, 255, 0.26) !important;\n    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.32), var(--co-depth-sm) !important;\n    color: #E2E8F0 !important;\n}\n\n/* Explicitly keep Trailer button as normal translucent glass in secondary row */\nhtml body #app [class*=\"meta-preview-container\"] [class*=\"action-button-container\"][title*=\"Trailer\" i],\nhtml body #app [class*=\"metadetails-container\"] [class*=\"action-button-container\"][title*=\"Trailer\" i],\nhtml body #app [class*=\"meta-preview-container\"] [class*=\"action-button-container\"][aria-label*=\"Trailer\" i],\nhtml body #app [class*=\"metadetails-container\"] [class*=\"action-button-container\"][aria-label*=\"Trailer\" i],\nhtml body #app [class*=\"meta-preview-container\"] a[class*=\"action-button-container\"][href*=\"youtube\"],\nhtml body #app [class*=\"metadetails-container\"] a[class*=\"action-button-container\"][href*=\"youtube\"],\nhtml body #app [class*=\"meta-preview-container\"] [class*=\"trailer-button\"],\nhtml body #app [class*=\"metadetails-container\"] [class*=\"trailer-button\"] {\n    flex: 0 0 auto !important;\n    order: 0 !important;\n    height: 44px !important;\n    min-height: 44px !important;\n    padding: 0 1.25rem !important;\n    font-size: 0.9rem !important;\n    font-weight: 600 !important;\n    background: var(--co-glass-btn) !important;\n    background-image: none !important;\n    border: 1px solid var(--co-border-strong) !important;\n    box-shadow: var(--co-specular), var(--co-depth-sm) !important;\n    color: var(--co-text) !important;\n}\n\n/* ---------- 9. CastOre Settings Credits Card ---------- */\n.castore-credits-card {\n    margin-top: 1.5rem;\n    padding: 1rem 1.2rem;\n    border-radius: 14px;\n    background: rgba(10, 17, 34, 0.56);\n    border: 1px solid rgba(255, 255, 255, 0.12);\n    color: #D4DAE6;\n    font-size: 0.84rem;\n    line-height: 1.55;\n}\n.castore-credits-card h4 {\n    margin: 0 0 0.45rem 0;\n    font-size: 0.94rem;\n    font-weight: 700;\n    color: #E2E8F0;\n}\n.castore-credits-card p {\n    margin: 0 0 0.35rem 0;\n    color: rgba(196, 206, 222, 0.82);\n}\n.castore-credits-card a {\n    color: var(--co-amber) !important;\n    text-decoration: underline;\n}\n";
   }
 
   function introVideoData() {

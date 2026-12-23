@@ -1,7 +1,7 @@
 name: Desktop app
 
-# Publishing a release builds the dx.bi desktop app for every platform and attaches the files to
-# that release, next to the plugin. Running it by hand just builds (files kept as artifacts).
+# Publishing a release builds the CastOre desktop app for every platform and attaches the installers
+# (plus dxbi.plugin.js for self-updates) to that release. Running it manually keeps files as artifacts.
 on:
   release:
     types: [published]
@@ -53,11 +53,12 @@ jobs:
 
       - uses: actions/upload-artifact@v4
         with:
-          name: dxbi-app-${{ matrix.target }}-${{ matrix.arch }}
+          name: castore-app-${{ matrix.target }}-${{ matrix.arch }}
           path: |
             app/release-builds/*.exe
             app/release-builds/*.dmg
             app/release-builds/*.AppImage
+            app/release-builds/*.deb
             app/release-builds/latest*.yml
             app/release-builds/*.blockmap
           if-no-files-found: error
@@ -65,11 +66,12 @@ jobs:
       - name: Attach to the release
         if: github.event_name == 'release'
         shell: bash
-        # each platform only makes some of these kinds of file; latest*.yml and the block maps are
-        # what the app's self-updater reads (core/AutoUpdate.ts, Windows and Linux only). The Mac app
-        # doesn't update itself, so Mac releases carry just the .dmg
         run: |
           if [ "${{ matrix.target }}" = "mac" ]; then rm -f release-builds/latest-mac.yml release-builds/*.blockmap; fi
-          gh release upload "${{ github.event.release.tag_name }}" $(ls release-builds/*.exe release-builds/*.dmg release-builds/*.AppImage release-builds/latest*.yml release-builds/*.blockmap 2>/dev/null) --clobber
+          FILES=$(ls release-builds/*.exe release-builds/*.dmg release-builds/*.AppImage release-builds/*.deb release-builds/latest*.yml release-builds/*.blockmap 2>/dev/null || true)
+          if [ "${{ matrix.target }}" = "linux" ] && [ "${{ matrix.arch }}" = "x64" ]; then
+            FILES="$FILES ../dxbi.plugin.js"
+          fi
+          gh release upload "${{ github.event.release.tag_name }}" $FILES --clobber
         env:
           GH_TOKEN: ${{ github.token }}

@@ -1,14 +1,14 @@
 name: Android apps
 
-# Publishing a release builds dx.bi TV (Android TV) and dx.bi for Android phones, and attaches
-# dxbi-tv.apk and dxbi-mobile.apk to that release.
-# Running it by hand just builds them (kept as a workflow artifact).
+# Publishing a release builds CastOre TV (Android TV) and CastOre Mobile (Android phones), and
+# attaches castore-tv.apk and castore-mobile.apk to that release.
+# Running it manually builds and keeps them as a workflow artifact.
 #
-# Release builds are signed with dx.bi TV's key, kept in the repository's secrets:
-#   DXBI_TV_KEYSTORE_B64       the keystore, base64-encoded
-#   DXBI_TV_KEYSTORE_PASSWORD  its password (the key uses the same one; alias dxbi-tv)
-# Without them the job stops before building, so a release never gets a differently signed APK
-# (Android would refuse to install it over the real one).
+# Release builds are signed with CastOre's Android keystore, kept in repository secrets:
+#   CASTORE_ANDROID_KEYSTORE_B64       the keystore, base64-encoded (fallback: DXBI_TV_KEYSTORE_B64)
+#   CASTORE_ANDROID_KEYSTORE_PASSWORD  its password (fallback: DXBI_TV_KEYSTORE_PASSWORD)
+#   CASTORE_ANDROID_KEY_ALIAS          key alias (optional; defaults to castore-android)
+# Without a signing key the job stops before building, so a release never gets a differently signed APK.
 on:
   release:
     types: [published]
@@ -24,54 +24,55 @@ jobs:
       run:
         working-directory: tv
     env:
-      HAS_KEY: ${{ secrets.DXBI_TV_KEYSTORE_B64 != '' }}
+      KEYSTORE_B64: ${{ secrets.CASTORE_ANDROID_KEYSTORE_B64 || secrets.DXBI_TV_KEYSTORE_B64 }}
+      KEYSTORE_PASSWORD: ${{ secrets.CASTORE_ANDROID_KEYSTORE_PASSWORD || secrets.DXBI_TV_KEYSTORE_PASSWORD }}
+      KEY_ALIAS: ${{ secrets.CASTORE_ANDROID_KEY_ALIAS || 'castore-android' }}
     steps:
       - name: Signing key needed
-        if: env.HAS_KEY != 'true'
+        if: env.KEYSTORE_B64 == ''
         working-directory: .
         run: |
-          echo "::warning::DXBI_TV_KEYSTORE_B64 isn't set: dx.bi TV wasn't built. Attach a locally built, signed dxbi-tv.apk instead."
+          echo "::warning::CASTORE_ANDROID_KEYSTORE_B64 isn't set: CastOre Android APKs were not built. Add CASTORE_ANDROID_KEYSTORE_B64 and CASTORE_ANDROID_KEYSTORE_PASSWORD in repository secrets."
           exit 0
 
       - uses: actions/checkout@v4
-        if: env.HAS_KEY == 'true'
+        if: env.KEYSTORE_B64 != ''
 
       - uses: actions/setup-java@v4
-        if: env.HAS_KEY == 'true'
+        if: env.KEYSTORE_B64 != ''
         with:
           distribution: temurin
           java-version: 21
           cache: gradle
 
       - name: Signing key
-        if: env.HAS_KEY == 'true'
-        run: echo "${{ secrets.DXBI_TV_KEYSTORE_B64 }}" | base64 -d > "$RUNNER_TEMP/dxbi-tv.jks"
+        if: env.KEYSTORE_B64 != ''
+        run: echo "$KEYSTORE_B64" | base64 -d > "$RUNNER_TEMP/castore-android.jks"
 
       # GitHub's Ubuntu runners come with the Android SDK (ANDROID_HOME); Gradle fetches what's missing
       - name: Build
-        if: env.HAS_KEY == 'true'
-        # two apps from the same code: dx.bi TV, and dx.bi for phones (build.gradle.kts, productFlavors)
+        if: env.KEYSTORE_B64 != ''
         run: |
           ./gradlew assembleTvRelease assembleMobileRelease --no-daemon
-          cp app/build/outputs/apk/tv/release/app-tv-release.apk dxbi-tv.apk
-          cp app/build/outputs/apk/mobile/release/app-mobile-release.apk dxbi-mobile.apk
+          cp app/build/outputs/apk/tv/release/app-tv-release.apk castore-tv.apk
+          cp app/build/outputs/apk/mobile/release/app-mobile-release.apk castore-mobile.apk
         env:
-          DXBI_TV_KEYSTORE: ${{ runner.temp }}/dxbi-tv.jks
-          DXBI_TV_KEYSTORE_PASSWORD: ${{ secrets.DXBI_TV_KEYSTORE_PASSWORD }}
-          DXBI_TV_KEY_ALIAS: dxbi-tv
-          DXBI_TV_KEY_PASSWORD: ${{ secrets.DXBI_TV_KEYSTORE_PASSWORD }}
+          DXBI_TV_KEYSTORE: ${{ runner.temp }}/castore-android.jks
+          DXBI_TV_KEYSTORE_PASSWORD: ${{ env.KEYSTORE_PASSWORD }}
+          DXBI_TV_KEY_ALIAS: ${{ env.KEY_ALIAS }}
+          DXBI_TV_KEY_PASSWORD: ${{ env.KEYSTORE_PASSWORD }}
 
       - uses: actions/upload-artifact@v4
-        if: env.HAS_KEY == 'true'
+        if: env.KEYSTORE_B64 != ''
         with:
-          name: dxbi-android
+          name: castore-android
           path: |
-            tv/dxbi-tv.apk
-            tv/dxbi-mobile.apk
+            tv/castore-tv.apk
+            tv/castore-mobile.apk
           if-no-files-found: error
 
       - name: Attach to the release
-        if: env.HAS_KEY == 'true' && github.event_name == 'release'
-        run: gh release upload "${{ github.event.release.tag_name }}" dxbi-tv.apk dxbi-mobile.apk --clobber
+        if: env.KEYSTORE_B64 != '' && github.event_name == 'release'
+        run: gh release upload "${{ github.event.release.tag_name }}" castore-tv.apk castore-mobile.apk --clobber
         env:
           GH_TOKEN: ${{ github.token }}

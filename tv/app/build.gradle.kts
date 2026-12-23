@@ -20,14 +20,14 @@ fun signingValue(key: String, env: String): String? = keystoreProps.getProperty(
 
 // Where the app looks for its updates: the repository it was built from (GitHub Actions says which), so
 // a fork's TVs follow the fork's own releases rather than being offered builds signed with another key
-val updateRepo = System.getenv("DXBI_UPDATE_REPO") ?: System.getenv("GITHUB_REPOSITORY") ?: "notdxbi/dxbi-stremio"
+val updateRepo = System.getenv("CASTORE_UPDATE_REPO") ?: System.getenv("DXBI_UPDATE_REPO") ?: System.getenv("GITHUB_REPOSITORY") ?: "Zuisudra/castore"
 
 android {
     namespace = "com.notdxbi.dxbi.tv"
     compileSdk = 35
 
     defaultConfig {
-        applicationId = "com.notdxbi.dxbi.tv"
+        applicationId = "com.castore.tv"
         minSdk = 24
         targetSdk = 35
         versionName = dxbiVersion
@@ -45,13 +45,13 @@ android {
         create("tv") {
             dimension = "device"
             buildConfigField("boolean", "PHONE_UI", "false")
-            buildConfigField("String", "APK_NAME", "\"dxbi-tv.apk\"")
+            buildConfigField("String", "APK_NAME", "\"castore-tv.apk\"")
         }
         create("mobile") {
             dimension = "device"
-            applicationId = "com.notdxbi.dxbi.mobile"
+            applicationId = "com.castore.mobile"
             buildConfigField("boolean", "PHONE_UI", "true")
-            buildConfigField("String", "APK_NAME", "\"dxbi-mobile.apk\"")
+            buildConfigField("String", "APK_NAME", "\"castore-mobile.apk\"")
             proguardFiles("proguard-mobile.pro")
         }
     }
@@ -121,7 +121,7 @@ androidComponents {
     // with their own data, and run the plugin they were built with (a released one fetched over it would
     // hide the work being tested). dx.bi TV's test builds stay as they were.
     onVariants(selector().withFlavor("device" to "mobile").withBuildType("debug")) { variant ->
-        variant.applicationId.set("com.notdxbi.dxbi.mobile.dev")
+        variant.applicationId.set("com.castore.mobile.dev")
         variant.buildConfigFields.put("SELF_UPDATE", com.android.build.api.variant.BuildConfigField("boolean", "false", null))
         variant.outputs.forEach { it.versionName.set("$dxbiVersion-dev") }
     }

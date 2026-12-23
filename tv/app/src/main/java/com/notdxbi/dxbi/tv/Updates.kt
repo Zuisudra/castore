@@ -62,7 +62,7 @@ object Updates {
         if (!ENABLED) return@thread
         try {
             val text = get(PLUGIN_URL) ?: return@thread
-            if (!text.contains("@name dx.bi")) return@thread
+            if (!text.contains("@name CastOre")) return@thread
             if (isNewer(version(text), version(pluginSource(context)))) {
                 // Written next to it and swapped in whole: a half-written copy (power cut, app closed)
                 // would otherwise keep its new version number and be loaded, and never fetched again
@@ -126,7 +126,7 @@ object Updates {
                 if (activity.isFinishing || offering) return@runOnUiThread
                 offering = true
                 val dialog = AlertDialog.Builder(activity)
-                    .setTitle("dx.bi $latest is out")
+                    .setTitle("CastOre $latest is out")
                     .setMessage(
                         if (BuildConfig.PHONE_UI) "You have $current. Update now? It downloads in the background and installs (Android may ask you to confirm)."
                         else "You have $current. Update now? It downloads in the background, then Android asks you to install it.",
@@ -151,10 +151,10 @@ object Updates {
             pendingInstall = { download(it, url, size, version) }
             try {
                 activity.startActivity(Intent(Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES, Uri.parse("package:${activity.packageName}")))
-                Toast.makeText(activity, "Allow dx.bi to install apps, then come back", Toast.LENGTH_LONG).show()
+                Toast.makeText(activity, "Allow CastOre to install apps, then come back", Toast.LENGTH_LONG).show()
             } catch (_: Exception) {
                 // Some TVs (Fire OS among them) have no such screen to open directly
-                Toast.makeText(activity, "Allow dx.bi to install apps in the TV's settings (on Fire TV: My Fire TV → Developer options → Install unknown apps), then come back", Toast.LENGTH_LONG).show()
+                Toast.makeText(activity, "Allow CastOre to install apps in the TV's settings (on Fire TV: My Fire TV → Developer options → Install unknown apps), then come back", Toast.LENGTH_LONG).show()
             }
             return
         }
@@ -227,7 +227,7 @@ object Updates {
         val info = activity.packageManager.getPackageArchiveInfo(partial.path, 0)
         if (info == null || info.packageName != activity.packageName || info.versionName != version) {
             partial.delete()
-            return "the downloaded file isn't a dx.bi $version app"
+            return "the downloaded file isn't a CastOre $version app"
         }
         apk.delete()
         if (!partial.renameTo(apk)) return "the update couldn't be saved"

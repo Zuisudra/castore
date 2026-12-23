@@ -1,0 +1,12 @@
+{
+  "defaultSecondaryLang": "",
+  "autoEnable": false,
+  "position": "above",
+  "verticalOffset": "22",
+  "fontSize": "26",
+  "opacity": "0.88",
+  "textColor": "#FFE566",
+  "bgOpacity": "0.55",
+  "fontWeight": "600",
+  "enableTextSelection": false
+}

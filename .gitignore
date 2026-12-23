@@ -1,4 +1,5 @@
 *.plugin.json
+!app/bundled-plugins/*.plugin.json
 .DS_Store
 Thumbs.db
 tools/fonts/
