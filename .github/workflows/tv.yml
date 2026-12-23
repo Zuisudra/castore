@@ -13,6 +13,11 @@ on:
   release:
     types: [published]
   workflow_dispatch:
+    inputs:
+      release_tag:
+        description: "Optional release tag to upload built APKs to (e.g. v1.0.0)"
+        required: false
+        type: string
 
 permissions:
   contents: write
@@ -72,7 +77,9 @@ jobs:
           if-no-files-found: error
 
       - name: Attach to the release
-        if: env.KEYSTORE_B64 != '' && github.event_name == 'release'
-        run: gh release upload "${{ github.event.release.tag_name }}" castore-tv.apk castore-mobile.apk --clobber
+        if: env.KEYSTORE_B64 != '' && (github.event_name == 'release' || inputs.release_tag != '')
+        run: |
+          TAG="${{ github.event.release.tag_name || inputs.release_tag }}"
+          gh release upload "$TAG" castore-tv.apk castore-mobile.apk --clobber
         env:
           GH_TOKEN: ${{ github.token }}
