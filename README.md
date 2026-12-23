@@ -2,6 +2,8 @@
 
 A Liquid Glass streaming experience for your Stremio addons — packaged for **Desktop** (Windows, macOS, Linux) and **Android** (Android TV / Google TV / Fire TV + Android Mobile).
 
+> **Installers by Platform:** Browse the organized [**`installers/`**](installers/README.md) directory ([Windows](installers/windows/README.md) · [macOS](installers/macos/README.md) · [Linux](installers/linux/README.md) · [Android TV](installers/android-tv/README.md) · [Android Mobile](installers/android-mobile/README.md)) or go directly to the [Latest Release](https://github.com/Zuisudra/castore/releases/latest).
+
 ## Highlights
 
 - **Liquid Glass UI** — sleek dark-navy & glass interface built directly into the core plugin.
