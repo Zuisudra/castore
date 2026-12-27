@@ -2,7 +2,7 @@
 
 A Liquid Glass streaming experience for your Stremio addons — packaged for **Desktop** (Windows, macOS, Linux) and **Android** (Android TV / Google TV / Fire TV + Android Mobile).
 
-> **Installers by Platform:** Browse the organized [**`installers/`**](installers/README.md) directory ([Windows](installers/windows/README.md) · [macOS](installers/macos/README.md) · [Linux](installers/linux/README.md) · [Android TV](installers/android-tv/README.md) · [Android Mobile](installers/android-mobile/README.md)) or go directly to the [Latest Release](https://github.com/Zuisudra/castore/releases/latest).
+> **Installers by Platform:** Browse the organized [**`installers/`**](installers/README.md) directory ([Windows](installers/windows/README.md) · [macOS](installers/macos/README.md) · [Linux](installers/linux/README.md) · [Android TV](installers/android-tv/README.md) · [Android Mobile](installers/android-mobile/README.md) · [LG TV (webOS)](installers/lg-webos/README.md)) or go directly to the [Latest Release](https://github.com/Zuisudra/castore/releases/latest).
 
 ## Highlights
 
@@ -24,6 +24,7 @@ Prebuilt installers and APKs are published on the [Releases](https://github.com/
 | **Linux** | `CastOre-linux-x86_64.AppImage`, `CastOre-linux-amd64.deb`, `CastOre-linux-arm64.AppImage`, `CastOre-linux-arm64.deb` |
 | **Android TV / Fire TV** | `castore-tv.apk` |
 | **Android Mobile** | `castore-mobile.apk` |
+| **LG TV (webOS 5.0+)** | `castore-lg-webos.ipk` |
 
 ## Building from Source
 

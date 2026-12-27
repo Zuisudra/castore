@@ -11,5 +11,6 @@ Choose your platform below for direct download links and quick installation step
 | **Linux** | [installers/linux/](linux/README.md) | [`CastOre-linux-x86_64.AppImage`](https://github.com/Zuisudra/castore/releases/latest/download/CastOre-linux-x86_64.AppImage) · [`CastOre-linux-amd64.deb`](https://github.com/Zuisudra/castore/releases/latest/download/CastOre-linux-amd64.deb) · [`CastOre-linux-arm64.AppImage`](https://github.com/Zuisudra/castore/releases/latest/download/CastOre-linux-arm64.AppImage) · [`CastOre-linux-arm64.deb`](https://github.com/Zuisudra/castore/releases/latest/download/CastOre-linux-arm64.deb) |
 | **Android TV / Google TV / Fire TV** | [installers/android-tv/](android-tv/README.md) | [`castore-tv.apk`](https://github.com/Zuisudra/castore/releases/latest/download/castore-tv.apk) |
 | **Android Mobile** | [installers/android-mobile/](android-mobile/README.md) | [`castore-mobile.apk`](https://github.com/Zuisudra/castore/releases/latest/download/castore-mobile.apk) |
+| **LG TV (webOS 5.0+)** | [installers/lg-webos/](lg-webos/README.md) | [`castore-lg-webos.ipk`](https://github.com/Zuisudra/castore/releases/latest/download/castore-lg-webos.ipk) |
 
 All builds are also browsable on the [Latest Release page](https://github.com/Zuisudra/castore/releases/latest).

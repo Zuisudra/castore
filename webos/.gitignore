@@ -1,0 +1,5 @@
+service/server.js
+service/www/
+service/data/
+dist/
+*.ipk

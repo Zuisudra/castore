@@ -1,0 +1,6 @@
+{
+  "name": "com.castore.tv.server",
+  "version": "1.0.0",
+  "description": "CastOre Embedded Stremio Streaming Server",
+  "main": "launch.js"
+}

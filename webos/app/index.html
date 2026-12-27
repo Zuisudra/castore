@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>CastOre</title>
+  <style>
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      background: #050914;
+      color: #D4DAE6;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      display: -webkit-flex;
+      display: flex;
+      -webkit-flex-direction: column;
+      flex-direction: column;
+      -webkit-align-items: center;
+      align-items: center;
+      -webkit-justify-content: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+    .logo {
+      width: 180px;
+      height: 180px;
+      margin-bottom: 28px;
+      border-radius: 36px;
+    }
+    .title {
+      font-size: 38px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      margin-bottom: 14px;
+      color: #F8FAFC;
+    }
+    .status {
+      font-size: 22px;
+      color: rgba(212, 218, 230, 0.72);
+    }
+    .btn {
+      margin-top: 28px;
+      padding: 14px 36px;
+      font-size: 22px;
+      font-weight: 600;
+      color: #fff;
+      background: #DC2626;
+      border: 0;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <img class="logo" src="largeIcon.png" alt="CastOre">
+  <div class="title">CastOre</div>
+  <div id="status" class="status">Starting local streaming server...</div>
+  <script>
+    (function () {
+      var done = false;
+      var statusEl = document.getElementById('status');
+
+      function showError(msg) {
+        if (done) return;
+        document.body.innerHTML =
+          '<img class="logo" src="largeIcon.png" alt="CastOre">' +
+          '<div class="title">CastOre</div>' +
+          '<div class="status" style="max-width:720px;text-align:center;line-height:1.5">' + msg + '</div>' +
+          '<button class="btn" onclick="location.reload()">Retry</button>';
+      }
+
+      function redirectWhenReady() {
+        done = true;
+        statusEl.textContent = 'Opening CastOre...';
+        location.href = 'http://127.0.0.1:8080/';
+      }
+
+      try {
+        if (typeof PalmServiceBridge !== 'undefined') {
+          var bridge = new PalmServiceBridge();
+          bridge.onservicecallback = function (response) {
+            try {
+              var data = JSON.parse(response);
+              if (data && data.ready) {
+                redirectWhenReady();
+              } else if (data && data.errorText) {
+                showError('Streaming service error: ' + data.errorText);
+              }
+            } catch (e) {
+              showError('Unexpected service response.');
+            }
+          };
+          bridge.call('luna://com.castore.tv.server/start', '{}');
+        } else {
+          // Fallback for browser/emulator testing outside webOS
+          redirectWhenReady();
+        }
+      } catch (e) {
+        showError('Could not start CastOre service: ' + (e && e.message ? e.message : e));
+      }
+
+      setTimeout(function () {
+        if (!done) {
+          showError('CastOre streaming service did not start within 30 seconds. Press Retry or restart the app.');
+        }
+      }, 30000);
+    })();
+  </script>
+</body>
+</html>
