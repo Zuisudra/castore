@@ -54,9 +54,11 @@ rm -rf "$WWW_DIR/images/splash" "$WWW_DIR/screenshots" "$WWW_DIR/service-worker.
 
 echo "==> [3/6] Injecting CastOre plugin (with CastOre Suggestions, NO dual-subtitles) & webOS bridge..."
 cp "$SVC_DIR/castore-webos-bridge.js" "$WWW_DIR/castore-webos-bridge.js"
+cp "$SVC_DIR/castore-webos-codecs.js" "$WWW_DIR/castore-webos-codecs.js"
 cp "$REPO_ROOT/dxbi.plugin.js" "$WWW_DIR/dxbicastore.plugin.js"
 
 echo "==> [4/6] Downleveling frontend JS to Chromium 68 (webOS 5.0+ compatibility)..."
+"$ESBUILD" "$WWW_DIR/castore-webos-codecs.js" --target=chrome68 --allow-overwrite --outfile="$WWW_DIR/castore-webos-codecs.js"
 "$ESBUILD" "$WWW_DIR/dxbicastore.plugin.js" --target=chrome68 --allow-overwrite --outfile="$WWW_DIR/dxbicastore.plugin.js"
 for jsf in "$WWW_DIR"/*/scripts/*.js; do
   "$ESBUILD" "$jsf" --target=chrome68 --allow-overwrite --outfile="$jsf"
@@ -81,7 +83,7 @@ html = html.replace(/content="#2a2843"/g, 'content="#050914"');
 if (!html.includes("castore-webos-bridge.js")) {
   html = html.replace(
     /<script src="([^"]*scripts\/main\.js)"><\/script>/,
-    '<script src="castore-webos-bridge.js"></script><script src="$1"></script><script src="dxbicastore.plugin.js" defer></script>'
+    '<script src="castore-webos-bridge.js"></script><script src="castore-webos-codecs.js" defer></script><script src="$1"></script><script src="dxbicastore.plugin.js" defer></script>'
   );
 }
 

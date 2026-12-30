@@ -584,13 +584,37 @@
   // and two in every other language (so every language is there, as on the desktop: a cap on the
   // total used to drop whole languages), the start language and English first. The first in the
   // start language is marked to switch on as the video starts
+  function castoreSubtitlePriority(sub) {
+    var url = String((sub && sub.url) || "");
+    var id = String((sub && sub.id) || "");
+    var label = String((sub && (sub.label || sub.name || sub.title)) || "");
+    var blob = url + " " + id + " " + label;
+    var provider = 2;
+    if (/hebsync|vago\.co\.il/i.test(blob)) provider = 0;
+    else if (/ktuvit/i.test(blob)) provider = 1;
+    else if (/opensubtitles/i.test(blob)) provider = 3;
+    var tier = 1;
+    if (provider === 0) {
+      if (sub && sub.matched === true) tier = 0;
+      else if (/מותאם\s*גרסה|התאמה\s*מדויק|תואם\s*גרסה|exact[\s-]*match|version[\s-]*match|✅|🎯|✓/i.test(label)) tier = 0;
+      else if (/מסונכרן\s*אוטומט|סנכרון\s*אוטומט|auto[\s-]*sync|🔧/i.test(label) || /\/fix\//i.test(url)) tier = 2;
+    }
+    return provider * 10 + tier;
+  }
+
   async function pickSubtitles(list, language) {
     const preferred = language || (await profileSettings()).subtitlesLanguage || "";
     const rank = (lang) => (sameLanguage(lang, preferred) ? 0 : /^(eng|en)$/.test(lang) ? 1 : 2);
     const count = {};
     const out = [];
     let started = false;
-    for (const sub of list.filter((x) => x && x.url).sort((a, b) => rank(a.lang || "") - rank(b.lang || ""))) {
+    const ranked = list.filter((x) => x && x.url).map((x, idx) => ({ x, idx })).sort((a, b) => {
+      const rl = rank(a.x.lang || "") - rank(b.x.lang || "");
+      if (rl !== 0) return rl;
+      const rp = castoreSubtitlePriority(a.x) - castoreSubtitlePriority(b.x);
+      return rp !== 0 ? rp : a.idx - b.idx;
+    }).map((o) => o.x);
+    for (const sub of ranked) {
       const lang = sub.lang || "";
       if ((count[lang] || 0) >= (rank(lang) < 2 ? 3 : 2)) continue;
       count[lang] = (count[lang] || 0) + 1;
