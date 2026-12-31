@@ -279,7 +279,7 @@ fun SignInScreen(stremio: Stremio) {
         Modifier.fillMaxSize().background(Dx.Background).windowInsetsPadding(WindowInsets.safeDrawing).imePadding().verticalScroll(rememberScrollState()).padding(24.dp),
         verticalArrangement = Arrangement.Center,
     ) {
-        Logo(52.sp)
+        Logo(62.sp)
         Spacer(Modifier.height(28.dp))
         Text("Sign in", style = MaterialTheme.typography.headlineMedium, color = Dx.Text)
         Text("With your Stremio account: your addons, library and progress come with it.", color = Dx.Muted, style = MaterialTheme.typography.bodyMedium)

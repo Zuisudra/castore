@@ -177,7 +177,7 @@ private fun Starting(onDownloads: () -> Unit) {
     }
     Box(Modifier.fillMaxSize().background(Dx.Background), contentAlignment = Alignment.Center) {
         Column(horizontalAlignment = Alignment.CenterHorizontally) {
-            Logo(64.sp)
+            Logo(77.sp)
             Spacer(Modifier.height(24.dp))
             CircularProgressIndicator(color = Dx.Accent, modifier = Modifier.size(28.dp), strokeWidth = 2.dp)
             if (slow) {

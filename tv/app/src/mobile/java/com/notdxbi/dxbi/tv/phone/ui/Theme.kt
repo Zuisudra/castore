@@ -50,7 +50,7 @@ private val Bebas = FontFamily(Font(R.font.bebas_neue))
 
 /** The DX.BI wordmark, as dx.bi's theme draws it everywhere else: Bebas Neue, slightly spaced, in the accent */
 @Composable
-fun Logo(size: TextUnit = 38.sp, modifier: Modifier = Modifier) {
+fun Logo(size: TextUnit = 46.sp, modifier: Modifier = Modifier) {
     Text(
         "DX.BI",
         modifier = modifier,
