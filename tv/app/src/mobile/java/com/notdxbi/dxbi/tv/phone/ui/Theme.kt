@@ -52,7 +52,7 @@ private val Bebas = FontFamily(Font(R.font.bebas_neue))
 @Composable
 fun Logo(size: TextUnit = 46.sp, modifier: Modifier = Modifier) {
     Text(
-        "DX.BI",
+        "CastOre",
         modifier = modifier,
         style = TextStyle(
             fontFamily = Bebas,

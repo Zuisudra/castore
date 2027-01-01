@@ -6,7 +6,7 @@ $ErrorActionPreference = 'Stop'
 $baseUrl = if ($env:DXBI_BASE_URL) { $env:DXBI_BASE_URL } else { 'https://github.com/notdxbi/dxbi-stremio/releases/latest/download' }
 $data = Join-Path $env:APPDATA 'stremio-enhanced'
 
-Write-Host "DX.BI - installing into: $data" -ForegroundColor White
+Write-Host "CastOre - installing into: $data" -ForegroundColor White
 $plugins = Join-Path $data 'plugins'
 New-Item -ItemType Directory -Force -Path $plugins | Out-Null
 

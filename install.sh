@@ -13,7 +13,7 @@ esac
 bold() { printf '\033[1m%s\033[0m\n' "$*"; }
 red()  { printf '\033[1;31m%s\033[0m\n' "$*"; }
 
-bold "DX.BI — installing into: $DATA"
+bold "CastOre — installing into: $DATA"
 mkdir -p "$DATA/plugins"
 
 tmp="$(mktemp -d)"
