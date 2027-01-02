@@ -8047,6 +8047,8 @@
       tabsAria: "Streams and Recommendations",
       streamsTab: "Streams / Torrents",
       recsTab: "Recommendations",
+      detailHide: "Hide",
+      detailHidden: "Hidden",
       detailPlay: "Play",
       detailTrailer: "Trailer",
       detailReviews: "Reviews",
@@ -8127,6 +8129,8 @@
       tabsAria: "סטרימים והמלצות",
       streamsTab: "טורנטים / סטרימים",
       recsTab: "המלצות",
+      detailHide: "הסתר",
+      detailHidden: "מוסתר",
       detailPlay: "נגן",
       detailTrailer: "טריילר",
       detailReviews: "ביקורות",
@@ -15324,7 +15328,7 @@
         row.append(b);
       }
       b.dxAct = act;
-      const html = `${kind === "hide" ? ICONS.eyeOff : ICONS.people}<span>${esc(label)}</span>`;
+      const html = `${kind === "hide" ? ICONS.eyeOff : ICONS.people}<span>${esc(kind === "hide" && typeof coT === "function" ? coT(label === "Hidden" ? "detailHidden" : "detailHide") : label)}</span>`;
       if (b.innerHTML !== html) b.innerHTML = html;
       b.title = tip;
       b.classList.toggle("is-on", /^(Hidden|Allowed)/.test(label));
