@@ -8617,6 +8617,33 @@
     scheduleBar();
   })();
 
+  // CastOre v1.1.1 Slice 5: Merge 'More Info' (#/detail/<type>/<id>) and normal click (#/detail/<type>/<id>/<id>) into ONE identical title page
+  (function castoreMergeDetailRoutes() {
+    function normalizeDetailHash() {
+      var h = location.hash || '';
+      var m = h.match(/^#\/detail\/(movie|series)\/([^/?#]+)\/([^/?#]+)(?:([?#].*))?$/i);
+      if (!m) return;
+      var type = m[1].toLowerCase();
+      var seg1 = m[2];
+      var seg2 = m[3];
+      var tail = m[4] || '';
+      var d1 = seg1;
+      var d2 = seg2;
+      try { d1 = decodeURIComponent(seg1); } catch (_) {}
+      try { d2 = decodeURIComponent(seg2); } catch (_) {}
+      // Normalize duplicate id route (#/detail/movie/tt.../tt... or #/detail/series/tt.../tt...) without adding a history entry
+      if (d1 && d2 && d1.toLowerCase() === d2.toLowerCase()) {
+        var canonical = '#/detail/' + type + '/' + encodeURIComponent(d1) + tail;
+        if (location.hash !== canonical) {
+          location.replace(canonical);
+        }
+      }
+    }
+    window.addEventListener('hashchange', normalizeDetailHash);
+    window.addEventListener('popstate', normalizeDetailHash);
+    normalizeDetailHash();
+  })();
+
   // CastOre v1.1.1 Slice 3: Movie Title Page Right-Side Vertical Rails + Collapsible Torrents
   (function castoreMovieRails() {
     var cache = {};
@@ -8839,8 +8866,10 @@
     function cleanup() {
       activeMovieKey = "";
       activeHash = "";
-      document.body.classList.remove("co-movie-rails-active");
-      document.body.classList.remove("co-torrents-open");
+      if (document.body.classList.contains("co-movie-rails-active")) {
+        document.body.classList.remove("co-movie-rails-active");
+        document.body.classList.remove("co-torrents-open");
+      }
       var old = document.querySelector(".co-movie-dock");
       if (old) old.remove();
     }
@@ -9379,8 +9408,10 @@
       activeSeriesId = "";
       activeEpisodeId = "";
       currentData = null;
-      document.body.classList.remove("co-series-rails-active");
-      document.body.classList.remove("co-torrents-open");
+      if (document.body.classList.contains("co-series-rails-active")) {
+        document.body.classList.remove("co-series-rails-active");
+        document.body.classList.remove("co-torrents-open");
+      }
       var old = document.querySelector(".co-series-dock");
       if (old) old.remove();
     }
