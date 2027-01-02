@@ -1,6 +1,6 @@
 {
 	"name": "castore",
-	"version": "2.39.1",
+	"version": "2.39.2",
 	"description": "CastOre: a Liquid Glass streaming app for your Stremio addons.",
 	"main": "./dist/main.js",
 	"scripts": {
